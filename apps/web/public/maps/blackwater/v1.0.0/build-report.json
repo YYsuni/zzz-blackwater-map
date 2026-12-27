@@ -1,0 +1,74 @@
+{
+  "schemaVersion": "1.0.0",
+  "buildVersion": "map-build-1.0.0",
+  "sourceHtml": "黑水基地三层互动地图.html",
+  "sourceHash": "754b2a540702722695307c25393e89e4677a6d2308d1febbd27eb86ddaffa27e",
+  "reconciliation": {
+    "bodiesTotal": 108,
+    "walkableBodies": 43,
+    "baseBodies": 65,
+    "slopesTotal": 182,
+    "walkableSlopes": 93,
+    "baseSlopes": 89,
+    "lootTotal": 167,
+    "lootByFloor": {
+      "1": 71,
+      "2": 75,
+      "3": 21
+    },
+    "baselineLinks": 11,
+    "unverifiedArcLinks": 2,
+    "labelsTotal": 12,
+    "roomsTotal": 38,
+    "tacticalFeaturesTotal": 46,
+    "navNodes": 60,
+    "navEdges": 140
+  },
+  "anomalies": [
+    {
+      "type": "link_shaft_adjacent",
+      "linkId": "link-01",
+      "name": "移动升降台 A",
+      "endpoint": "to",
+      "attachment": "shaft-adjacent",
+      "shaftOffsetUnits": 3.08
+    },
+    {
+      "type": "link_shaft_adjacent",
+      "linkId": "link-05",
+      "name": "移动升降台 B",
+      "endpoint": "from",
+      "attachment": "shaft-adjacent",
+      "shaftOffsetUnits": 2.5
+    },
+    {
+      "type": "link_shaft_adjacent",
+      "linkId": "link-05",
+      "name": "移动升降台 B",
+      "endpoint": "to",
+      "attachment": "shaft-adjacent",
+      "shaftOffsetUnits": 3.083
+    },
+    {
+      "type": "link_shaft_adjacent",
+      "linkId": "link-06",
+      "name": "移动升降台 C",
+      "endpoint": "to",
+      "attachment": "shaft-adjacent",
+      "shaftOffsetUnits": 3.03
+    },
+    {
+      "type": "link_shaft_adjacent",
+      "linkId": "link-08",
+      "name": "层内电梯 E",
+      "endpoint": "from",
+      "attachment": "shaft-adjacent",
+      "shaftOffsetUnits": 0.62
+    }
+  ],
+  "sliceRoundTrip": {
+    "sliceCount": 9,
+    "maxAxisErrorPx": 0.5,
+    "allPassed": true
+  }
+}

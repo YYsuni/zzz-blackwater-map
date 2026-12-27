@@ -1,0 +1,48 @@
+{
+  "schemaVersion": "1.0.0",
+  "links": [
+    {
+      "id": "demo-lift",
+      "name": "演示跨层电梯",
+      "kind": "cross_floor_elevator",
+      "direction": "bidirectional",
+      "navigable": true,
+      "verification": "synthetic-demo",
+      "source": "codex-demo",
+      "condition": null,
+      "note": "合成回放测试专用连接（高楼层 Y=10 小于低楼层 Y=12）。",
+      "from": {
+        "floor": 1,
+        "sublayerId": "demo-1f",
+        "surfaceId": "demo-deck-1",
+        "position": {
+          "x": 0,
+          "y": 12,
+          "z": -1.6
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": 0,
+          "y": 12,
+          "z": -1.6
+        }
+      },
+      "to": {
+        "floor": 2,
+        "sublayerId": "demo-2f",
+        "surfaceId": "demo-deck-2",
+        "position": {
+          "x": 18,
+          "y": 10,
+          "z": 5
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": 18,
+          "y": 10,
+          "z": 5
+        }
+      }
+    }
+  ]
+}

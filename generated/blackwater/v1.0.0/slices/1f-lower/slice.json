@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "v1.0.0",
+  "floor": 1,
+  "sublayerId": "1f-lower",
+  "sublayerName": "检修下层",
+  "provisional": true,
+  "surfaceIds": [
+    "surf-1f-lower-walk-014"
+  ],
+  "slopeIds": [],
+  "origin": {
+    "x0": 31.0,
+    "z0": -46.0
+  },
+  "width": 91,
+  "height": 69,
+  "pixelsPerUnit": 2.0,
+  "axisDirection": {
+    "u": "+X",
+    "v": "+Z"
+  },
+  "pixelCenterConvention": "top-left pixel center at (x0, z0); u=(x-x0)*r, v=(z-z0)*r",
+  "validBoundsWorld": {
+    "minX": 37.62,
+    "maxX": 69.99,
+    "minZ": -39.49,
+    "maxZ": -18.19
+  },
+  "edgePixelCount": 242,
+  "overlappingSurfacePairs": [],
+  "roundTripMaxAxisErrorPx": 0.5,
+  "roundTripPass": true,
+  "files": {
+    "walkable": {
+      "file": "walkable.png",
+      "sha256": "259fe118e6dffe51185eceb84bd0d2f3b1c67b8505049854056d68a90563b046",
+      "size": 167
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "e0e6153339e01980469cd2b18e03844eeaec3cd52f58cd0fffa80c16eb570ded",
+      "size": 196
+    },
+    "distance": {
+      "file": "distance.f32",
+      "sha256": "02a2b5fbe40f86b693b33b9b6dc3380f328cc89437d1861fddb8811eaa0215b7",
+      "size": 25116,
+      "dtype": "float32-le",
+      "layout": "row-major-headerless"
+    }
+  },
+  "buildParams": {
+    "padUnits": 6.0,
+    "liftApertureRadiusUnits": 1.4,
+    "slopeVertexCount": 0
+  }
+}

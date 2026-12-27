@@ -1,0 +1,85 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "v1.0.0",
+  "floor": 1,
+  "sublayerId": "1f-hub-upper",
+  "sublayerName": "枢纽上层",
+  "provisional": true,
+  "surfaceIds": [
+    "surf-1f-hub-upper-walk-002",
+    "surf-1f-hub-upper-walk-003",
+    "surf-1f-hub-upper-walk-004",
+    "surf-1f-hub-upper-walk-005"
+  ],
+  "slopeIds": [
+    "slope-1f-hub-upper-walk-000",
+    "slope-1f-hub-upper-walk-001",
+    "slope-1f-hub-upper-walk-002",
+    "slope-1f-hub-upper-walk-003",
+    "slope-1f-hub-upper-walk-004",
+    "slope-1f-hub-upper-walk-005",
+    "slope-1f-hub-upper-walk-006",
+    "slope-1f-hub-upper-walk-007",
+    "slope-1f-hub-upper-walk-008",
+    "slope-1f-hub-upper-walk-009"
+  ],
+  "origin": {
+    "x0": -48.0,
+    "z0": 16.0
+  },
+  "width": 249,
+  "height": 109,
+  "pixelsPerUnit": 2.0,
+  "axisDirection": {
+    "u": "+X",
+    "v": "+Z"
+  },
+  "pixelCenterConvention": "top-left pixel center at (x0, z0); u=(x-x0)*r, v=(z-z0)*r",
+  "validBoundsWorld": {
+    "minX": -41.51,
+    "maxX": 69.22,
+    "minZ": 22.67,
+    "maxZ": 63.3
+  },
+  "edgePixelCount": 1045,
+  "overlappingSurfacePairs": [
+    [
+      "surf-1f-hub-upper-walk-002",
+      "surf-1f-hub-upper-walk-003"
+    ],
+    [
+      "surf-1f-hub-upper-walk-002",
+      "surf-1f-hub-upper-walk-004"
+    ],
+    [
+      "surf-1f-hub-upper-walk-002",
+      "surf-1f-hub-upper-walk-005"
+    ]
+  ],
+  "roundTripMaxAxisErrorPx": 0.5,
+  "roundTripPass": true,
+  "files": {
+    "walkable": {
+      "file": "walkable.png",
+      "sha256": "27cd4a0c4674ee542c196fee2b84fee4cd1133674480c5634b36314c2d06117e",
+      "size": 439
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "2eaa01c39b1123fbae01c258292c7e4c25a0d8ffce3620bf156ae59707dd0750",
+      "size": 587
+    },
+    "distance": {
+      "file": "distance.f32",
+      "sha256": "168d12fa75f1122825b9ac351e85d5fbf14f4bab2c2fc016e078ac9b8fa555b7",
+      "size": 108564,
+      "dtype": "float32-le",
+      "layout": "row-major-headerless"
+    }
+  },
+  "buildParams": {
+    "padUnits": 6.0,
+    "liftApertureRadiusUnits": 1.4,
+    "slopeVertexCount": 30
+  }
+}

@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "demo-1",
+  "floors": [
+    {
+      "floor": 1,
+      "id": "1f",
+      "name": "能源层（演示）",
+      "enName": "DEMO 1F",
+      "localTransform": {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotationYDeg": 0
+      },
+      "sublayers": [
+        {
+          "id": "demo-1f",
+          "name": "演示 1F 甲板",
+          "order": 0
+        }
+      ]
+    },
+    {
+      "floor": 2,
+      "id": "2f",
+      "name": "实验层（演示）",
+      "enName": "DEMO 2F",
+      "localTransform": {
+        "offset": [
+          0,
+          0,
+          0
+        ],
+        "rotationYDeg": 0
+      },
+      "sublayers": [
+        {
+          "id": "demo-2f",
+          "name": "演示 2F 甲板",
+          "order": 0
+        }
+      ]
+    }
+  ],
+  "surfaces": [
+    {
+      "id": "demo-deck-1",
+      "floor": 1,
+      "sublayerId": "demo-1f",
+      "topY": 12.0,
+      "depth": 2.0,
+      "isBase": false,
+      "outer": [
+        -2,
+        -3,
+        2,
+        -3,
+        2,
+        1,
+        -2,
+        1
+      ],
+      "holes": [],
+      "bbox": {
+        "minX": -2,
+        "maxX": 2,
+        "minZ": -3,
+        "maxZ": 1
+      }
+    },
+    {
+      "id": "demo-deck-2",
+      "floor": 2,
+      "sublayerId": "demo-2f",
+      "topY": 10.0,
+      "depth": 2.0,
+      "isBase": false,
+      "outer": [
+        17,
+        4,
+        22,
+        4,
+        22,
+        6,
+        17,
+        6
+      ],
+      "holes": [],
+      "bbox": {
+        "minX": 17,
+        "maxX": 22,
+        "minZ": 4,
+        "maxZ": 6
+      }
+    }
+  ],
+  "slopes": []
+}

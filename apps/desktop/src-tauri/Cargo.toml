@@ -1,0 +1,18 @@
+[package]
+name = "blackwater-desktop"
+version = "1.0.0"
+description = "绝区零 黑水基地三层 3D 战术互动地图（Tauri 2 Windows 桌面端）"
+authors = ["blackwater-team"]
+edition = "2021"
+
+[lib]
+name = "blackwater_desktop_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2.0.5", features = [] }
+
+[dependencies]
+tauri = { version = "2.2.5", features = [] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"

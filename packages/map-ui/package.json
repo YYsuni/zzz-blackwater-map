@@ -1,0 +1,18 @@
+{
+  "name": "@blackwater/map-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@blackwater/map-core": "workspace:*",
+    "@blackwater/map-three": "workspace:*",
+    "vue": "3.5.13"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit"
+  }
+}

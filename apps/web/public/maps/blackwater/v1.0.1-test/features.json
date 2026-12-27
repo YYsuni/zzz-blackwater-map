@@ -1,0 +1,5051 @@
+{
+  "schemaVersion": "1.0.0",
+  "lootTypes": {
+    "0": {
+      "key": "elec_safe",
+      "name": "电子保险箱",
+      "color": "#ffd15c"
+    },
+    "1": {
+      "key": "mech_safe",
+      "name": "机械保险箱",
+      "color": "#ff9c65"
+    },
+    "2": {
+      "key": "data_case",
+      "name": "数据机箱",
+      "color": "#79e2b3"
+    },
+    "3": {
+      "key": "storage_rack",
+      "name": "存盘机柜",
+      "color": "#c3abff"
+    }
+  },
+  "lootItems": [
+    {
+      "id": "loot-1f-001",
+      "gameId": "173200018:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 24.01,
+        "y": 11.23,
+        "z": -87.69
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站走廊",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-002",
+      "gameId": "173200025:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-007",
+      "position": {
+        "x": 35.78,
+        "y": 25.51,
+        "z": 2.18
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站与仓储区连接室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-003",
+      "gameId": "173200032:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 47.93,
+        "y": 28.45,
+        "z": 61.74
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-004",
+      "gameId": "173200032:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 51.31,
+        "y": 28.45,
+        "z": 77.95
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-005",
+      "gameId": "173200042:202",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-003",
+      "position": {
+        "x": -36.07,
+        "y": 46.65,
+        "z": 51.35
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "枢纽仓储区二层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-006",
+      "gameId": "173200042:203",
+      "floor": 1,
+      "sublayerId": "1f-hub-mid",
+      "surfaceId": "surf-1f-hub-mid-walk-000",
+      "position": {
+        "x": 2.66,
+        "y": 39.82,
+        "z": 51.29
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "总控枢纽",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-007",
+      "gameId": "173200058:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 14.98,
+        "y": 11.23,
+        "z": -63.12
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-008",
+      "gameId": "173200058:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 18.66,
+        "y": 11.23,
+        "z": -67.99
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-009",
+      "gameId": "173200058:204",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 35.1,
+        "y": 11.23,
+        "z": -68.42
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-010",
+      "gameId": "173200058:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 27.2,
+        "y": 11.23,
+        "z": -50.45
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-011",
+      "gameId": "173200058:206",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 38.49,
+        "y": 11.23,
+        "z": -53.7
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-012",
+      "gameId": "173200059:202",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 68.73,
+        "y": 6.19,
+        "z": -31.9
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-013",
+      "gameId": "173200059:203",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 64.32,
+        "y": 6.19,
+        "z": -19.55
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-014",
+      "gameId": "173200059:204",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 54.79,
+        "y": 6.19,
+        "z": -19.68
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-015",
+      "gameId": "173200059:205",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 51.64,
+        "y": 6.19,
+        "z": -27.22
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-016",
+      "gameId": "173200059:206",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 68.7,
+        "y": 6.19,
+        "z": -22.62
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-017",
+      "gameId": "173200060:202",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 58.41,
+        "y": 6.19,
+        "z": -19.49
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-018",
+      "gameId": "173200060:203",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 66.62,
+        "y": 6.19,
+        "z": -21.05
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-019",
+      "gameId": "173200060:204",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 67.94,
+        "y": 6.19,
+        "z": -29.29
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-020",
+      "gameId": "173200061:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 41.87,
+        "y": 20.77,
+        "z": -37.84
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-021",
+      "gameId": "173200061:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 40.96,
+        "y": 20.73,
+        "z": -22.56
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-022",
+      "gameId": "173200061:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 53.25,
+        "y": 20.74,
+        "z": -32.98
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-023",
+      "gameId": "173200062:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 43.3,
+        "y": 20.76,
+        "z": -36.53
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-024",
+      "gameId": "173200062:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 49.7,
+        "y": 20.82,
+        "z": -38.48
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-025",
+      "gameId": "173200062:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 53.53,
+        "y": 20.76,
+        "z": -21.57
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站中央区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-026",
+      "gameId": "173200068:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 39.7,
+        "y": 28.45,
+        "z": 51.41
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-027",
+      "gameId": "173200068:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 21.66,
+        "y": 28.45,
+        "z": 48.76
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-028",
+      "gameId": "173200068:204",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 21.72,
+        "y": 28.45,
+        "z": 26.08
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-029",
+      "gameId": "173200068:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 43.69,
+        "y": 28.45,
+        "z": 46.25
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-030",
+      "gameId": "173200068:206",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 21.72,
+        "y": 28.45,
+        "z": 38.75
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-031",
+      "gameId": "173200069:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -15.36,
+        "y": 30.06,
+        "z": 39.57
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-032",
+      "gameId": "173200069:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -18.96,
+        "y": 30.06,
+        "z": 46.17
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-033",
+      "gameId": "173200069:204",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -36.94,
+        "y": 30.06,
+        "z": 40.95
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-034",
+      "gameId": "173200069:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -32.99,
+        "y": 30.06,
+        "z": 30.18
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-035",
+      "gameId": "173200069:206",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -19.73,
+        "y": 30.06,
+        "z": 33.61
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-036",
+      "gameId": "173200120:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "position": {
+        "x": -23.7,
+        "y": 13.42,
+        "z": -41.73
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "安保中心 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-037",
+      "gameId": "173200120:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "position": {
+        "x": -2.11,
+        "y": 13.42,
+        "z": -38.78
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "安保中心 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-038",
+      "gameId": "173200120:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "position": {
+        "x": -3.17,
+        "y": 13.42,
+        "z": -59.14
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "安保中心 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-039",
+      "gameId": "173200128:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -19.01,
+        "y": 13.5,
+        "z": -130.93
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-040",
+      "gameId": "173200128:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -2.7,
+        "y": 13.5,
+        "z": -130.97
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-041",
+      "gameId": "173200128:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 12.12,
+        "y": 13.5,
+        "z": -106.94
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-042",
+      "gameId": "173200129:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 98.8,
+        "y": 40.58,
+        "z": 2.46
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-043",
+      "gameId": "173200129:202",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 96.02,
+        "y": 40.58,
+        "z": 2.47
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-044",
+      "gameId": "173200129:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 93.14,
+        "y": 40.58,
+        "z": 2.37
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-045",
+      "gameId": "173200131:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 87.35,
+        "y": 40.41,
+        "z": -68.38
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-046",
+      "gameId": "173200131:202",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 101.77,
+        "y": 40.41,
+        "z": -68.31
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-047",
+      "gameId": "173200131:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 95.64,
+        "y": 40.41,
+        "z": -68.15
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-048",
+      "gameId": "173200132:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 68.87,
+        "y": 38.69,
+        "z": -80.37
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-049",
+      "gameId": "173200132:202",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 68.77,
+        "y": 38.69,
+        "z": -89.71
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-050",
+      "gameId": "173200132:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 48.62,
+        "y": 38.69,
+        "z": -86.18
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-051",
+      "gameId": "173200133:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 115.64,
+        "y": 9.42,
+        "z": -69.76
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-052",
+      "gameId": "173200133:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 106.35,
+        "y": 9.42,
+        "z": -69.14
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-053",
+      "gameId": "173200133:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 95.63,
+        "y": 9.42,
+        "z": -75.03
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-054",
+      "gameId": "173200133:204",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 113.64,
+        "y": 9.42,
+        "z": -68.82
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-055",
+      "gameId": "173200133:205",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 99.6,
+        "y": 9.41,
+        "z": -69.41
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-056",
+      "gameId": "173200133:206",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 95.63,
+        "y": 9.41,
+        "z": -68.83
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-057",
+      "gameId": "173200134:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 108.81,
+        "y": 9.42,
+        "z": -131.34
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-058",
+      "gameId": "173200134:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 105.01,
+        "y": 9.42,
+        "z": -131.32
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-059",
+      "gameId": "173200134:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 100.71,
+        "y": 9.42,
+        "z": -131.27
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-060",
+      "gameId": "173200135:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 73.96,
+        "y": 9.42,
+        "z": -69.06
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-061",
+      "gameId": "173200135:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 69.72,
+        "y": 9.42,
+        "z": -69.06
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-062",
+      "gameId": "173200135:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 65.82,
+        "y": 9.42,
+        "z": -69.04
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-063",
+      "gameId": "173200136:201",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 65.15,
+        "y": 9.42,
+        "z": -131.58
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-064",
+      "gameId": "173200136:202",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 68.47,
+        "y": 9.42,
+        "z": -131.62
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-065",
+      "gameId": "173200136:203",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 72.49,
+        "y": 9.42,
+        "z": -131.63
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-066",
+      "gameId": "173200146:206",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 69.63,
+        "y": 9.41,
+        "z": -77.47
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-067",
+      "gameId": "173200146:207",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 68.55,
+        "y": 9.41,
+        "z": -123.43
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-068",
+      "gameId": "173200146:208",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 105.4,
+        "y": 9.41,
+        "z": -123.44
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-069",
+      "gameId": "173200146:209",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 106.35,
+        "y": 9.41,
+        "z": -77.16
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-070",
+      "gameId": "173200217:202",
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "surfaceId": "surf-2f-vip-walk-041",
+      "position": {
+        "x": -23.53,
+        "y": 63.93,
+        "z": 98.73
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "顶层专用梯厅",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-071",
+      "gameId": "173200217:205",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "position": {
+        "x": -17.79,
+        "y": 39.46,
+        "z": 8.58
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "起居室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-072",
+      "gameId": "173200233:201",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-003",
+      "position": {
+        "x": -37.21,
+        "y": 46.65,
+        "z": 51.76
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "枢纽仓储区二层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-073",
+      "gameId": "173200234:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 133.03,
+        "y": 40.64,
+        "z": -67.66
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-074",
+      "gameId": "173200235:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 40.03,
+        "y": 38.78,
+        "z": -63.61
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-075",
+      "gameId": "173200313:208",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 20.48,
+        "y": 28.45,
+        "z": 61.91
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "2 号仓库",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-076",
+      "gameId": "173200313:209",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 41.2,
+        "y": 11.22,
+        "z": -107.1
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "3 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-077",
+      "gameId": "173200313:210",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": -2.85,
+        "y": 28.45,
+        "z": 104.65
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "3 号仓库",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-078",
+      "gameId": "173200313:211",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 9.11,
+        "y": 28.45,
+        "z": 72.54
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "2 号仓库",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-079",
+      "gameId": "173200313:212",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 52.87,
+        "y": 28.45,
+        "z": 67.93
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-080",
+      "gameId": "173200313:213",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "position": {
+        "x": 31.97,
+        "y": 48.87,
+        "z": 56.22
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "枢纽 2 号室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-081",
+      "gameId": "173200313:214",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 50.48,
+        "y": 28.45,
+        "z": 77.17
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-082",
+      "gameId": "173200313:215",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-007",
+      "position": {
+        "x": 48.59,
+        "y": 25.51,
+        "z": 3.75
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "检修站与仓储区连接室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-083",
+      "gameId": "173200313:216",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 70.13,
+        "y": 11.17,
+        "z": -87.22
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "1 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-084",
+      "gameId": "173200313:217",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-007",
+      "position": {
+        "x": 43.88,
+        "y": 25.51,
+        "z": 5.39
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "检修站与仓储区连接室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-085",
+      "gameId": "173200313:218",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 41.79,
+        "y": 28.45,
+        "z": 76.79
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-086",
+      "gameId": "173200313:219",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 51.69,
+        "y": 28.45,
+        "z": 72.54
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "一号仓库通道",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-087",
+      "gameId": "173200313:220",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 73.48,
+        "y": 11.17,
+        "z": -89.59
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "1 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-088",
+      "gameId": "173200320:209",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-049",
+      "position": {
+        "x": -63.75,
+        "y": 16.82,
+        "z": -32.22
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "安保中心 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-089",
+      "gameId": "173200320:210",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 111.39,
+        "y": 38.43,
+        "z": -7.92
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-090",
+      "gameId": "173200320:211",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 135.73,
+        "y": 40.59,
+        "z": -95.24
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-091",
+      "gameId": "173200320:212",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 27,
+        "y": 13.67,
+        "z": -29.67
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "安保中心 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-092",
+      "gameId": "173200320:213",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 18.69,
+        "y": 13.44,
+        "z": -124.76
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-093",
+      "gameId": "173200320:214",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 3.8,
+        "y": 40.55,
+        "z": -205.14
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-094",
+      "gameId": "173200320:215",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-049",
+      "position": {
+        "x": -52.13,
+        "y": 16.82,
+        "z": -28.2
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "安保中心 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-095",
+      "gameId": "173200320:216",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 49.53,
+        "y": 38.78,
+        "z": -65.94
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 2 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-096",
+      "gameId": "173200320:217",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-049",
+      "position": {
+        "x": -66.68,
+        "y": 16.83,
+        "z": -32.37
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "安保中心 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-097",
+      "gameId": "173200320:218",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 27.85,
+        "y": 13.44,
+        "z": -91.75
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-098",
+      "gameId": "173200320:219",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 141.32,
+        "y": 40.59,
+        "z": -94.6
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-099",
+      "gameId": "173200320:220",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 141.35,
+        "y": 40.59,
+        "z": -65.77
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-100",
+      "gameId": "173200320:221",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 25.81,
+        "y": 13.44,
+        "z": -102.11
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-101",
+      "gameId": "173200320:222",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -37.23,
+        "y": 13.44,
+        "z": -97.78
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "样本收押区 · 1 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-102",
+      "gameId": "173200320:223",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 132.64,
+        "y": 40.59,
+        "z": -93.01
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-103",
+      "gameId": "173200320:224",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 144.98,
+        "y": 40.59,
+        "z": -82.47
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-104",
+      "gameId": "173200433:201",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 39.6,
+        "y": 11.28,
+        "z": -56.75
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-105",
+      "gameId": "173200433:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 24.59,
+        "y": 11.2,
+        "z": -47.98
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-106",
+      "gameId": "173200433:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 14.29,
+        "y": 11.2,
+        "z": -67.85
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-107",
+      "gameId": "173200435:201",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 68.29,
+        "y": 6.19,
+        "z": -28.63
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-108",
+      "gameId": "173200435:202",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 61.26,
+        "y": 6.19,
+        "z": -20.78
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-109",
+      "gameId": "173200435:203",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 51.26,
+        "y": 6.19,
+        "z": -26.96
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "检修站下层平台室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-110",
+      "gameId": "173200438:201",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 46.07,
+        "y": 28.45,
+        "z": 34.81
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-111",
+      "gameId": "173200438:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 21.09,
+        "y": 28.45,
+        "z": 42.56
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-112",
+      "gameId": "173200438:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 21.25,
+        "y": 28.45,
+        "z": 33.17
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区左侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-113",
+      "gameId": "173200440:201",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -14.29,
+        "y": 30.11,
+        "z": 36.76
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-114",
+      "gameId": "173200440:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -38.11,
+        "y": 30.04,
+        "z": 51.14
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-115",
+      "gameId": "173200440:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -42.28,
+        "y": 30.04,
+        "z": 36.34
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-116",
+      "gameId": "173200485:206",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 18.67,
+        "y": 35.14,
+        "z": -119.41
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-117",
+      "gameId": "173200485:207",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 28.89,
+        "y": 35.14,
+        "z": -114.61
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-118",
+      "gameId": "173200509:202",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -22.01,
+        "y": 30.06,
+        "z": 26.8
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "仓储区右侧作战区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-119",
+      "gameId": "173200531:204",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "position": {
+        "x": 67.4,
+        "y": 48.87,
+        "z": 46.2
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "枢纽 1 号室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-120",
+      "gameId": "173200531:208",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "position": {
+        "x": 29.94,
+        "y": 48.93,
+        "z": 62.29
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "枢纽 2 号室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-121",
+      "gameId": "173200008:203",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 44.75,
+        "y": 11.25,
+        "z": -101.65
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "2 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-122",
+      "gameId": "173200008:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 48.4,
+        "y": 11.17,
+        "z": -107.25
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "2 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-123",
+      "gameId": "173200033:201",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": -11.81,
+        "y": 28.45,
+        "z": 58.13
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "2 号仓库",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-124",
+      "gameId": "173200041:205",
+      "floor": 1,
+      "sublayerId": "1f-hub-mid",
+      "surfaceId": "surf-1f-hub-mid-walk-001",
+      "position": {
+        "x": 9.39,
+        "y": 39.82,
+        "z": 24.58
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "总控枢纽",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-125",
+      "gameId": "173200163:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 26.52,
+        "y": 35.14,
+        "z": -123.49
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-126",
+      "gameId": "173200163:207",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 26.45,
+        "y": 35.14,
+        "z": -104.47
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-127",
+      "gameId": "173200163:208",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 25.1,
+        "y": 35.14,
+        "z": -103.96
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-128",
+      "gameId": "173200166:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -35.78,
+        "y": 40.53,
+        "z": -204.5
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-129",
+      "gameId": "173200166:206",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -39.68,
+        "y": 40.53,
+        "z": -204.5
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-130",
+      "gameId": "173200166:208",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -43.07,
+        "y": 40.53,
+        "z": -200.22
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-131",
+      "gameId": "173200170:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 152.76,
+        "y": 41.01,
+        "z": -104.74
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-132",
+      "gameId": "173200170:204",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 140.93,
+        "y": 40.59,
+        "z": -112.48
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-133",
+      "gameId": "173200170:205",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 139.08,
+        "y": 40.59,
+        "z": -109.23
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-134",
+      "gameId": "173200173:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 119.29,
+        "y": 38.51,
+        "z": -24.14
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-135",
+      "gameId": "173200173:203",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 123.09,
+        "y": 38.43,
+        "z": -13.3
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-136",
+      "gameId": "173200174:206",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 119.34,
+        "y": 38.43,
+        "z": -23.7
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-137",
+      "gameId": "173200174:208",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 121.77,
+        "y": 38.43,
+        "z": -14.59
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-138",
+      "gameId": "173200249:202",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-080",
+      "position": {
+        "x": 23.55,
+        "y": 32.77,
+        "z": -36.76
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "庄园花园",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-139",
+      "gameId": "173200249:203",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-080",
+      "position": {
+        "x": 28.32,
+        "y": 32.77,
+        "z": -33.54
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "庄园花园",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-140",
+      "gameId": "173200250:201",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": -1.96,
+        "y": 4.21,
+        "z": 37.19
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-141",
+      "gameId": "173200250:202",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 0.6,
+        "y": 4.21,
+        "z": 32.28
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-142",
+      "gameId": "173200250:203",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": -1.45,
+        "y": 4.21,
+        "z": 39.88
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-143",
+      "gameId": "173200250:205",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-086",
+      "position": {
+        "x": 9.65,
+        "y": 4.95,
+        "z": 33.54
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-144",
+      "gameId": "173200250:206",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 8,
+        "y": 4.21,
+        "z": 51.28
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-145",
+      "gameId": "173200250:207",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 5.61,
+        "y": 4.21,
+        "z": 32.38
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-146",
+      "gameId": "173200250:213",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 2.28,
+        "y": 4.21,
+        "z": 47.15
+      },
+      "lootType": 2,
+      "lootTypeKey": "data_case",
+      "lootTypeName": "数据机箱",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-147",
+      "gameId": "173200251:201",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "position": {
+        "x": -14.87,
+        "y": 39.48,
+        "z": 20.07
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "起居室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-148",
+      "gameId": "173200251:202",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-084",
+      "position": {
+        "x": -30.52,
+        "y": 40.99,
+        "z": 67.75
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "电子设备间",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-149",
+      "gameId": "173200251:204",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-079",
+      "position": {
+        "x": -7.11,
+        "y": 41.88,
+        "z": 48.42
+      },
+      "lootType": 3,
+      "lootTypeKey": "storage_rack",
+      "lootTypeName": "存盘机柜",
+      "roomName": "首领房间",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-150",
+      "gameId": "173200008:204",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 53.79,
+        "y": 11.23,
+        "z": -106.88
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "2 号检修室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-151",
+      "gameId": "173200033:205",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": -19.1,
+        "y": 28.45,
+        "z": 67.46
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "2 号仓库",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-1f-152",
+      "gameId": "173200041:202",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "position": {
+        "x": 2.99,
+        "y": 45.45,
+        "z": 32.89
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "总控枢纽",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-153",
+      "gameId": "173200122:207",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 8.43,
+        "y": 13.71,
+        "z": -36.39
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "安保中心 · 3 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-154",
+      "gameId": "173200163:206",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 27.98,
+        "y": 35.84,
+        "z": -114.21
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-155",
+      "gameId": "173200166:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -42.2,
+        "y": 40.53,
+        "z": -204.51
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-156",
+      "gameId": "173200166:202",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -33.14,
+        "y": 40.53,
+        "z": -204.63
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-157",
+      "gameId": "173200166:207",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -42.15,
+        "y": 40.53,
+        "z": -197.87
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "供电中心 · 6 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-158",
+      "gameId": "173200173:205",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 122.72,
+        "y": 38.43,
+        "z": -20.5
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "研究区 · 4 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-159",
+      "gameId": "173200249:210",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-080",
+      "position": {
+        "x": 26.43,
+        "y": 32.77,
+        "z": -26.61
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "庄园花园",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-160",
+      "gameId": "173200250:204",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 12.48,
+        "y": 4.21,
+        "z": 44.67
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "记忆中心",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-161",
+      "gameId": "173200251:205",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-076",
+      "position": {
+        "x": 20.06,
+        "y": 39.48,
+        "z": 42.37
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "首领办公室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-162",
+      "gameId": "173200251:206",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-076",
+      "position": {
+        "x": 10.93,
+        "y": 39.48,
+        "z": 22.07
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "首领办公室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-163",
+      "gameId": "173200251:207",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-083",
+      "position": {
+        "x": -4.19,
+        "y": 36.46,
+        "z": 32.35
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "庄园入口",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-164",
+      "gameId": "173200251:208",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "position": {
+        "x": -20.06,
+        "y": 39.46,
+        "z": 7.3
+      },
+      "lootType": 0,
+      "lootTypeKey": "elec_safe",
+      "lootTypeName": "电子保险箱",
+      "roomName": "起居室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-165",
+      "gameId": "173200251:209",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "position": {
+        "x": -27.16,
+        "y": 39.21,
+        "z": 13.83
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "起居室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-3f-166",
+      "gameId": "173200251:210",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "position": {
+        "x": -28.07,
+        "y": 39.48,
+        "z": 39.83
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "会议室",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    },
+    {
+      "id": "loot-2f-167",
+      "gameId": "173200505:201",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": -11.65,
+        "y": 35.14,
+        "z": -127.2
+      },
+      "lootType": 1,
+      "lootTypeKey": "mech_safe",
+      "lootTypeName": "机械保险箱",
+      "roomName": "样本收押区 · 5 区",
+      "attachment": "on-surface",
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "四类物资候选刷新点，实际刷新以本局为准"
+    }
+  ],
+  "tacticalFeatures": [
+    {
+      "id": "f1-boss-frag-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 检修站北廊",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 28.0,
+        "y": 11.3,
+        "z": -96.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "检修站走廊"
+      }
+    },
+    {
+      "id": "f1-boss-frag-2",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 检修站作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 28.0,
+        "y": 11.3,
+        "z": -62.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "检修站作战区"
+      }
+    },
+    {
+      "id": "f1-boss-frag-3",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 检修站中央区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "position": {
+        "x": 47.0,
+        "y": 20.8,
+        "z": -31.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "检修站中央区"
+      }
+    },
+    {
+      "id": "f1-boss-frag-4",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 仓储区南通道",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 10.0,
+        "y": 28.5,
+        "z": 84.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "仓储区"
+      }
+    },
+    {
+      "id": "f1-boss-lower-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 检修站下层平台",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "position": {
+        "x": 60.0,
+        "y": 6.3,
+        "z": -30.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "检修站下层平台"
+      }
+    },
+    {
+      "id": "f1-boss-lower-2",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 仓储区右侧作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "position": {
+        "x": -28.0,
+        "y": 30.1,
+        "z": 36.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "仓储区右侧作战区"
+      }
+    },
+    {
+      "id": "f1-boss-lower-3",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 仓储区左侧作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 33.0,
+        "y": 28.5,
+        "z": 37.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "仓储区左侧作战区"
+      }
+    },
+    {
+      "id": "f1-boss-nofrag-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "无碎片 Boss · 总控枢纽",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "position": {
+        "x": 1.5,
+        "y": 45.5,
+        "z": 37.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "总控枢纽"
+      }
+    },
+    {
+      "id": "f1-keycard-1",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 2 号检修室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 32.5,
+        "y": 11.3,
+        "z": -101.6
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f1-redroom-1",
+        "roomHint": "2 号检修室"
+      }
+    },
+    {
+      "id": "f1-keycard-2",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 2 号仓库",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": -11.0,
+        "y": 28.5,
+        "z": 66.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f1-redroom-4",
+        "roomHint": "2 号仓库"
+      }
+    },
+    {
+      "id": "f1-event-1",
+      "geometryType": "point",
+      "category": "event_pillar",
+      "name": "事件桩 · 检修连接室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-015",
+      "position": {
+        "x": 19.5,
+        "y": 24.9,
+        "z": -3.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "roomHint": "检修站与仓储区连接室"
+      }
+    },
+    {
+      "id": "f1-switch-1",
+      "geometryType": "point",
+      "category": "power_switch",
+      "name": "必拉电闸 · 能源层总控电闸",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "position": {
+        "x": 12.23,
+        "y": 45.45,
+        "z": 39.27
+      },
+      "attachment": "shaft-adjacent",
+      "snapDistance": 0.227,
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "固定设施",
+      "meta": {
+        "unlocksLinkIds": [
+          "link-00"
+        ],
+        "roomHint": "总控枢纽"
+      }
+    },
+    {
+      "id": "f2-boss-frag-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 限时怪物撤离点",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-053",
+      "position": {
+        "x": -10.5,
+        "y": 12.4,
+        "z": -270.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "限时怪物撤离点"
+      }
+    },
+    {
+      "id": "f2-boss-frag-2",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 供电中心南区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -10.5,
+        "y": 40.6,
+        "z": -187.0
+      },
+      "attachment": "shaft-adjacent",
+      "snapDistance": 4.81,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "供电中心"
+      }
+    },
+    {
+      "id": "f2-boss-frag-3",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 样本收押区八角厅西",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -18.0,
+        "y": 13.6,
+        "z": -110.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "样本收押区 · 1 区"
+      }
+    },
+    {
+      "id": "f2-boss-frag-4",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 样本收押区八角厅东",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -3.0,
+        "y": 13.6,
+        "z": -110.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "样本收押区 · 1 区"
+      }
+    },
+    {
+      "id": "f2-boss-frag-5",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 安保中心 5 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "position": {
+        "x": -11.0,
+        "y": 13.6,
+        "z": -48.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "安保中心 · 5 区"
+      }
+    },
+    {
+      "id": "f2-boss-frag-6",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 安保中心 1 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-049",
+      "position": {
+        "x": -62.0,
+        "y": 16.9,
+        "z": -27.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "安保中心 · 1 区"
+      }
+    },
+    {
+      "id": "f2-boss-frag-7",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 安保东下室",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 49.0,
+        "y": 13.7,
+        "z": 9.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "安保中心"
+      }
+    },
+    {
+      "id": "f2-boss-frag-8",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss · 研究区 4 区南厅",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 95.0,
+        "y": 40.6,
+        "z": -12.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "current_layer",
+        "priority": "must_fight",
+        "roomHint": "研究区 · 4 区"
+      }
+    },
+    {
+      "id": "f2-boss-lower-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 地下四方阵西北",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 69.0,
+        "y": 9.5,
+        "z": -120.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "研究区 · 6 区（地下四方阵）"
+      }
+    },
+    {
+      "id": "f2-boss-lower-2",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 地下四方阵东南",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 105.0,
+        "y": 9.5,
+        "z": -80.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "研究区 · 6 区（地下四方阵）"
+      }
+    },
+    {
+      "id": "f2-boss-lower-3",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 地下四方阵西南",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "position": {
+        "x": 68.0,
+        "y": 9.5,
+        "z": -80.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "研究区 · 6 区（地下四方阵）"
+      }
+    },
+    {
+      "id": "f2-boss-lower-4",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "碎片 Boss（下层）· 安保南连廊",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 35.0,
+        "y": 13.7,
+        "z": -3.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "fragment_chance",
+        "position": "lower_layer",
+        "priority": "must_fight",
+        "roomHint": "安保中心"
+      }
+    },
+    {
+      "id": "f2-boss-nofrag-1",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "无碎片 Boss · 供电中心北廊",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -10.5,
+        "y": 13.6,
+        "z": -216.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "供电中心"
+      }
+    },
+    {
+      "id": "f2-boss-nofrag-2",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "无碎片 Boss · 安保中心西室",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "position": {
+        "x": -9.0,
+        "y": 13.6,
+        "z": -16.0
+      },
+      "attachment": "shaft-adjacent",
+      "snapDistance": 9.53,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "安保中心"
+      }
+    },
+    {
+      "id": "f2-boss-nofrag-3",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "无碎片 Boss · 安保中心 3 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 17.0,
+        "y": 13.7,
+        "z": -18.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "安保中心 · 3 区"
+      }
+    },
+    {
+      "id": "f2-boss-nofrag-4",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "无碎片 Boss · 研究区 3 区东廊",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 122.0,
+        "y": 40.6,
+        "z": -88.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "研究区 · 3 区"
+      }
+    },
+    {
+      "id": "f2-boss-nofrag-5",
+      "geometryType": "point",
+      "category": "boss",
+      "name": "最终 Boss · 专用电梯厅撤离区",
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "surfaceId": "surf-2f-vip-walk-041",
+      "position": {
+        "x": -9.0,
+        "y": 64.1,
+        "z": 93.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "每局随机刷新，以实机为准",
+      "meta": {
+        "drop": "none",
+        "position": "current_layer",
+        "priority": "optional",
+        "roomHint": "顶层专用梯厅"
+      }
+    },
+    {
+      "id": "f2-keycard-1",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 供电中心 6 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -38.0,
+        "y": 40.6,
+        "z": -196.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f2-redroom-1",
+        "roomHint": "供电中心 · 6 区"
+      }
+    },
+    {
+      "id": "f2-keycard-2",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 样本收押区 5 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 22.0,
+        "y": 35.1,
+        "z": -116.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f2-redroom-2",
+        "roomHint": "样本收押区 · 5 区"
+      }
+    },
+    {
+      "id": "f2-keycard-3",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 研究区 3 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 139.0,
+        "y": 40.6,
+        "z": -87.5
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f2-redroom-3",
+        "roomHint": "研究区 · 3 区"
+      }
+    },
+    {
+      "id": "f2-keycard-4",
+      "geometryType": "point",
+      "category": "keycard",
+      "name": "房卡 · 研究区 4 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 138.2,
+        "y": 40.6,
+        "z": -68.5
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "linkedRoomId": "f2-redroom-4",
+        "roomHint": "研究区 · 4 区"
+      }
+    },
+    {
+      "id": "f2-event-1",
+      "geometryType": "point",
+      "category": "event_pillar",
+      "name": "事件桩 · 研究区 3 区东室",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 141.0,
+        "y": 40.6,
+        "z": -87.0
+      },
+      "attachment": "shaft-adjacent",
+      "snapDistance": 4.62,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "roomHint": "研究区 · 3 区"
+      }
+    },
+    {
+      "id": "f2-event-2",
+      "geometryType": "point",
+      "category": "event_pillar",
+      "name": "事件桩 · 研究区 4 区南室",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "position": {
+        "x": 118.0,
+        "y": 38.5,
+        "z": -1.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "roomHint": "研究区 · 4 区"
+      }
+    },
+    {
+      "id": "f2-switch-1",
+      "geometryType": "point",
+      "category": "power_switch",
+      "name": "必拉电闸 · 实验层总控电闸",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -10.24,
+        "y": 13.85,
+        "z": -176.99
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "html-model",
+      "verification": "baseline-html",
+      "spawnCondition": "固定设施",
+      "meta": {
+        "unlocksLinkIds": [
+          "link-09"
+        ],
+        "roomHint": "供电中心"
+      }
+    },
+    {
+      "id": "f2-extract-1",
+      "geometryType": "point",
+      "category": "extraction",
+      "name": "撤离点 · 限时怪物撤离点",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-053",
+      "position": {
+        "x": -10.5,
+        "y": 12.4,
+        "z": -286.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "roomHint": "实验层北端"
+      }
+    },
+    {
+      "id": "f2-extract-2",
+      "geometryType": "point",
+      "category": "extraction",
+      "name": "撤离点 · 最终 Boss 撤离点",
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "surfaceId": "surf-2f-vip-walk-041",
+      "position": {
+        "x": -9.0,
+        "y": 64.1,
+        "z": 93.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "bialytv-ref",
+      "verification": "unverified",
+      "spawnCondition": "参考社区战术图，待实机复核",
+      "meta": {
+        "roomHint": "顶层专用梯厅"
+      }
+    },
+    {
+      "id": "f1-redroom-1",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "2 号检修室（红房）",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 32.5,
+        "y": 11.3,
+        "z": -101.6
+      },
+      "polygon": [
+        26.17,
+        -107.43,
+        36.33,
+        -107.43,
+        36.33,
+        -109.01,
+        41.78,
+        -109.01,
+        41.78,
+        -104.32,
+        37.64,
+        -104.32,
+        37.64,
+        -95.02,
+        26.17,
+        -95.02
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "能源层北西侧门禁红房（已由 1F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f1-keycard-1"
+      }
+    },
+    {
+      "id": "f1-redroom-2",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "枢纽 1 号室（红房）",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "position": {
+        "x": 64.62,
+        "y": 48.9,
+        "z": 48.09
+      },
+      "polygon": [
+        60.37,
+        46.71,
+        63.91,
+        43.99,
+        69.22,
+        43.99,
+        69.22,
+        52.89,
+        60.37,
+        52.89
+      ],
+      "attachment": "on-surface",
+      "source": "bialytv-ref",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "门禁红房区域（参考手绘图，待实机复核门线）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f1-redroom-3",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "枢纽 2 号室（红房）",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "position": {
+        "x": 30.26,
+        "y": 48.9,
+        "z": 59.58
+      },
+      "polygon": [
+        27.12,
+        55.86,
+        33.39,
+        55.86,
+        33.39,
+        63.3,
+        27.12,
+        63.3
+      ],
+      "attachment": "on-surface",
+      "source": "bialytv-ref",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "门禁红房区域（参考手绘图，待实机复核门线）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f1-redroom-4",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "3 号仓库（红房）",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 4.2,
+        "y": 28.5,
+        "z": 68.0
+      },
+      "polygon": [
+        16.94,
+        76.72,
+        16.94,
+        73.37,
+        4.27,
+        73.36,
+        4.27,
+        76.36,
+        -0.81,
+        76.36,
+        -0.81,
+        72.93,
+        -2.79,
+        71.07,
+        -5.85,
+        71.07,
+        -5.85,
+        68.44,
+        -7.51,
+        68.44,
+        -7.51,
+        74.33,
+        -12.01,
+        74.33,
+        -13.54,
+        72.86,
+        -20.25,
+        72.86,
+        -20.25,
+        63.6,
+        -13.01,
+        57.63,
+        -8.65,
+        57.63,
+        -8.65,
+        65.98,
+        -7.51,
+        65.98,
+        -7.51,
+        66.68,
+        -5.85,
+        66.68,
+        -5.85,
+        62.3,
+        19.23,
+        62.3,
+        19.23,
+        59.5,
+        24.92,
+        59.5,
+        24.92,
+        76.72
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "能源层南西侧 3 号仓库门禁红房（已由 1F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f1-keycard-2"
+      }
+    },
+    {
+      "id": "f1-redroom-5",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "检修连接室（红房）",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-007",
+      "position": {
+        "x": 42.5,
+        "y": 25.6,
+        "z": 2.4
+      },
+      "polygon": [
+        49.37,
+        -4.69,
+        49.37,
+        7.85,
+        42.7,
+        7.85,
+        42.7,
+        3.33,
+        37.62,
+        3.33,
+        37.62,
+        8.66,
+        34.72,
+        8.66,
+        34.72,
+        0.11,
+        40.3,
+        0.11,
+        40.3,
+        -1.43,
+        45.01,
+        -1.43,
+        45.01,
+        -4.69
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "能源层中东侧门禁红房（已由 1F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f2-redroom-1",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "供电中心 · 6 区（红房）",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -37.7,
+        "y": 40.6,
+        "z": -197.31
+      },
+      "polygon": [
+        -43.37,
+        -206.67,
+        -32.04,
+        -206.67,
+        -32.03,
+        -187.95,
+        -43.37,
+        -187.95
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层门禁红房区域（已由 2F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f2-keycard-1"
+      }
+    },
+    {
+      "id": "f2-redroom-2",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "样本收押区 · 5 区东上层（红房）",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "position": {
+        "x": 23.2,
+        "y": 35.1,
+        "z": -115.5
+      },
+      "polygon": [
+        17.15,
+        -126.27,
+        27.64,
+        -126.27,
+        27.64,
+        -116.09,
+        29.15,
+        -116.09,
+        29.15,
+        -112.15,
+        27.64,
+        -112.15,
+        27.64,
+        -102.73,
+        23.74,
+        -102.73,
+        23.74,
+        -107.64,
+        19.54,
+        -107.64,
+        19.54,
+        -111.66,
+        23.77,
+        -111.66,
+        23.77,
+        -114.91,
+        18.12,
+        -114.91,
+        18.12,
+        -120.73,
+        17.15,
+        -120.73
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层门禁红房区域（已由 2F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f2-keycard-2"
+      }
+    },
+    {
+      "id": "f2-redroom-3",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "研究区 · 东侧回字室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 139.0,
+        "y": 40.6,
+        "z": -87.5
+      },
+      "polygon": [
+        131.68,
+        -95.39,
+        145.62,
+        -95.39,
+        145.62,
+        -79.57,
+        133.21,
+        -79.57,
+        133.2,
+        -87.14,
+        131.68,
+        -87.13
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层门禁红房区域（已由 2F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f2-keycard-3",
+        "holes": [
+          [
+            135.29,
+            -91.41,
+            135.29,
+            -86.14,
+            142.29,
+            -86.14,
+            142.3,
+            -91.41
+          ]
+        ]
+      }
+    },
+    {
+      "id": "f2-redroom-4",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "研究区 · 东南室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 138.2,
+        "y": 40.6,
+        "z": -68.5
+      },
+      "polygon": [
+        131.66,
+        -73.32,
+        145.4,
+        -73.32,
+        145.4,
+        -65.06,
+        137.04,
+        -65.06,
+        137.04,
+        -63.02,
+        131.66,
+        -63.02
+      ],
+      "attachment": "shaft-adjacent",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层门禁红房区域（已由 2F 游戏实机截图核验精确边界）",
+      "meta": {
+        "requiredKeycardId": "f2-keycard-4"
+      }
+    },
+    {
+      "id": "f2-redroom-5",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "样本收押区 · 东下层北室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 21.5,
+        "y": 13.6,
+        "z": -115.8
+      },
+      "polygon": [
+        15.66,
+        -125.72,
+        20.13,
+        -125.72,
+        20.13,
+        -123.32,
+        20.69,
+        -123.04,
+        27.38,
+        -123.04,
+        27.38,
+        -107.37,
+        15.47,
+        -107.37,
+        15.47,
+        -112.96,
+        15.66,
+        -113.09
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层样本收押区东侧下层门禁红房（已由 2F 游戏实机截图核验）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f2-redroom-6",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "样本收押区 · 东下层南室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": 22.1,
+        "y": 13.6,
+        "z": -97.6
+      },
+      "polygon": [
+        15.47,
+        -106.08,
+        28.72,
+        -106.07,
+        28.72,
+        -89.28,
+        15.47,
+        -89.28
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层样本收押区东侧下层门禁红房（已由 2F 游戏实机截图核验）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f2-redroom-7",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "样本收押区 · 西下层南室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -45.0,
+        "y": 13.6,
+        "z": -98.5
+      },
+      "polygon": [
+        -36.3,
+        -90.06,
+        -40.01,
+        -90.06,
+        -40.01,
+        -91.67,
+        -53.75,
+        -91.67,
+        -53.75,
+        -105.58,
+        -36.95,
+        -105.58,
+        -36.95,
+        -104.2,
+        -36.3,
+        -104.2
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层样本收押区西侧下层门禁红房（已由 2F 游戏实机截图核验）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f2-redroom-8",
+      "geometryType": "polygon",
+      "category": "red_room",
+      "name": "样本收押区 · 西下层北室（红房）",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -45.0,
+        "y": 13.6,
+        "z": -116.5
+      },
+      "polygon": [
+        -47.79,
+        -106.78,
+        -47.79,
+        -109.14,
+        -51.85,
+        -109.14,
+        -51.85,
+        -122.03,
+        -53.45,
+        -122.03,
+        -53.45,
+        -125.29,
+        -46.46,
+        -125.29,
+        -46.23,
+        -125.58,
+        -43.36,
+        -125.58,
+        -43.02,
+        -125.29,
+        -42.34,
+        -125.29,
+        -38.85,
+        -121.47,
+        -36.31,
+        -116.56,
+        -36.31,
+        -106.78
+      ],
+      "attachment": "on-surface",
+      "source": "game-screenshot-2026-12-27",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "实验层样本收押区西侧下层门禁红房（已由 2F 游戏实机截图核验）",
+      "meta": {
+        "requiredKeycardId": null
+      }
+    },
+    {
+      "id": "f2-sync-probe-v101",
+      "geometryType": "point",
+      "category": "event_pillar",
+      "name": "双端同步验证点（v1.0.1 新增 · 2F 研究区）",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "position": {
+        "x": 62.0,
+        "y": 38.9,
+        "z": -76.0
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "sync-test",
+      "verification": "synthetic-test",
+      "spawnCondition": "仅用于验证 Web / EXE 新版本切换与断网回退",
+      "meta": {
+        "roomHint": "研究区 · 2 区"
+      }
+    }
+  ],
+  "labels": [
+    {
+      "id": "label-1f-01",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": 28.41,
+        "y": 28.45,
+        "z": 84.38
+      },
+      "name": "仓储区",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-1f-02",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-003",
+      "position": {
+        "x": -9.14,
+        "y": 46.63,
+        "z": 37.2
+      },
+      "name": "总控枢纽",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-1f-03",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "position": {
+        "x": 26.92,
+        "y": 11.19,
+        "z": -75.48
+      },
+      "name": "设备检修站",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-04",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": 72.79,
+        "y": 40.59,
+        "z": -116.99
+      },
+      "name": "研究区",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-05",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "position": {
+        "x": 14.31,
+        "y": 13.43,
+        "z": -17.35
+      },
+      "name": "安保中心",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-06",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -10.77,
+        "y": 13.52,
+        "z": -107.98
+      },
+      "name": "样本收押区",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-07",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "position": {
+        "x": -10.47,
+        "y": 40.63,
+        "z": -196.01
+      },
+      "name": "供电中心",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-3f-08",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-083",
+      "position": {
+        "x": -4.26,
+        "y": 36.48,
+        "z": 31.45
+      },
+      "name": "「魂龛」主机区",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-1f-09",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "position": {
+        "x": 12.23,
+        "y": 45.45,
+        "z": 39.27
+      },
+      "name": "总控电闸",
+      "kind": "power_switch",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-10",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "position": {
+        "x": -10.24,
+        "y": 13.85,
+        "z": -176.99
+      },
+      "name": "总控电闸",
+      "kind": "power_switch",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-2f-11",
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "surfaceId": "surf-2f-vip-walk-041",
+      "position": {
+        "x": -9,
+        "y": 64,
+        "z": 101
+      },
+      "name": "专用电梯厅",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    },
+    {
+      "id": "label-3f-12",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "position": {
+        "x": 9,
+        "y": 4.7,
+        "z": 45
+      },
+      "name": "记忆中心",
+      "kind": "zone",
+      "source": "html-model",
+      "verification": "baseline-html"
+    }
+  ]
+}

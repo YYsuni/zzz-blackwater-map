@@ -1,0 +1,131 @@
+{
+  "schemaVersion": "1.0.0",
+  "coverageNote": "首版仅覆盖经几何连通性校验的同层/斜坡与已确认电梯通道；未核验的 2F 东西弧线不参与寻路。",
+  "nodes": [
+    {
+      "id": "node-demo-room-1",
+      "kind": "room",
+      "label": "演示 1F 甲板",
+      "floor": 1,
+      "sublayerId": "demo-1f",
+      "surfaceId": "demo-deck-1",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": -1
+      },
+      "verified": true
+    },
+    {
+      "id": "node-demo-room-2",
+      "kind": "room",
+      "label": "演示 2F 甲板",
+      "floor": 2,
+      "sublayerId": "demo-2f",
+      "surfaceId": "demo-deck-2",
+      "position": {
+        "x": 19.5,
+        "y": 10,
+        "z": 5
+      },
+      "verified": true
+    },
+    {
+      "id": "node-demo-lift-a",
+      "kind": "link_station",
+      "label": "演示跨层电梯（入口/下）",
+      "floor": 1,
+      "sublayerId": "demo-1f",
+      "surfaceId": "demo-deck-1",
+      "position": {
+        "x": 0,
+        "y": 12,
+        "z": -1.6
+      },
+      "verified": true
+    },
+    {
+      "id": "node-demo-lift-b",
+      "kind": "link_station",
+      "label": "演示跨层电梯（出口/上）",
+      "floor": 2,
+      "sublayerId": "demo-2f",
+      "surfaceId": "demo-deck-2",
+      "position": {
+        "x": 18,
+        "y": 10,
+        "z": 5
+      },
+      "verified": true
+    }
+  ],
+  "edges": [
+    {
+      "id": "edge-demo-lift",
+      "from": "node-demo-lift-a",
+      "to": "node-demo-lift-b",
+      "kind": "cross_floor_elevator",
+      "linkId": "demo-lift",
+      "bidirectional": true,
+      "cost": 35.0,
+      "costType": "estimated",
+      "gate": null,
+      "verified": true,
+      "polyline": [
+        {
+          "x": 0,
+          "y": 12,
+          "z": -1.6
+        },
+        {
+          "x": 18,
+          "y": 10,
+          "z": 5
+        }
+      ]
+    },
+    {
+      "id": "edge-walk-001",
+      "from": "node-demo-room-1",
+      "to": "node-demo-lift-a",
+      "kind": "walk",
+      "linkId": null,
+      "bidirectional": true,
+      "cost": 0.5,
+      "costType": "geometry_units",
+      "gate": null,
+      "verified": true,
+      "polyline": [
+        {
+          "x": 0,
+          "y": 12.0,
+          "z": -1.6
+        }
+      ]
+    },
+    {
+      "id": "edge-walk-002",
+      "from": "node-demo-room-2",
+      "to": "node-demo-lift-b",
+      "kind": "walk",
+      "linkId": null,
+      "bidirectional": true,
+      "cost": 1.5,
+      "costType": "geometry_units",
+      "gate": null,
+      "verified": true,
+      "polyline": [
+        {
+          "x": 19.5,
+          "y": 10.0,
+          "z": 5
+        },
+        {
+          "x": 18,
+          "y": 10.0,
+          "z": 5
+        }
+      ]
+    }
+  ]
+}

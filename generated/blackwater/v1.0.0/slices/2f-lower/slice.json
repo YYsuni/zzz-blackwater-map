@@ -1,0 +1,98 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "v1.0.0",
+  "floor": 2,
+  "sublayerId": "2f-lower",
+  "sublayerName": "下层",
+  "provisional": true,
+  "surfaceIds": [
+    "surf-2f-lower-walk-045",
+    "surf-2f-lower-walk-046",
+    "surf-2f-lower-walk-047",
+    "surf-2f-lower-walk-048",
+    "surf-2f-lower-walk-049",
+    "surf-2f-lower-walk-050",
+    "surf-2f-lower-walk-051",
+    "surf-2f-lower-walk-052",
+    "surf-2f-lower-walk-053"
+  ],
+  "slopeIds": [
+    "slope-2f-lower-walk-060",
+    "slope-2f-lower-walk-061",
+    "slope-2f-lower-walk-062",
+    "slope-2f-lower-walk-063",
+    "slope-2f-lower-walk-064",
+    "slope-2f-lower-walk-065",
+    "slope-2f-lower-walk-066",
+    "slope-2f-lower-walk-067",
+    "slope-2f-lower-walk-068",
+    "slope-2f-lower-walk-069",
+    "slope-2f-lower-walk-070",
+    "slope-2f-lower-walk-071",
+    "slope-2f-lower-walk-072",
+    "slope-2f-lower-walk-073",
+    "slope-2f-lower-walk-074",
+    "slope-2f-lower-walk-075",
+    "slope-2f-lower-walk-076",
+    "slope-2f-lower-walk-077"
+  ],
+  "origin": {
+    "x0": -77.0,
+    "z0": -303.0
+  },
+  "width": 405,
+  "height": 665,
+  "pixelsPerUnit": 2.0,
+  "axisDirection": {
+    "u": "+X",
+    "v": "+Z"
+  },
+  "pixelCenterConvention": "top-left pixel center at (x0, z0); u=(x-x0)*r, v=(z-z0)*r",
+  "validBoundsWorld": {
+    "minX": -70.84,
+    "maxX": 118.47,
+    "minZ": -296.02,
+    "maxZ": 22.81
+  },
+  "edgePixelCount": 6460,
+  "overlappingSurfacePairs": [
+    [
+      "surf-2f-lower-walk-045",
+      "surf-2f-lower-walk-047"
+    ],
+    [
+      "surf-2f-lower-walk-046",
+      "surf-2f-lower-walk-050"
+    ],
+    [
+      "surf-2f-lower-walk-046",
+      "surf-2f-lower-walk-052"
+    ]
+  ],
+  "roundTripMaxAxisErrorPx": 0.48,
+  "roundTripPass": true,
+  "files": {
+    "walkable": {
+      "file": "walkable.png",
+      "sha256": "c1540b60fb6b7c3592ef62cc7ec92a4fad1c69f78d2c5b9c8dfe75cd24be942b",
+      "size": 3339
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "23fbae06af6f9ec5d0954fb2083097a89894e99d3d53445e26a16e7c7c87bad3",
+      "size": 4051
+    },
+    "distance": {
+      "file": "distance.f32",
+      "sha256": "6cf96964eb4545d477116bcbb742390b4c45793ad868f4142650ce66a258a35a",
+      "size": 1077300,
+      "dtype": "float32-le",
+      "layout": "row-major-headerless"
+    }
+  },
+  "buildParams": {
+    "padUnits": 6.0,
+    "liftApertureRadiusUnits": 1.4,
+    "slopeVertexCount": 54
+  }
+}

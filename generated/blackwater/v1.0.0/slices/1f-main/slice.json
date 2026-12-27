@@ -1,0 +1,118 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "v1.0.0",
+  "floor": 1,
+  "sublayerId": "1f-main",
+  "sublayerName": "主通道",
+  "provisional": true,
+  "surfaceIds": [
+    "surf-1f-main-walk-006",
+    "surf-1f-main-walk-007",
+    "surf-1f-main-walk-008",
+    "surf-1f-main-walk-009",
+    "surf-1f-main-walk-010",
+    "surf-1f-main-walk-011",
+    "surf-1f-main-walk-012",
+    "surf-1f-main-walk-013",
+    "surf-1f-main-walk-015"
+  ],
+  "slopeIds": [
+    "slope-1f-main-walk-010",
+    "slope-1f-main-walk-011",
+    "slope-1f-main-walk-012",
+    "slope-1f-main-walk-013",
+    "slope-1f-main-walk-014",
+    "slope-1f-main-walk-015",
+    "slope-1f-main-walk-016",
+    "slope-1f-main-walk-017",
+    "slope-1f-main-walk-018",
+    "slope-1f-main-walk-019",
+    "slope-1f-main-walk-020",
+    "slope-1f-main-walk-021",
+    "slope-1f-main-walk-022",
+    "slope-1f-main-walk-023",
+    "slope-1f-main-walk-024",
+    "slope-1f-main-walk-025",
+    "slope-1f-main-walk-026",
+    "slope-1f-main-walk-027",
+    "slope-1f-main-walk-028",
+    "slope-1f-main-walk-029",
+    "slope-1f-main-walk-030",
+    "slope-1f-main-walk-031",
+    "slope-1f-main-walk-032",
+    "slope-1f-main-walk-033",
+    "slope-1f-main-walk-034",
+    "slope-1f-main-walk-035"
+  ],
+  "origin": {
+    "x0": -49.0,
+    "z0": -122.0
+  },
+  "width": 289,
+  "height": 469,
+  "pixelsPerUnit": 2.0,
+  "axisDirection": {
+    "u": "+X",
+    "v": "+Z"
+  },
+  "pixelCenterConvention": "top-left pixel center at (x0, z0); u=(x-x0)*r, v=(z-z0)*r",
+  "validBoundsWorld": {
+    "minX": -42.83,
+    "maxX": 88.12,
+    "minZ": -115.84,
+    "maxZ": 105.67
+  },
+  "edgePixelCount": 5116,
+  "overlappingSurfacePairs": [
+    [
+      "surf-1f-main-walk-006",
+      "surf-1f-main-walk-010"
+    ],
+    [
+      "surf-1f-main-walk-007",
+      "surf-1f-main-walk-011"
+    ],
+    [
+      "surf-1f-main-walk-008",
+      "surf-1f-main-walk-015"
+    ],
+    [
+      "surf-1f-main-walk-009",
+      "surf-1f-main-walk-011"
+    ],
+    [
+      "surf-1f-main-walk-011",
+      "surf-1f-main-walk-012"
+    ],
+    [
+      "surf-1f-main-walk-011",
+      "surf-1f-main-walk-013"
+    ]
+  ],
+  "roundTripMaxAxisErrorPx": 0.5,
+  "roundTripPass": true,
+  "files": {
+    "walkable": {
+      "file": "walkable.png",
+      "sha256": "3ad56cdf5df7245ea5698b1b4d50ba08917f95110f25586a62b9f59f00e49428",
+      "size": 2069
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "d91850187b890ebf1603e15d65bc0495946ecdb314a64ae16e9ffe1f15828a5f",
+      "size": 2804
+    },
+    "distance": {
+      "file": "distance.f32",
+      "sha256": "c36aab9b5238f7309caef4936c1ee6abc175900b25521a5f04f5c590af695bd7",
+      "size": 542164,
+      "dtype": "float32-le",
+      "layout": "row-major-headerless"
+    }
+  },
+  "buildParams": {
+    "padUnits": 6.0,
+    "liftApertureRadiusUnits": 1.4,
+    "slopeVertexCount": 78
+  }
+}

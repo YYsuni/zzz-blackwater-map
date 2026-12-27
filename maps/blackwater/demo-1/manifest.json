@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapId": "blackwater",
+  "mapVersion": "demo-1",
+  "minClientVersion": "1.0.0",
+  "gameBuild": "synthetic-demo",
+  "units": "map-units",
+  "axes": {
+    "east": "+X",
+    "north": "-Z",
+    "up": "+Y",
+    "yawZero": "north",
+    "yawDirection": "clockwise"
+  },
+  "sourceHash": "synthetic-demo-1",
+  "buildVersion": "map-build-1.0.0",
+  "isDemo": true,
+  "files": {
+    "geometry.json": {
+      "file": "geometry.json",
+      "size": 1649,
+      "sha256": "7e58c8d59136e066fbe25ea251775bcdd370ef059a9c8d2f42e573c594a76d17"
+    },
+    "features.json": {
+      "file": "features.json",
+      "size": 647,
+      "sha256": "3196df504a1bdef825ba31f18a197744b1ffad822db24958e7bb8261f6e64606"
+    },
+    "links.json": {
+      "file": "links.json",
+      "size": 1071,
+      "sha256": "9ce3ded8cbebc170a30c664c9abe6e36a7dea6c9b81716b3132795e80f7b067c"
+    },
+    "rooms.json": {
+      "file": "rooms.json",
+      "size": 514,
+      "sha256": "98b40e8e65438c288953113f82c0beb5e40e656dfb4c532cf00e68b1353a4e78"
+    },
+    "navgraph.json": {
+      "file": "navgraph.json",
+      "size": 2748,
+      "sha256": "535aba44769e84c100dd5ed14f7449080528011de2f0464308989a2d0c98728f"
+    }
+  }
+}

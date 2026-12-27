@@ -1,0 +1,239 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Blackwater PlayerPose v1",
+  "description": "黑水基地定位事件。每帧独立，未确定位置时不发送推测坐标。跨帧顺序、地图版本和引用完整性由接收端另行校验。",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "v",
+    "mapId",
+    "mapVersion",
+    "sessionId",
+    "source",
+    "seq",
+    "tCaptureMs",
+    "status",
+    "confidence",
+    "pose",
+    "linkId"
+  ],
+  "properties": {
+    "v": {
+      "const": 1
+    },
+    "mapId": {
+      "const": "blackwater"
+    },
+    "mapVersion": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "\\S",
+      "description": "地图发布版本，必须与地图清单完全一致。"
+    },
+    "sessionId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 96,
+      "pattern": "\\S",
+      "description": "每次独立的定位或回放会话使用新 ID。"
+    },
+    "source": {
+      "enum": [
+        "sim",
+        "vision",
+        "replay"
+      ]
+    },
+    "seq": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "会话内严格递增的安全整数，允许跳号。"
+    },
+    "tCaptureMs": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991,
+      "description": "相对会话起点的单调采集时间，毫秒。回放使用原始相对时间。"
+    },
+    "status": {
+      "enum": [
+        "tracking",
+        "uncertain",
+        "transition",
+        "lost"
+      ]
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "定位质量分，包含分层可靠度，不代表经校准的概率或方向精度。"
+    },
+    "pose": {
+      "oneOf": [
+        {
+          "$ref": "#/$defs/pose"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "linkId": {
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "\\S",
+          "description": "已确认的特殊连接 ID。只在过渡态使用。"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    }
+  },
+  "$defs": {
+    "pose": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "floor": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3,
+          "description": "逻辑大层。不能从 Y 高度直接反推。"
+        },
+        "sublayerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "\\S",
+          "description": "与地图版本一致的分层 ID。"
+        },
+        "surfaceId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 96,
+          "pattern": "\\S",
+          "description": "唯一承载面 ID，平面与斜坡均需注册。"
+        },
+        "x": {
+          "type": "number",
+          "description": "地图原始单位，向东为正。"
+        },
+        "y": {
+          "type": "number",
+          "description": "从承载面求得的高度，向上为正。"
+        },
+        "z": {
+          "type": "number",
+          "description": "地图原始单位，向南为正。"
+        },
+        "yawDeg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "角色朝向，正北零度、顺时针增加。无法观测时为 null。"
+        },
+        "viewYawDeg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0,
+          "exclusiveMaximum": 360,
+          "description": "镜头水平朝向，与角色朝向独立。未知为 null。"
+        },
+        "viewFovDeg": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 180,
+          "description": "已标定的水平视场角，未知为 null。"
+        }
+      },
+      "required": [
+        "floor",
+        "sublayerId",
+        "surfaceId",
+        "x",
+        "y",
+        "z",
+        "yawDeg",
+        "viewYawDeg",
+        "viewFovDeg"
+      ],
+      "if": {
+        "properties": {
+          "viewYawDeg": {
+            "type": "null"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "viewFovDeg": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "tracking"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "pose": {
+            "$ref": "#/$defs/pose"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "pose": {
+            "type": "null"
+          }
+        }
+      }
+    },
+    {
+      "if": {
+        "properties": {
+          "status": {
+            "const": "transition"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "linkId": {
+            "type": "string"
+          }
+        }
+      },
+      "else": {
+        "properties": {
+          "linkId": {
+            "type": "null"
+          }
+        }
+      }
+    }
+  ]
+}

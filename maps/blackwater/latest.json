@@ -1,0 +1,12 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapId": "blackwater",
+  "latestVersion": "v1.0.0",
+  "availableVersions": [
+    "v1.0.0",
+    "v1.0.1-test",
+    "demo-1"
+  ],
+  "manifestUrl": "./v1.0.0/manifest.json",
+  "updatedAt": "2026-12-27T11:50:00Z"
+}

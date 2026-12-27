@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapVersion": "v1.0.0",
+  "floor": 2,
+  "sublayerId": "2f-vip",
+  "sublayerName": "专用梯厅",
+  "provisional": true,
+  "surfaceIds": [
+    "surf-2f-vip-walk-041"
+  ],
+  "slopeIds": [],
+  "origin": {
+    "x0": -34.0,
+    "z0": 21.0
+  },
+  "width": 101,
+  "height": 219,
+  "pixelsPerUnit": 2.0,
+  "axisDirection": {
+    "u": "+X",
+    "v": "+Z"
+  },
+  "pixelCenterConvention": "top-left pixel center at (x0, z0); u=(x-x0)*r, v=(z-z0)*r",
+  "validBoundsWorld": {
+    "minX": -27.27,
+    "maxX": 9.92,
+    "minZ": 27.37,
+    "maxZ": 123.5
+  },
+  "edgePixelCount": 470,
+  "overlappingSurfacePairs": [],
+  "roundTripMaxAxisErrorPx": 0.48,
+  "roundTripPass": true,
+  "files": {
+    "walkable": {
+      "file": "walkable.png",
+      "sha256": "e5942246c1c63461f681e0e4af28b4bf8552e21acba3e639274a99b8f3ff373b",
+      "size": 446
+    },
+    "edges": {
+      "file": "edges.png",
+      "sha256": "4b8051fd3db3325e46a13a8bdd383afd9ec9d7328d47f2c907e6806382827136",
+      "size": 438
+    },
+    "distance": {
+      "file": "distance.f32",
+      "sha256": "42cf8e4f35d05079e4bfe28b94074e91fed7279310ad6a3443d83b14c63b397a",
+      "size": 88476,
+      "dtype": "float32-le",
+      "layout": "row-major-headerless"
+    }
+  },
+  "buildParams": {
+    "padUnits": 6.0,
+    "liftApertureRadiusUnits": 1.4,
+    "slopeVertexCount": 0
+  }
+}

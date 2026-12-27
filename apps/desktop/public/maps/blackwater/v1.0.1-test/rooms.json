@@ -1,0 +1,617 @@
+{
+  "schemaVersion": "1.0.0",
+  "rooms": [
+    {
+      "id": "room-1f-01",
+      "name": "总控枢纽",
+      "floor": 1,
+      "sublayerId": "1f-hub-mid",
+      "surfaceId": "surf-1f-hub-mid-walk-000",
+      "anchor": {
+        "x": 2.66,
+        "y": 39.82,
+        "z": 51.29
+      },
+      "surfaceIds": [
+        "surf-1f-hub-mid-walk-000",
+        "surf-1f-hub-mid-walk-001"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-1f-02",
+      "name": "总控枢纽",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "anchor": {
+        "x": 2.99,
+        "y": 45.45,
+        "z": 32.89
+      },
+      "surfaceIds": [
+        "surf-1f-hub-upper-walk-004"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-1f-03",
+      "name": "枢纽 1 号室",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "anchor": {
+        "x": 67.4,
+        "y": 48.87,
+        "z": 46.2
+      },
+      "surfaceIds": [
+        "surf-1f-hub-upper-walk-002"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-1f-04",
+      "name": "枢纽 2 号室",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "anchor": {
+        "x": 30.95,
+        "y": 48.9,
+        "z": 59.25
+      },
+      "surfaceIds": [
+        "surf-1f-hub-upper-walk-002"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-1f-05",
+      "name": "枢纽仓储区二层平台",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-003",
+      "anchor": {
+        "x": -36.64,
+        "y": 46.65,
+        "z": 51.55
+      },
+      "surfaceIds": [
+        "surf-1f-hub-upper-walk-003"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-1f-06",
+      "name": "检修站下层平台",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "anchor": {
+        "x": 63.07,
+        "y": 6.19,
+        "z": -24.02
+      },
+      "surfaceIds": [
+        "surf-1f-lower-walk-014"
+      ],
+      "lootCount": 10
+    },
+    {
+      "id": "room-1f-07",
+      "name": "检修站下层平台室",
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "surfaceId": "surf-1f-lower-walk-014",
+      "anchor": {
+        "x": 51.26,
+        "y": 6.19,
+        "z": -26.96
+      },
+      "surfaceIds": [
+        "surf-1f-lower-walk-014"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-1f-08",
+      "name": "1 号检修室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "anchor": {
+        "x": 71.81,
+        "y": 11.17,
+        "z": -88.41
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-009"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-1f-09",
+      "name": "2 号仓库",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "anchor": {
+        "x": -0.33,
+        "y": 28.45,
+        "z": 65.01
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-006"
+      ],
+      "lootCount": 4
+    },
+    {
+      "id": "room-1f-10",
+      "name": "2 号检修室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "anchor": {
+        "x": 48.98,
+        "y": 11.22,
+        "z": -105.26
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-009"
+      ],
+      "lootCount": 3
+    },
+    {
+      "id": "room-1f-11",
+      "name": "3 号仓库",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "anchor": {
+        "x": -2.85,
+        "y": 28.45,
+        "z": 104.65
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-006"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-1f-12",
+      "name": "3 号检修室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "anchor": {
+        "x": 41.2,
+        "y": 11.22,
+        "z": -107.1
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-009"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-1f-13",
+      "name": "一号仓库通道",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "anchor": {
+        "x": 49.34,
+        "y": 28.45,
+        "z": 72.35
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-006"
+      ],
+      "lootCount": 6
+    },
+    {
+      "id": "room-1f-14",
+      "name": "仓储区右侧作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-010",
+      "anchor": {
+        "x": -26.74,
+        "y": 30.06,
+        "z": 37.95
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-010"
+      ],
+      "lootCount": 9
+    },
+    {
+      "id": "room-1f-15",
+      "name": "仓储区左侧作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "anchor": {
+        "x": 29.61,
+        "y": 28.45,
+        "z": 40.22
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-006"
+      ],
+      "lootCount": 8
+    },
+    {
+      "id": "room-1f-16",
+      "name": "检修站与仓储区连接室",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-007",
+      "anchor": {
+        "x": 42.75,
+        "y": 25.51,
+        "z": 3.77
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-007"
+      ],
+      "lootCount": 3
+    },
+    {
+      "id": "room-1f-17",
+      "name": "检修站中央区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-011",
+      "anchor": {
+        "x": 47.1,
+        "y": 20.76,
+        "z": -31.66
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-011"
+      ],
+      "lootCount": 6
+    },
+    {
+      "id": "room-1f-18",
+      "name": "检修站作战区",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "anchor": {
+        "x": 26.61,
+        "y": 11.23,
+        "z": -59.53
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-009"
+      ],
+      "lootCount": 8
+    },
+    {
+      "id": "room-1f-19",
+      "name": "检修站走廊",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "anchor": {
+        "x": 24.01,
+        "y": 11.23,
+        "z": -87.69
+      },
+      "surfaceIds": [
+        "surf-1f-main-walk-009"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-2f-20",
+      "name": "安保中心 · 1 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-049",
+      "anchor": {
+        "x": -60.85,
+        "y": 16.82,
+        "z": -30.93
+      },
+      "surfaceIds": [
+        "surf-2f-lower-walk-049"
+      ],
+      "lootCount": 3
+    },
+    {
+      "id": "room-2f-21",
+      "name": "安保中心 · 3 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-047",
+      "anchor": {
+        "x": 17.71,
+        "y": 13.69,
+        "z": -33.03
+      },
+      "surfaceIds": [
+        "surf-2f-lower-walk-047"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-2f-22",
+      "name": "安保中心 · 5 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-045",
+      "anchor": {
+        "x": -9.66,
+        "y": 13.42,
+        "z": -46.55
+      },
+      "surfaceIds": [
+        "surf-2f-lower-walk-045"
+      ],
+      "lootCount": 3
+    },
+    {
+      "id": "room-2f-23",
+      "name": "样本收押区 · 1 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-046",
+      "anchor": {
+        "x": 3.65,
+        "y": 13.47,
+        "z": -112.18
+      },
+      "surfaceIds": [
+        "surf-2f-lower-walk-046"
+      ],
+      "lootCount": 7
+    },
+    {
+      "id": "room-2f-24",
+      "name": "研究区 · 6 区",
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "surfaceId": "surf-2f-lower-walk-051",
+      "anchor": {
+        "x": 89.82,
+        "y": 9.42,
+        "z": -95.71
+      },
+      "surfaceIds": [
+        "surf-2f-lower-walk-051"
+      ],
+      "lootCount": 19
+    },
+    {
+      "id": "room-2f-25",
+      "name": "供电中心 · 6 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "anchor": {
+        "x": -33.17,
+        "y": 40.53,
+        "z": -203.05
+      },
+      "surfaceIds": [
+        "surf-2f-upper-walk-039"
+      ],
+      "lootCount": 7
+    },
+    {
+      "id": "room-2f-26",
+      "name": "样本收押区 · 5 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-043",
+      "anchor": {
+        "x": 20.28,
+        "y": 35.24,
+        "z": -115.34
+      },
+      "surfaceIds": [
+        "surf-2f-upper-walk-043"
+      ],
+      "lootCount": 7
+    },
+    {
+      "id": "room-2f-27",
+      "name": "研究区 · 2 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "anchor": {
+        "x": 87.35,
+        "y": 40.41,
+        "z": -68.38
+      },
+      "surfaceIds": [
+        "surf-2f-upper-walk-039",
+        "surf-2f-upper-walk-042"
+      ],
+      "lootCount": 8
+    },
+    {
+      "id": "room-2f-28",
+      "name": "研究区 · 3 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-039",
+      "anchor": {
+        "x": 140.2,
+        "y": 40.64,
+        "z": -91.69
+      },
+      "surfaceIds": [
+        "surf-2f-upper-walk-039"
+      ],
+      "lootCount": 9
+    },
+    {
+      "id": "room-2f-29",
+      "name": "研究区 · 4 区",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "anchor": {
+        "x": 111.73,
+        "y": 39.16,
+        "z": -10.76
+      },
+      "surfaceIds": [
+        "surf-2f-upper-walk-039",
+        "surf-2f-upper-walk-040"
+      ],
+      "lootCount": 9
+    },
+    {
+      "id": "room-2f-30",
+      "name": "顶层专用梯厅",
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "surfaceId": "surf-2f-vip-walk-041",
+      "anchor": {
+        "x": -23.53,
+        "y": 63.93,
+        "z": 98.73
+      },
+      "surfaceIds": [
+        "surf-2f-vip-walk-041"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-3f-31",
+      "name": "会议室",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "anchor": {
+        "x": -28.07,
+        "y": 39.48,
+        "z": 39.83
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-077"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-3f-32",
+      "name": "庄园入口",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-083",
+      "anchor": {
+        "x": -4.19,
+        "y": 36.46,
+        "z": 32.35
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-083"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-3f-33",
+      "name": "庄园花园",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-080",
+      "anchor": {
+        "x": 26.1,
+        "y": 32.77,
+        "z": -32.3
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-080"
+      ],
+      "lootCount": 3
+    },
+    {
+      "id": "room-3f-34",
+      "name": "电子设备间",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-084",
+      "anchor": {
+        "x": -30.52,
+        "y": 40.99,
+        "z": 67.75
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-084"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-3f-35",
+      "name": "起居室",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-077",
+      "anchor": {
+        "x": -19.97,
+        "y": 39.4,
+        "z": 12.45
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-077"
+      ],
+      "lootCount": 4
+    },
+    {
+      "id": "room-3f-36",
+      "name": "首领办公室",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-076",
+      "anchor": {
+        "x": 15.49,
+        "y": 39.48,
+        "z": 32.22
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-076"
+      ],
+      "lootCount": 2
+    },
+    {
+      "id": "room-3f-37",
+      "name": "首领房间",
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "surfaceId": "surf-3f-manor-walk-079",
+      "anchor": {
+        "x": -7.11,
+        "y": 41.88,
+        "z": 48.42
+      },
+      "surfaceIds": [
+        "surf-3f-manor-walk-079"
+      ],
+      "lootCount": 1
+    },
+    {
+      "id": "room-3f-38",
+      "name": "记忆中心",
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "surfaceId": "surf-3f-memory-walk-087",
+      "anchor": {
+        "x": 4.4,
+        "y": 4.3,
+        "z": 39.8
+      },
+      "surfaceIds": [
+        "surf-3f-memory-walk-086",
+        "surf-3f-memory-walk-087"
+      ],
+      "lootCount": 8
+    }
+  ]
+}

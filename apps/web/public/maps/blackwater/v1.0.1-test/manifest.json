@@ -1,0 +1,71 @@
+{
+  "schemaVersion": "1.0.0",
+  "mapId": "blackwater",
+  "mapVersion": "v1.0.1-test",
+  "minClientVersion": "1.0.0",
+  "gameBuild": "zzz-darkwater-ref-2026",
+  "units": "map-units",
+  "axes": {
+    "east": "+X",
+    "north": "-Z",
+    "up": "+Y",
+    "yawZero": "north",
+    "yawDirection": "clockwise"
+  },
+  "sourceHash": "754b2a540702722695307c25393e89e4677a6d2308d1febbd27eb86ddaffa27e",
+  "buildVersion": "map-build-1.0.0",
+  "isDemo": false,
+  "counts": {
+    "bodiesTotal": 108,
+    "walkableBodies": 43,
+    "baseBodies": 65,
+    "slopesTotal": 182,
+    "walkableSlopes": 93,
+    "baseSlopes": 89,
+    "lootTotal": 167,
+    "lootByFloor": {
+      "1": 71,
+      "2": 75,
+      "3": 21
+    },
+    "baselineLinks": 11,
+    "unverifiedArcLinks": 2,
+    "labelsTotal": 12,
+    "roomsTotal": 38,
+    "tacticalFeaturesTotal": 52,
+    "navNodes": 60,
+    "navEdges": 140
+  },
+  "files": {
+    "geometry.json": {
+      "file": "geometry.json",
+      "size": 187312,
+      "sha256": "b3666137c6b2dbe22b3e7b023746ef58375a6a49d98d6ce01ec2bf66232324bf"
+    },
+    "features.json": {
+      "file": "features.json",
+      "size": 140302,
+      "sha256": "836336c85714c2c2b3c50afb1cd2789064dba34879f9dcf1efc5e4505bc47197"
+    },
+    "links.json": {
+      "file": "links.json",
+      "size": 14179,
+      "sha256": "ad580599560b3df360e009babaa075bd25bba1ad6e9135765ae8d730fc3c6538"
+    },
+    "rooms.json": {
+      "file": "rooms.json",
+      "size": 13146,
+      "sha256": "3b05c37926cc59bc4e3c06d6c47a10f998bc1befbe75308abc7e40105386e513"
+    },
+    "navgraph.json": {
+      "file": "navgraph.json",
+      "size": 151313,
+      "sha256": "b538058163b87386bae80ae1ecfb9bf45d1cc2f8b94dd398b37b8d982e4ba032"
+    },
+    "build-report.json": {
+      "file": "build-report.json",
+      "size": 1788,
+      "sha256": "d0178802f91d20f9c7a9b3d50f8842fd483d80a763b45770d22e1b78a8806983"
+    }
+  }
+}

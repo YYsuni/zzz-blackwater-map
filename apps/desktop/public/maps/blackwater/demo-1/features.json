@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "lootItems": [],
+  "tacticalFeatures": [
+    {
+      "id": "demo-door",
+      "geometryType": "point",
+      "category": "extraction",
+      "name": "演示目标点（demo-door）",
+      "floor": 2,
+      "sublayerId": "demo-2f",
+      "surfaceId": "demo-deck-2",
+      "position": {
+        "x": 20,
+        "y": 10,
+        "z": 5
+      },
+      "attachment": "on-surface",
+      "snapDistance": 0.0,
+      "source": "codex-demo",
+      "verification": "synthetic-demo",
+      "spawnCondition": "合成演示固定点",
+      "meta": {
+        "roomHint": "演示 2F 甲板"
+      }
+    }
+  ],
+  "labels": []
+}

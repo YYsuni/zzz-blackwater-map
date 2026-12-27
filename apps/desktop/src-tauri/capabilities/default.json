@@ -1,0 +1,9 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default Phase 1 capability: minimal window controls only, zero filesystem/shell/capture privileges.",
+  "windows": ["main"],
+  "permissions": [
+    "core:default"
+  ]
+}

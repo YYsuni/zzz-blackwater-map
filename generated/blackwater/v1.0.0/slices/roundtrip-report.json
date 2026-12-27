@@ -1,0 +1,98 @@
+{
+  "mapVersion": "v1.0.0",
+  "sliceCount": 9,
+  "maxAxisErrorPx": 0.5,
+  "allPassed": true,
+  "slices": [
+    {
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "width": 289,
+      "height": 469,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.5,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 6
+    },
+    {
+      "floor": 1,
+      "sublayerId": "1f-lower",
+      "width": 91,
+      "height": 69,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.5,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 0
+    },
+    {
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "width": 249,
+      "height": 109,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.5,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 3
+    },
+    {
+      "floor": 1,
+      "sublayerId": "1f-hub-mid",
+      "width": 103,
+      "height": 145,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.42,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 0
+    },
+    {
+      "floor": 2,
+      "sublayerId": "2f-lower",
+      "width": 405,
+      "height": 665,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.48,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 3
+    },
+    {
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "width": 441,
+      "height": 451,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.48,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 4
+    },
+    {
+      "floor": 2,
+      "sublayerId": "2f-vip",
+      "width": 101,
+      "height": 219,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.48,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 0
+    },
+    {
+      "floor": 3,
+      "sublayerId": "3f-memory",
+      "width": 79,
+      "height": 85,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.44,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 1
+    },
+    {
+      "floor": 3,
+      "sublayerId": "3f-manor",
+      "width": 175,
+      "height": 281,
+      "pixelsPerUnit": 2.0,
+      "roundTripMaxAxisErrorPx": 0.48,
+      "roundTripPass": true,
+      "overlappingSurfacePairs": 4
+    }
+  ]
+}
