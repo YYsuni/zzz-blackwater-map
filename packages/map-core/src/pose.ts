@@ -179,7 +179,7 @@ export class PoseSessionController {
   private startNewSegmentOnNextTrack = true;
   private state: PoseSessionState;
 
-  constructor(bundle: MapBundle, maxTrailPoints = 240) {
+  constructor(bundle: MapBundle, maxTrailPoints = 20000) {
     this.bundle = bundle;
     this.maxTrailPoints = maxTrailPoints;
     for (const s of bundle.geometry.surfaces) {
@@ -334,7 +334,12 @@ export class PoseSessionController {
         this.state.trailSegments.push([pt]);
         this.startNewSegmentOnNextTrack = false;
       } else {
-        this.state.trailSegments[this.state.trailSegments.length - 1].push(pt);
+        const curSeg = this.state.trailSegments[this.state.trailSegments.length - 1];
+        const prev = curSeg[curSeg.length - 1];
+        const moved = !prev || Math.hypot(pt.x - prev.x, pt.z - prev.z) >= 0.18 || pt.sublayerId !== prev.sublayerId;
+        if (moved) {
+          curSeg.push(pt);
+        }
       }
       this.trimTrailBuffer();
     } else if (ev.status === "uncertain") {

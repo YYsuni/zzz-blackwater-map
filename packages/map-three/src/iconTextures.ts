@@ -357,7 +357,7 @@ function renderMarkerIconCanvas(key: MarkerIconKey, selected = false): { canvas:
     return { canvas, scale };
   }
 
-  // 3. 常规事件 — Official off-white teardrop pin with bold black '!'
+  // 3. 事件信标 — Official off-white teardrop pin with bold black '!'
   if (key === "event_pillar") {
     const pinR = 9.2;
     const pinCy = 14.5;

@@ -3615,22 +3615,22 @@
       "id": "f1-event-1",
       "geometryType": "point",
       "category": "event_pillar",
-      "name": "事件桩 · 检修连接室",
+      "name": "事件信标 · 检修站中廊路口",
       "floor": 1,
       "sublayerId": "1f-main",
-      "surfaceId": "surf-1f-main-walk-015",
+      "surfaceId": "surf-1f-main-walk-008",
       "position": {
-        "x": 19.5,
-        "y": 24.9,
-        "z": -3.0
+        "x": 20.6,
+        "y": 18.5,
+        "z": -24.4
       },
       "attachment": "on-surface",
       "snapDistance": 0.0,
       "source": "bialytv-ref",
-      "verification": "unverified",
-      "spawnCondition": "参考社区战术图，待实机复核",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "固定设施",
       "meta": {
-        "roomHint": "检修站与仓储区连接室"
+        "roomHint": "检修站中廊十字路口"
       }
     },
     {
@@ -4179,7 +4179,7 @@
       "id": "f2-event-1",
       "geometryType": "point",
       "category": "event_pillar",
-      "name": "事件桩 · 研究区 3 区东室",
+      "name": "事件信标 · 研究区 3 区东室",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
@@ -4201,7 +4201,7 @@
       "id": "f2-event-2",
       "geometryType": "point",
       "category": "event_pillar",
-      "name": "事件桩 · 研究区 4 区南室",
+      "name": "事件信标 · 研究区 4 区南室",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-040",

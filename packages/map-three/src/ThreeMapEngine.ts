@@ -99,8 +99,20 @@ export interface ThreeMapCallbacks {
   onLabelPick?: (label: MapLabel) => void;
   onMarkerPick?: (markerId: string) => void;
   onEmptyClick?: () => void;
+  onFollowYielded?: () => void;
   onFrameRender?: () => void;
   onPerfUpdate?: (stats: PerfStats) => void;
+}
+
+export interface FollowCameraConfig {
+  /** Exponential spring damping speed (higher = tighter camera lock). */
+  damping: number;
+  /** Subtle forward look-ahead distance in map units along heading direction. */
+  lookAheadUnits: number;
+  /** Desired half-height world span in map units for auto tactical follow framing. */
+  halfSpanUnits: number;
+  /** Default 3D follow elevation in radians (~1.08 rad = 62 deg). */
+  followElevationRad: number;
 }
 
 const DEFAULT_OPTIONS: ViewOptions = {
@@ -444,6 +456,8 @@ export class ThreeMapEngine {
   private routeBeads: Array<{ mesh: THREE.Mesh; curve: THREE.CatmullRomCurve3; phase: number; speed: number }> = [];
   private poseGroup = new THREE.Group();
   private posePulseRing: THREE.Mesh | null = null;
+  private poseShadowTex: THREE.CanvasTexture | null = null;
+  private poseDartGeo: THREE.BufferGeometry | null = null;
   private selectionGroup = new THREE.Group();
   private selectionRings: THREE.Mesh[] = [];
   private selectedTarget: SelectedTargetVisual | null = null;
@@ -475,6 +489,14 @@ export class ThreeMapEngine {
     mode: "diorama",
   };
   private animTask: { start: CameraSnapshot; end: CameraSnapshot; t0: number; dur: number } | null = null;
+  private followTarget: THREE.Vector3 | null = null;
+  private followLastMs = 0;
+  private followConfig: FollowCameraConfig = {
+    damping: 7.5,
+    lookAheadUnits: 4.0,
+    halfSpanUnits: 30,
+    followElevationRad: 1.08,
+  };
   private velPanX = 0;
   private velPanY = 0;
   private velAz = 0;
@@ -1600,6 +1622,93 @@ export class ThreeMapEngine {
     });
   }
 
+  /**
+   * Smoothly follow a live player world coordinate in the 60fps render loop without altering user zoom/tilt.
+   * Includes subtle forward look-ahead along heading so upcoming rooms stay visible.
+   */
+  public setFollowTarget(
+    floor: 1 | 2 | 3,
+    sublayerId: string | null,
+    pos: Vec3,
+    headingDeg?: number | null
+  ): void {
+    const world = this.toVisualWorld(floor, sublayerId ?? "", pos);
+    if (headingDeg !== null && headingDeg !== undefined && this.followConfig.lookAheadUnits > 0) {
+      const rad = (headingDeg * Math.PI) / 180;
+      world.x += Math.sin(rad) * this.followConfig.lookAheadUnits;
+      world.z -= Math.cos(rad) * this.followConfig.lookAheadUnits;
+    }
+    this.followTarget = world;
+    this.requestRender();
+  }
+
+  public clearFollowTarget(): void {
+    this.followTarget = null;
+  }
+
+  public isUserInteracting(): boolean {
+    return this.pointers.size > 0;
+  }
+
+  public setFollowConfig(partial: Partial<FollowCameraConfig>): void {
+    this.followConfig = { ...this.followConfig, ...partial };
+  }
+
+  /**
+   * Frame an ideal tactical follow view centered on the player (adapts automatically to mini/full window size).
+   */
+  public frameFollowCamera(
+    floor: 1 | 2 | 3,
+    sublayerId: string | null,
+    pos: Vec3,
+    opts: { mode?: CameraMode; halfSpanUnits?: number; northUp?: boolean; keepZoom?: boolean } = {}
+  ): void {
+    const world = this.toVisualWorld(floor, sublayerId ?? "", pos);
+    const mode = opts.mode ?? this.cameraMode;
+    this.cameraMode = mode;
+    this.activeCamera = mode === "tactical" ? this.orthoCamera : this.perspCamera;
+    if (mode !== "tactical") {
+      this.perspCamera.fov = 26;
+    }
+    const halfSpan = opts.halfSpanUnits ?? this.followConfig.halfSpanUnits;
+    const minDim = Math.max(240, Math.min(this.width, this.height));
+    const idealZoom = Math.max(0.8, Math.min(28, minDim / (2 * this.unit * halfSpan)));
+    const nextZoom = opts.keepZoom ? this.cam.zoom : idealZoom;
+    const nextElev =
+      mode === "tactical"
+        ? Math.PI / 2 - 0.001
+        : Math.max(0.75, Math.min(1.25, this.followConfig.followElevationRad));
+    this.followTarget = world.clone();
+    this.animateTo(
+      {
+        x: world.x,
+        y: world.y,
+        z: world.z,
+        azimuth: opts.northUp === false ? this.cam.azimuth : 0,
+        elevation: nextElev,
+        zoom: nextZoom,
+        mode,
+      },
+      320
+    );
+  }
+
+  public panToWorldPoint(floor: 1 | 2 | 3, sublayerId: string | null, pos: Vec3, durMs = 180): void {
+    if (this.pointerDownPos !== null) return;
+    const world = this.toVisualWorld(floor, sublayerId ?? "", pos);
+    const dist = Math.hypot(world.x - this.cam.x, world.y - this.cam.y, world.z - this.cam.z);
+    if (dist < 0.25) return;
+    this.animateTo(
+      {
+        ...this.cam,
+        x: world.x,
+        y: world.y,
+        z: world.z,
+      },
+      durMs
+    );
+  }
+
   public focus2FResearchZone(view: "top" | "oblique" = "oblique"): void {
     this.setFloorAndSublayer(2, null, false);
     const target = this.toVisualWorld(2, "2f-upper", { x: 86, y: 24, z: -98 });
@@ -1724,6 +1833,174 @@ export class ThreeMapEngine {
     }
   }
 
+  private getPoseShadowTexture(): THREE.CanvasTexture {
+    if (this.poseShadowTex) return this.poseShadowTex;
+    const size = 128;
+    const c = document.createElement("canvas");
+    c.width = size;
+    c.height = size;
+    const ctx = c.getContext("2d")!;
+    const grad = ctx.createRadialGradient(size / 2, size / 2, 6, size / 2, size / 2, size / 2);
+    grad.addColorStop(0.0, "rgba(0, 0, 0, 0.56)");
+    grad.addColorStop(0.45, "rgba(0, 0, 0, 0.28)");
+    grad.addColorStop(1.0, "rgba(0, 0, 0, 0.0)");
+    ctx.fillStyle = grad;
+    ctx.fillRect(0, 0, size, size);
+    const tex = new THREE.CanvasTexture(c);
+    tex.needsUpdate = true;
+    this.poseShadowTex = tex;
+    return tex;
+  }
+
+  /**
+   * Build the official ZZZ-style 3D faceted golden-amber kite/dart player marker
+   * (pointing North / -Z in local space, central raised spine ridge + beveled kite wings).
+   */
+  private getPoseDartGeometry(): THREE.BufferGeometry {
+    if (this.poseDartGeo) return this.poseDartGeo;
+    const F: [number, number, number] = [0.0, 0.28, -2.85]; // front apex (-Z north)
+    const L: [number, number, number] = [-2.05, 0.26, 0.78]; // left wing
+    const R: [number, number, number] = [2.05, 0.26, 0.78]; // right wing
+    const B: [number, number, number] = [0.0, 0.24, 1.65]; // rear shallow tail
+    const P: [number, number, number] = [0.0, 1.52, 0.12]; // central spine crest
+    const U: [number, number, number] = [0.0, 0.0, 0.22]; // bottom center bevel
+
+    // Per-facet tint reproduces the crisp sunlit golden left slope & warm amber right slope
+    // seen on the in-game 3D map dart even under top-down orthographic views.
+    const cTopLeft: [number, number, number] = [1.0, 0.98, 0.86];
+    const cTopRight: [number, number, number] = [0.85, 0.65, 0.34];
+    const cRearLeft: [number, number, number] = [0.98, 0.84, 0.56];
+    const cRearRight: [number, number, number] = [0.78, 0.56, 0.26];
+    const cBottom: [number, number, number] = [0.52, 0.34, 0.12];
+
+    const tris: Array<
+      [
+        [number, number, number],
+        [number, number, number],
+        [number, number, number],
+        [number, number, number],
+      ]
+    > = [
+      // Top 4 faceted faces
+      [F, L, P, cTopLeft],
+      [F, P, R, cTopRight],
+      [L, B, P, cRearLeft],
+      [P, B, R, cRearRight],
+      // Bottom 4 beveled underside faces
+      [F, U, L, cBottom],
+      [F, R, U, cBottom],
+      [L, U, B, cBottom],
+      [R, B, U, cBottom],
+    ];
+
+    const pos: number[] = [];
+    const col: number[] = [];
+    for (const [a, b, c, rgb] of tris) {
+      pos.push(...a, ...b, ...c);
+      col.push(...rgb, ...rgb, ...rgb);
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
+    geo.computeVertexNormals();
+    this.poseDartGeo = geo;
+    return geo;
+  }
+
+  /**
+   * Build a tapered horizontal 3D glowing ribbon along a smooth spline (tail fades thin & cool,
+   * head near player glows bright & wider) — far cleaner than WebGL 1px THREE.Line.
+   */
+  private buildTaperedTrailRibbon(
+    pts: THREE.Vector3[],
+    headHalfW: number,
+    tailHalfW: number,
+    yOffset: number,
+    tailColor: THREE.Color,
+    headColor: THREE.Color,
+    opacity: number,
+    depthFunc: THREE.DepthModes = THREE.LessEqualDepth,
+    renderOrder = 14
+  ): THREE.Mesh | null {
+    if (pts.length < 2) return null;
+    // Decimate jittery sub-0.5-unit samples while preserving start & end
+    const filtered: THREE.Vector3[] = [pts[0]];
+    for (let i = 1; i < pts.length - 1; i++) {
+      if (pts[i].distanceTo(filtered[filtered.length - 1]) >= 0.55) {
+        filtered.push(pts[i]);
+      }
+    }
+    const last = pts[pts.length - 1];
+    if (last.distanceTo(filtered[filtered.length - 1]) > 0.05) {
+      filtered.push(last);
+    }
+    if (filtered.length < 2) return null;
+
+    const sampled =
+      filtered.length >= 3
+        ? new THREE.CatmullRomCurve3(filtered, false, "catmullrom", 0.15).getPoints(
+            Math.min(1200, Math.max(12, filtered.length * 3))
+          )
+        : filtered;
+
+    const n = sampled.length;
+    const positions: number[] = [];
+    const colors: number[] = [];
+    const indices: number[] = [];
+    const tmpCol = new THREE.Color();
+
+    for (let i = 0; i < n; i++) {
+      const p = sampled[i];
+      const prev = sampled[Math.max(0, i - 1)];
+      const next = sampled[Math.min(n - 1, i + 1)];
+      let tx = next.x - prev.x;
+      let tz = next.z - prev.z;
+      const tlen = Math.hypot(tx, tz);
+      if (tlen < 1e-5) {
+        tx = 0;
+        tz = 1;
+      } else {
+        tx /= tlen;
+        tz /= tlen;
+      }
+      // Perpendicular in XZ plane
+      const nx = -tz;
+      const nz = tx;
+
+      const prog = n <= 1 ? 1 : i / (n - 1); // 0 = oldest walked path, 1 = freshest near player
+      const easeProg = Math.pow(prog, 0.85);
+      const hw = tailHalfW + (headHalfW - tailHalfW) * easeProg;
+      tmpCol.copy(tailColor).lerp(headColor, easeProg);
+
+      const y = p.y + yOffset;
+      positions.push(p.x - nx * hw, y, p.z - nz * hw);
+      positions.push(p.x + nx * hw, y, p.z + nz * hw);
+      colors.push(tmpCol.r, tmpCol.g, tmpCol.b, tmpCol.r, tmpCol.g, tmpCol.b);
+
+      if (i < n - 1) {
+        const b = i * 2;
+        indices.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+      }
+    }
+
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(positions, 3));
+    geo.setAttribute("color", new THREE.Float32BufferAttribute(colors, 3));
+    geo.setIndex(indices);
+    const mat = new THREE.MeshBasicMaterial({
+      vertexColors: true,
+      transparent: true,
+      opacity,
+      side: THREE.DoubleSide,
+      depthTest: true,
+      depthWrite: false,
+      depthFunc,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.renderOrder = renderOrder;
+    return mesh;
+  }
+
   public renderPoseState(poseState: PoseSessionState | null): void {
     this.poseGroup.clear();
     this.posePulseRing = null;
@@ -1732,16 +2009,81 @@ export class ThreeMapEngine {
       return;
     }
 
-    // 1. Segmented tracking trail (never bridges transition/lost)
-    const trailMat = new THREE.LineBasicMaterial({ color: 0x42b7ff, linewidth: 2 });
-    for (const seg of poseState.trailSegments) {
+    // 1. Persistent segmented tactical ribbon trail with two-pass X-Ray occlusion:
+    //    - Visible portion: crisp glowing cyan ribbon (LessEqualDepth)
+    //    - Occluded portion under upper decks: soft holographic sky-blue X-Ray silhouette (GreaterDepth)
+    const shadowCol = new THREE.Color(0x0b0e14);
+    const coreTailCol = new THREE.Color(0x28c7e6);
+    const coreHeadCol = new THREE.Color(0x6df6ff);
+    const innerTailCol = new THREE.Color(0x9beeff);
+    const innerHeadCol = new THREE.Color(0xeefdff);
+    const xrayCol = new THREE.Color(0x52b6ff);
+    const segCount = poseState.trailSegments.length;
+
+    for (let sIdx = 0; sIdx < segCount; sIdx++) {
+      const seg = poseState.trailSegments[sIdx];
       if (seg.length < 2) continue;
-      const pts = seg.map((p) => {
-        const v = this.toVisualWorld(p.floor, p.sublayerId, p);
-        return new THREE.Vector3(v.x, v.y + 0.9, v.z);
-      });
-      const geo = new THREE.BufferGeometry().setFromPoints(pts);
-      this.poseGroup.add(new THREE.Line(geo, trailMat));
+      const isCurrentSeg = sIdx === segCount - 1;
+      const pts = seg
+        .filter((p) => this.isEndpointVisible(p.floor, p.sublayerId))
+        .map((p) => this.toVisualWorld(p.floor, p.sublayerId, p));
+      if (pts.length < 2) continue;
+
+      const segAlpha = isCurrentSeg ? 1.0 : 0.86;
+
+      // Occluded X-Ray pass (shows trail winding underneath upper bridges/sublayers)
+      const xrayTrail = this.buildTaperedTrailRibbon(
+        pts,
+        0.46,
+        0.34,
+        0.62,
+        xrayCol,
+        xrayCol,
+        0.45 * segAlpha,
+        THREE.GreaterDepth,
+        24
+      );
+      if (xrayTrail) this.poseGroup.add(xrayTrail);
+
+      // Visible pass (unoccluded segments)
+      const bed = this.buildTaperedTrailRibbon(
+        pts,
+        0.78,
+        0.64,
+        0.54,
+        shadowCol,
+        shadowCol,
+        0.38 * segAlpha,
+        THREE.LessEqualDepth,
+        25
+      );
+      if (bed) this.poseGroup.add(bed);
+
+      const glow = this.buildTaperedTrailRibbon(
+        pts,
+        0.48,
+        0.36,
+        0.62,
+        coreTailCol,
+        coreHeadCol,
+        0.88 * segAlpha,
+        THREE.LessEqualDepth,
+        26
+      );
+      if (glow) this.poseGroup.add(glow);
+
+      const core = this.buildTaperedTrailRibbon(
+        pts,
+        0.22,
+        0.16,
+        0.66,
+        innerTailCol,
+        innerHeadCol,
+        0.94 * segAlpha,
+        THREE.LessEqualDepth,
+        27
+      );
+      if (core) this.poseGroup.add(core);
     }
 
     // 2. Active elevator transition highlight
@@ -1764,66 +2106,53 @@ export class ThreeMapEngine {
       }
     }
 
-    // 3. Player position marker (#42B7FF diamond + breathing halo + FOV cone)
+    // 3. Official ZZZ-style 3D faceted golden-amber player dart + soft drop shadow + warm FOV cone
     const displayPose = poseState.currentPose ?? poseState.lastReliablePose;
     if (displayPose) {
       const v = this.toVisualWorld(displayPose.floor, displayPose.sublayerId, displayPose);
       const isLive = poseState.status === "tracking";
-      const mainCol = isLive ? 0x42b7ff : 0x8b95a5;
 
-      // Crisp dark border disc underneath for comic-outline pop
-      const outlineDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(1.25, 1.25, 0.35, 24),
-        new THREE.MeshBasicMaterial({ color: 0x111214 })
+      // Soft grounded drop shadow right beneath the floating 3D dart
+      const shadowPlane = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.6, 6.6),
+        new THREE.MeshBasicMaterial({
+          map: this.getPoseShadowTexture(),
+          transparent: true,
+          opacity: isLive ? 0.95 : 0.55,
+          depthWrite: false,
+        })
       );
-      outlineDisc.position.set(v.x, v.y + 0.9, v.z);
-      this.poseGroup.add(outlineDisc);
+      shadowPlane.rotation.x = -Math.PI / 2;
+      shadowPlane.position.set(v.x + 0.25, v.y + 0.52, v.z + 0.35);
+      shadowPlane.renderOrder = 10;
+      this.poseGroup.add(shadowPlane);
 
-      const coreDisc = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.9, 0.9, 0.45, 24),
-        new THREE.MeshBasicMaterial({ color: mainCol })
-      );
-      coreDisc.position.set(v.x, v.y + 1.0, v.z);
-      this.poseGroup.add(coreDisc);
-
+      // Subtle warm golden pulse ring on floor while actively tracking
       if (isLive) {
         const pulse = new THREE.Mesh(
-          new THREE.RingGeometry(1.5, 2.2, 28),
+          new THREE.RingGeometry(2.1, 2.75, 32),
           new THREE.MeshBasicMaterial({
-            color: 0x42b7ff,
+            color: 0xffc62e,
             transparent: true,
-            opacity: 0.72,
+            opacity: 0.52,
             side: THREE.DoubleSide,
             depthWrite: false,
           })
         );
         pulse.rotation.x = -Math.PI / 2;
-        pulse.position.set(v.x, v.y + 0.85, v.z);
+        pulse.position.set(v.x, v.y + 0.58, v.z);
         this.poseGroup.add(pulse);
         this.posePulseRing = pulse;
       }
 
-      // Heading chevron arrow
-      if (displayPose.yawDeg !== null && isLive) {
-        const rad = (displayPose.yawDeg * Math.PI) / 180;
-        const cone = new THREE.Mesh(
-          new THREE.ConeGeometry(0.8, 2.2, 12),
-          new THREE.MeshBasicMaterial({ color: 0xffd326 })
-        );
-        cone.rotation.x = -Math.PI / 2;
-        cone.rotation.z = -rad;
-        cone.position.set(v.x + Math.sin(rad) * 1.65, v.y + 1.15, v.z - Math.cos(rad) * 1.65);
-        this.poseGroup.add(cone);
-      }
-
-      // Translucent camera FOV fan cone
+      // Translucent warm golden camera FOV fan cone (matching ZZZ minimap yellow vision wedge)
       if (
         poseState.showViewCone &&
         displayPose.viewYawDeg !== null &&
         displayPose.viewFovDeg !== null
       ) {
         const fovRad = (displayPose.viewFovDeg * Math.PI) / 180;
-        const radius = 6.8;
+        const radius = 8.2;
         const shape = new THREE.Shape();
         shape.moveTo(0, 0);
         const half = fovRad / 2;
@@ -1838,17 +2167,61 @@ export class ThreeMapEngine {
         const coneMesh = new THREE.Mesh(
           coneGeo,
           new THREE.MeshBasicMaterial({
-            color: 0x42b7ff,
+            color: 0xffca2c,
             transparent: true,
-            opacity: 0.3,
+            opacity: 0.26,
             depthWrite: false,
             side: THREE.DoubleSide,
           })
         );
-        coneMesh.position.set(v.x, v.y + 0.72, v.z);
+        coneMesh.position.set(v.x, v.y + 0.62, v.z);
         coneMesh.rotation.y = -(displayPose.viewYawDeg * Math.PI) / 180;
         this.poseGroup.add(coneMesh);
       }
+
+      // 3D faceted golden-amber kite/dart crystal with authentic ZZZ two-pass X-Ray occlusion:
+      // - Pass A (renderOrder 28, GreaterDepth, depthWrite=false): pixels hidden behind upper floors
+      //   render in luminous sky-blue (#58b8ff) — exact per-pixel split along overhang edges!
+      // - Pass B (renderOrder 30, LessEqualDepth, depthWrite=true): unoccluded pixels render in
+      //   warm sunlit golden-amber with faceted ridge shading.
+      const headingDeg = displayPose.yawDeg ?? displayPose.viewYawDeg ?? 0;
+      const headingRad = -(headingDeg * Math.PI) / 180;
+      const dartGeo = this.getPoseDartGeometry();
+
+      const xrayDartMat = new THREE.MeshBasicMaterial({
+        color: isLive ? 0x5cbaff : 0x7c8ca3,
+        transparent: true,
+        opacity: isLive ? 0.9 : 0.55,
+        depthTest: true,
+        depthWrite: false,
+        depthFunc: THREE.GreaterDepth,
+        side: THREE.FrontSide,
+      });
+      const xrayDartMesh = new THREE.Mesh(dartGeo, xrayDartMat);
+      xrayDartMesh.position.set(v.x, v.y + 0.88, v.z);
+      xrayDartMesh.rotation.y = headingRad;
+      xrayDartMesh.renderOrder = 28;
+      this.poseGroup.add(xrayDartMesh);
+
+      const dartMat = new THREE.MeshStandardMaterial({
+        color: isLive ? 0xffb218 : 0x8e97a6,
+        emissive: isLive ? 0x5c2c00 : 0x1e2229,
+        emissiveIntensity: isLive ? 0.38 : 0.15,
+        roughness: 0.34,
+        metalness: 0.06,
+        vertexColors: true,
+        flatShading: true,
+        depthTest: true,
+        depthWrite: true,
+        depthFunc: THREE.LessEqualDepth,
+        side: THREE.FrontSide,
+      });
+      const dartMesh = new THREE.Mesh(dartGeo, dartMat);
+      dartMesh.castShadow = true;
+      dartMesh.position.set(v.x, v.y + 0.88, v.z);
+      dartMesh.rotation.y = headingRad;
+      dartMesh.renderOrder = 30;
+      this.poseGroup.add(dartMesh);
     }
 
     this.requestRender();
@@ -2488,7 +2861,16 @@ export class ThreeMapEngine {
   }
 
   private hasActiveDynamicAnimations(): boolean {
+    const followActive =
+      this.followTarget !== null &&
+      this.pointers.size === 0 &&
+      Math.hypot(
+        this.followTarget.x - this.cam.x,
+        this.followTarget.y - this.cam.y,
+        this.followTarget.z - this.cam.z
+      ) > 0.04;
     return (
+      followActive ||
       this.animatedStripeMaterials.length > 0 ||
       this.routeBeads.length > 0 ||
       this.selectionRings.length > 0 ||
@@ -2510,6 +2892,9 @@ export class ThreeMapEngine {
     if (this.disposed) return;
 
     const frameStart = performance.now();
+    const dtFollow =
+      this.followLastMs > 0 ? Math.min(0.05, Math.max(0.001, (now - this.followLastMs) / 1000)) : 0.016;
+    this.followLastMs = now;
 
     if (this.animTask) {
       const f = Math.max(0, Math.min(1, (now - this.animTask.t0) / this.animTask.dur));
@@ -2527,6 +2912,18 @@ export class ThreeMapEngine {
       };
       if (f >= 1) this.animTask = null;
     } else if (this.pointers.size === 0) {
+      // 60fps exponential spring follow toward live player position (yields automatically on user pan)
+      if (this.followTarget !== null) {
+        const alpha = 1 - Math.exp(-dtFollow * this.followConfig.damping);
+        const dx = this.followTarget.x - this.cam.x;
+        const dy = this.followTarget.y - this.cam.y;
+        const dz = this.followTarget.z - this.cam.z;
+        if (Math.hypot(dx, dy, dz) > 0.03) {
+          this.cam.x += dx * alpha;
+          this.cam.y += dy * alpha;
+          this.cam.z += dz * alpha;
+        }
+      }
       // Gentle inertial damping after drag release
       if (Math.abs(this.velPanX) > 0.08 || Math.abs(this.velPanY) > 0.08) {
         this.panScreen(this.velPanX, this.velPanY);
@@ -2653,6 +3050,16 @@ export class ThreeMapEngine {
           Math.min(35, this.cam.zoom * (nextPinch[2] / Math.max(2, oldPinch[2])))
         );
       } else if (this.draggingPan) {
+        // Manual pan yields live camera follow immediately once drag exceeds 4px click slop
+        if (
+          this.followTarget !== null &&
+          this.pointerDownPos &&
+          Math.hypot(this.pointerDownPos[0] - e.clientX, this.pointerDownPos[1] - e.clientY) > 4
+        ) {
+          this.followTarget = null;
+          this.animTask = null;
+          this.callbacks.onFollowYielded?.();
+        }
         this.panScreen(dx, dy);
         this.velPanX = dx * 0.45;
         this.velPanY = dy * 0.45;
@@ -2830,6 +3237,8 @@ export class ThreeMapEngine {
     this.cyanGlowTex.dispose();
     this.elevatorStripeTex.dispose();
     this.watermarkTex.dispose();
+    this.poseShadowTex?.dispose();
+    this.poseDartGeo?.dispose();
     this.renderer.dispose();
     this.renderer.domElement.remove();
   }

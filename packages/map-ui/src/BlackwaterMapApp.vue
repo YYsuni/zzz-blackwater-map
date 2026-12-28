@@ -12,8 +12,8 @@
       </div>
     </transition>
 
-    <!-- TOP HUD BAR -->
-    <header class="zzz-topbar">
+    <!-- TOP HUD BAR (Hidden in Pure Mini Radar Mode) -->
+    <header v-if="!isPureMiniView" class="zzz-topbar">
       <!-- Left: Clean ZZZ Map Title + English Subtitle -->
       <div class="zzz-brand-group">
         <div class="brand-titles">
@@ -24,6 +24,18 @@
 
       <!-- Right: Authentic ZZZ Gray-Bezel / Deep-Black Core Capsule Buttons -->
       <div class="zzz-top-actions">
+        <button
+          v-if="isLocalLiveHost"
+          class="zzz-pill live-pill"
+          :class="{ active: liveOpen, 'is-tracking': liveConnected && poseState?.status === 'tracking' }"
+          @click="togglePanel('live')"
+          title="本地实时小地图视觉定位（纯外部只读）"
+        >
+          <span class="pill-badge" :class="liveBadgeClass">
+            <span class="live-dot-core"></span>
+          </span>
+          <span class="pill-text">{{ livePillLabel }}</span>
+        </button>
         <button
           class="zzz-pill"
           :class="{ active: routeOpen }"
@@ -68,6 +80,7 @@
           </svg>
         </button>
         <a
+          v-if="!isLocalLiveHost"
           class="zzz-icon-pill"
           href="https://github.com/YYsuni/zzz-blackwater-map"
           target="_blank"
@@ -86,10 +99,37 @@
       </div>
     </header>
 
+    <!-- PURE MINI RADAR MODE (Ultra-minimal: 1 status/recenter chip + 1 hover expand icon) -->
+    <div v-if="isPureMiniView" class="mini-hud-layer" @click.stop>
+      <button
+        class="mini-status-chip"
+        :class="{ 'needs-recenter': followYieldedByDrag && liveFollowCamera }"
+        @click="resumeFollowOnPlayer(false)"
+        :title="followYieldedByDrag ? '点击回到角色并恢复跟随 (Space)' : '点击居中角色 (Space)'"
+      >
+        <span class="mini-status-dot" :class="liveBadgeClass"></span>
+        <span class="mini-status-text">
+          {{ followYieldedByDrag && liveFollowCamera ? `回到角色 · ${miniStatusLabel}` : miniStatusLabel }}
+        </span>
+      </button>
+
+      <button
+        class="mini-expand-btn"
+        @click="setPureMode(false)"
+        title="退出纯净模式（显示界面）"
+        aria-label="退出纯净模式"
+      >
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="16" rx="2.5" />
+          <path d="M3 9h18M9 9v11" />
+        </svg>
+      </button>
+    </div>
+
     <!-- RIGHT COLLAPSIBLE DYNAMIC DETAIL PANEL (Authentic ZZZ Hardware Card Architecture) -->
     <transition name="zzz-slide-right">
       <aside
-        v-if="detailCard"
+        v-if="detailCard && !isPureMiniView"
         class="zzz-detail-drawer"
         :class="{ collapsed: detailCollapsed }"
       >
@@ -153,7 +193,7 @@
               <p class="card-desc">
                 <span v-if="detailCard.note">{{ detailCard.note }}</span>
                 <span v-else>
-                  黑水基地 <b class="hl-amber">{{ detailCard.floor }}F {{ sublayerDisplayName(detailCard.sublayerId) }}</b> 区域战术点位，可直接设为路线节点或生成双端分享链接。
+                  黑水基地 <b class="hl-amber">{{ detailCard.floor }}F {{ sublayerDisplayName(detailCard.sublayerId) }}</b> 区域战术点位，可直接设为路线节点。
                 </span>
               </p>
 
@@ -194,18 +234,14 @@
             </div>
           </div>
 
-          <!-- Bottom Primary Action Dock (matches '停止追踪' centered dark-core button) -->
-          <div class="card-footer">
+          <!-- Bottom Primary Action Dock -->
+          <div v-if="detailCard.trackableId" class="card-footer">
             <button
-              v-if="detailCard.trackableId"
               class="zzz-btn card-primary-pill"
               :class="{ accent: localCheckedIds.has(detailCard.trackableId) }"
               @click="toggleLocalChecked(detailCard.trackableId)"
             >
               {{ localCheckedIds.has(detailCard.trackableId) ? '✓ 已标记完成（取消）' : '标记本局已完成' }}
-            </button>
-            <button v-else class="zzz-btn card-primary-pill" @click="copyDetailShareLink">
-              复制此目标分享链接
             </button>
           </div>
 
@@ -307,6 +343,177 @@
                 <i class="sw-box" style="background: #5c5f66"></i>2F 弧线(待验)
               </button>
             </div>
+          </div>
+        </div>
+      </section>
+    </transition>
+
+    <!-- ONE-TIME DESKTOP READ-ONLY DISCLAIMER MODAL (Authentic ZZZ Guide Dialog Style) -->
+    <transition name="zzz-modal">
+      <div v-if="showDesktopDisclaimer" class="disclaimer-backdrop" @click.stop>
+        <section class="zzz-guide-modal disclaimer-modal" role="dialog" aria-modal="true" aria-label="使用说明">
+          <div class="guide-header">
+            <span class="guide-title">使用说明</span>
+            <button class="guide-close-pill" @click="acknowledgeDisclaimer" aria-label="关闭" title="关闭">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+                <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="guide-shell">
+            <div class="guide-screen">
+              <div class="guide-left">
+                <div class="guide-sub-pill">本地实时视觉定位</div>
+                <p class="guide-copy">
+                  本工具采用<span class="guide-hl">纯外部视觉只读</span>方案，仅在内存中裁剪右上角小地图区域进行位置匹配；<span class="guide-hl">不读写游戏内存、不注入进程、不模拟操作</span>，且不会采集右下角 UID。
+                </p>
+                <p class="guide-copy">
+                  请将《绝区零》画面设为<span class="guide-hl">无边框全屏</span>或<span class="guide-hl">窗口模式</span>，窗口大小可自由拖拽调整。
+                </p>
+              </div>
+
+              <div class="guide-right-card" aria-hidden="true">
+                <div class="guide-preview-frame">
+                  <svg viewBox="0 0 180 106" class="guide-roi-svg">
+                    <rect x="4" y="4" width="172" height="98" rx="6" fill="#14161a" stroke="#454954" stroke-width="1.5" />
+                    <rect x="12" y="12" width="156" height="82" rx="4" fill="#1d2027" />
+                    <circle cx="136" cy="36" r="18" fill="#121418" stroke="#d8df00" stroke-width="2" />
+                    <path d="M126 36h18v10h-10v-5h-8z" fill="#3a3f4a" stroke="#9aa3b2" stroke-width="1.2" />
+                    <polygon points="136,28 142,40 136,37 130,40" fill="#ffb81c" />
+                    <rect x="112" y="14" width="48" height="44" rx="4" fill="none" stroke="#ff8c1a" stroke-width="1.6" stroke-dasharray="4 3" />
+                    <text x="136" y="70" fill="#ff9e1b" font-size="8.5" font-weight="800" text-anchor="middle">仅采集右上角 ROI</text>
+                    <rect x="134" y="83" width="28" height="6" rx="2" fill="#2c3038" />
+                    <line x1="132" y1="81" x2="164" y2="91" stroke="#eb3b1d" stroke-width="1.6" />
+                  </svg>
+                </div>
+                <div class="guide-card-foot">BLACKWATER HANDBOOK</div>
+              </div>
+            </div>
+
+            <div class="guide-footer">
+              <div class="guide-btn-dock">
+                <button class="guide-ok-btn" @click="acknowledgeDisclaimer">我知道了</button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </transition>
+
+    <!-- LIVE REAL-TIME VISION LOCALIZATION POPOVER (Localhost 127.0.0.1 Only) -->
+    <transition name="zzz-pop">
+      <section v-if="isLocalLiveHost && liveOpen" class="zzz-popover zzz-legend-shell live-popover" @click.stop="closeGlobalDropdown">
+        <div class="legend-top-bar">
+          <span>实时定位</span>
+          <button class="zzz-red-x" @click="liveOpen = false" aria-label="关闭实时定位" title="关闭">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="legend-tray live-tray">
+          <div class="live-status-card" :class="liveCardTone">
+            <div class="live-status-head">
+              <strong>{{ liveHeadline }}</strong>
+              <code v-if="liveConnected">{{ liveStatus.latencyMs.toFixed(0) }}ms · {{ liveStatus.effectiveFps.toFixed(0) }}fps</code>
+              <code v-else>OFFLINE</code>
+            </div>
+            <div v-if="!liveConnected || liveStatus.captureState !== 'ok'" class="live-status-sub">
+              {{ liveConnected ? liveStatus.captureMessage : '引擎未连接' }}
+            </div>
+            <div v-else-if="liveStatus.windowTitle" class="live-win-meta">
+              {{ liveStatus.windowTitle }} · {{ liveStatus.clientWidth }}×{{ liveStatus.clientHeight }}
+            </div>
+          </div>
+
+          <div v-if="liveConnected && poseState" class="telemetry-mini">
+            <div>
+              <span>状态</span>
+              <strong :class="`st-${poseState.status}`">{{ livePoseStatusLabel }}</strong>
+            </div>
+            <div>
+              <span>置信度</span>
+              <code>{{ (poseState.confidence * 100).toFixed(0) }}%</code>
+            </div>
+            <div>
+              <span>区域</span>
+              <code>
+                {{
+                  poseState.currentPose
+                    ? `${poseState.currentPose.floor}F · ${sublayerDisplayName(poseState.currentPose.sublayerId)}`
+                    : (poseState.activeLinkId ?? '—')
+                }}
+              </code>
+            </div>
+            <div>
+              <span>坐标</span>
+              <code>
+                {{
+                  poseState.currentPose
+                    ? `${poseState.currentPose.x.toFixed(1)}, ${poseState.currentPose.z.toFixed(1)}`
+                    : '—'
+                }}
+              </code>
+            </div>
+          </div>
+
+          <div class="live-action-row">
+            <button
+              v-if="liveConnected"
+              class="zzz-btn"
+              :class="liveStatus.running ? '' : 'primary'"
+              @click="sendLiveControl(liveStatus.running ? 'stop' : 'start')"
+            >
+              {{ liveStatus.running ? '暂停定位' : '开始定位' }}
+            </button>
+            <button v-else class="zzz-btn primary" @click="connectLiveWs(true)">重新连接</button>
+
+            <button class="zzz-btn" @click="setPureMode(true)">纯净模式</button>
+          </div>
+
+          <div v-if="liveConnected" class="field-group">
+            <div class="pop-sec-head">
+              <span>采集目标</span>
+              <button class="text-action" @click="refreshLiveWindows">刷新</button>
+            </div>
+            <div class="zzz-dd-wrap full-width">
+              <button
+                class="zzz-dd-trigger full-width"
+                :class="{ open: openDropdownKey === 'liveTarget' }"
+                @click.stop="openLiveTargetDropdown($event)"
+                aria-haspopup="listbox"
+                :aria-expanded="openDropdownKey === 'liveTarget'"
+              >
+                <span class="dd-val-wrap">
+                  <span class="dd-val truncate">{{ liveTargetLabel }}</span>
+                </span>
+                <svg class="dd-caret" :class="{ open: openDropdownKey === 'liveTarget' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="live-toggle-list">
+            <label class="live-toggle-row">
+              <span>镜头跟随</span>
+              <input type="checkbox" v-model="liveFollowCamera" />
+            </label>
+            <label v-if="liveConnected && liveStatus.desktopWindow" class="live-toggle-row">
+              <span>窗口置顶</span>
+              <input type="checkbox" :checked="liveStatus.alwaysOnTop" @change="toggleLiveTopmost(($event.target as HTMLInputElement).checked)" />
+            </label>
+            <label v-if="liveConnected && devMode" class="live-toggle-row">
+              <span>对齐预览</span>
+              <input type="checkbox" :checked="livePreviewOn" @change="toggleLivePreview(($event.target as HTMLInputElement).checked)" />
+            </label>
+          </div>
+
+          <div v-if="liveConnected && livePreviewOn" class="live-preview-box">
+            <img v-if="livePreviewUrl" :src="livePreviewUrl" alt="小地图匹配预览" class="live-preview-img" />
+            <div v-else class="live-preview-empty">等待小地图画面...</div>
           </div>
         </div>
       </section>
@@ -528,35 +735,25 @@
               </div>
             </div>
           </div>
-        </div>
-      </section>
-    </transition>
 
-    <!-- SHARE LINK MODAL (Unified ZZZ Dark Hardware Shell) -->
-    <transition name="zzz-pop">
-      <section v-if="shareModalOpen" class="zzz-popover zzz-legend-shell share-popover" @click.stop>
-        <div class="legend-top-bar">
-          <span>分享战术视角</span>
-          <button class="zzz-red-x" @click="shareModalOpen = false" aria-label="关闭分享" title="关闭">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
-            </svg>
-          </button>
-        </div>
-
-        <div class="legend-tray">
-          <p class="share-desc">
-            Web 与桌面客户端互通。链接仅编码楼层、分层与目标稳定 ID，不包含实时定位坐标或本机采集进度。
-          </p>
-          <input
-            class="share-url-input"
-            :value="shareUrlText"
-            readonly
-            @focus="($event.target as HTMLInputElement).select()"
-          />
-          <button class="zzz-btn primary" @click="copyShareText">
-            {{ copiedNotice ? '✓ 已复制到剪贴板' : '复制分享链接' }}
-          </button>
+          <div v-if="isLocalLiveHost" class="pop-sec">
+            <a
+              class="settings-github-link"
+              href="https://github.com/YYsuni/zzz-blackwater-map"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path
+                  fill-rule="evenodd"
+                  clip-rule="evenodd"
+                  d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0 1 12 6.844a9.59 9.59 0 0 1 2.504.337c1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.02 10.02 0 0 0 22 12.017C22 6.484 17.522 2 12 2Z"
+                />
+              </svg>
+              <span>GitHub 开源仓库</span>
+              <span class="gh-ext">↗</span>
+            </a>
+          </div>
         </div>
       </section>
     </transition>
@@ -574,17 +771,24 @@
         </div>
 
         <div class="legend-tray" @scroll="closeGlobalDropdown">
-          <div class="replay-tag">纯模拟回放样本（demo-1）· 不读取游戏进程与屏幕</div>
+          <div class="replay-tag">{{ replayBannerText }}</div>
           <div class="btn-pair four">
-            <button class="zzz-btn mini primary" @click="loadDemoReplay">载入</button>
+            <button class="zzz-btn mini primary" @click="loadDemoReplay">Demo</button>
+            <button class="zzz-btn mini" @click="triggerJsonlImport">导入</button>
             <button class="zzz-btn mini" @click="toggleReplayPlay" :disabled="replayEvents.length === 0">
               {{ replayPlaying ? '暂停' : '播放' }}
             </button>
-            <button class="zzz-btn mini" @click="stepReplay(-1)" :disabled="replayIdx <= 0">上帧</button>
             <button class="zzz-btn mini" @click="stepReplay(1)" :disabled="replayIdx >= replayEvents.length - 1">
               下帧
             </button>
           </div>
+          <input
+            ref="jsonlInputRef"
+            type="file"
+            accept=".jsonl,.txt"
+            style="display: none"
+            @change="onJsonlFileSelected"
+          />
           <div v-if="replayEvents.length > 0" class="replay-scrub">
             <div class="scrub-head">
               <span>seq {{ currentReplaySeq }} ({{ replayIdx + 1 }}/{{ replayEvents.length }})</span>
@@ -627,8 +831,8 @@
       </section>
     </transition>
 
-    <!-- BOTTOM HUD BAR (Bottom-Left Floor & View Drop-Ups + Center Official Zoom Bar + Bottom-Right Reset/Compass) -->
-    <footer class="zzz-bottom-hud">
+    <!-- BOTTOM HUD BAR (Hidden in Pure Mini Radar Mode) -->
+    <footer v-if="!isPureMiniView" class="zzz-bottom-hud">
       <!-- Bottom-Left: Official Mouse Hints + Compact Floor Drop-Up + View Mode Drop-Up -->
       <div class="bottom-left-group" @click.stop>
         <div v-if="!isMobile && !floorMenuOpen && !viewMenuOpen" class="gesture-hints">
@@ -884,9 +1088,11 @@
         <button class="zzz-compass-btn" @click="setPreset('north')" title="点击正北朝上">
           <svg viewBox="-36 -36 72 72" :style="{ transform: `rotate(${compassDeg}deg)` }">
             <circle cx="0" cy="0" r="30" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
-            <text x="0" y="-19" fill="#e4ec00" font-size="11" font-weight="900" text-anchor="middle">N</text>
-            <path fill="#e4ec00" d="M0 -15 L5.5 2 L0 -1 L-5.5 2 Z" />
-            <path fill="#7a7e86" d="M0 15 L5 3 L0 1 L-5 3 Z" />
+            <text class="compass-n-label" x="0" y="-19" fill="#e4ec00" font-size="11" font-weight="900" text-anchor="middle">N</text>
+            <g class="compass-needles">
+              <path fill="#e4ec00" d="M0 -15 L5.5 2 L0 -1 L-5.5 2 Z" />
+              <path fill="#7a7e86" d="M0 15 L5 3 L0 1 L-5 3 Z" />
+            </g>
           </svg>
         </button>
       </div>
@@ -930,7 +1136,6 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue"
 import {
   PoseSessionController,
   decodeShareUrl,
-  encodeShareUrl,
   findRoute,
   loadVerifiedBundle,
   parsePoseJsonl,
@@ -966,12 +1171,16 @@ const props = defineProps<{
 
 const stageRef = ref<HTMLElement | null>(null);
 const minimapCanvasRef = ref<HTMLCanvasElement | null>(null);
+const jsonlInputRef = ref<HTMLInputElement | null>(null);
 
 let engine: ThreeMapEngine | null = null;
 let fallback2d: Canvas2DFallback | null = null;
 let poseController: PoseSessionController | null = null;
 let replayTimer: number | null = null;
 let toastTimer: number | null = null;
+let liveWs: WebSocket | null = null;
+let liveReconnectTimer: number | null = null;
+let livePreviewTimer: number | null = null;
 
 const bundle = ref<MapBundle | null>(null);
 const activeVersion = ref("v1.0.0");
@@ -1016,11 +1225,156 @@ const floorToast = ref<{ code: string; name: string; en: string } | null>(null);
 const legendOpen = ref(false);
 const routeOpen = ref(false);
 const settingsOpen = ref(false);
-const shareModalOpen = ref(false);
+const liveOpen = ref(false);
 const floorMenuOpen = ref(false);
 const viewMenuOpen = ref(false);
 const replayOpen = ref(false);
 const detailCollapsed = ref(false);
+
+// Local Real-Time Vision Localization State (active only on 127.0.0.1 / localhost)
+const isLocalLiveHost = computed(() => {
+  if (typeof window === "undefined") return false;
+  const h = window.location.hostname;
+  return h === "127.0.0.1" || h === "localhost" || props.adapter.platform === "desktop-tauri";
+});
+const DISCLAIMER_ACK_KEY = "blackwater_desktop_disclaimer_ack_v2";
+const showDesktopDisclaimer = ref(false);
+const liveConnected = ref(false);
+const liveFollowCamera = ref(true);
+const followYieldedByDrag = ref(false);
+const hasAutoFramedFollow = ref(false);
+let followYieldAnchor: { floor: number; sublayerId: string; x: number; z: number } | null = null;
+let followYieldedAtMs = 0;
+const miniMode = ref(false);
+const isPureMiniView = computed(() => miniMode.value);
+const liveAutoFloor = ref(true);
+const livePreviewOn = ref(false);
+const livePreviewUrl = ref<string | null>(null);
+const liveWindows = ref<Array<{ hwnd: number; title: string; clientWidth: number; clientHeight: number; isGame: boolean }>>([]);
+const liveMonitors = ref<Array<{ id: string; label: string; width: number; height: number }>>([]);
+const liveStatus = reactive({
+  sessionId: "",
+  mapVersion: "v1.0.0",
+  running: false,
+  target: "auto",
+  fps: 12,
+  previewEnabled: false,
+  videoMode: false,
+  captureState: "offline",
+  captureMessage: "未连接本地定位服务",
+  windowTitle: "",
+  clientWidth: 0,
+  clientHeight: 0,
+  calibrated: false,
+  ringErrPx: 0,
+  latencyMs: 0,
+  effectiveFps: 0,
+  symChamfer: null as number | null,
+  desktopWindow: false,
+  alwaysOnTop: false,
+  miniMode: false,
+});
+
+const miniStatusLabel = computed(() => {
+  if (!liveConnected.value) return "离线";
+  if (!liveStatus.running) return "已暂停";
+  const st = poseState.value?.status;
+  if (st === "tracking" && poseState.value?.currentPose) {
+    return `${poseState.value.currentPose.floor}F · ${sublayerDisplayName(poseState.value.currentPose.sublayerId)}`;
+  }
+  if (st === "transition") return "电梯过渡";
+  if (liveStatus.captureState !== "ok") return "等待游戏";
+  return "重定位中";
+});
+
+const liveTargetLabel = computed(() => {
+  const t = liveStatus.target;
+  if (!t || t === "auto") return "自动匹配《绝区零》";
+  const win = liveWindows.value.find((w) => String(w.hwnd) === t);
+  if (win) return `${win.title} (${win.clientWidth}×${win.clientHeight})`;
+  const mon = liveMonitors.value.find((m) => m.id === t);
+  if (mon) return mon.label;
+  return t;
+});
+
+function acknowledgeDisclaimer(): void {
+  showDesktopDisclaimer.value = false;
+  try {
+    localStorage.setItem(DISCLAIMER_ACK_KEY, "1");
+  } catch {
+    // ignore
+  }
+}
+
+function openLiveTargetDropdown(ev: MouseEvent): void {
+  const cur = liveStatus.target || "auto";
+  const opts: DropdownOption[] = [
+    { value: "auto", label: "自动匹配《绝区零》", subTag: "自动", active: cur === "auto" },
+    ...liveWindows.value.map((w) => ({
+      value: String(w.hwnd),
+      label: `${w.title} (${w.clientWidth}×${w.clientHeight})`,
+      subTag: w.isGame ? "游戏" : "窗口",
+      active: cur === String(w.hwnd),
+    })),
+    ...liveMonitors.value.map((m) => ({
+      value: m.id,
+      label: m.label,
+      subTag: "全屏",
+      active: cur === m.id,
+    })),
+  ];
+  openGlobalDropdown("liveTarget", ev, "list", opts, (val) => {
+    onSelectLiveTarget(val);
+  });
+}
+const replayBannerText = ref("纯模拟回放样本（demo-1）· 可导入本地 JSONL");
+
+const liveBadgeClass = computed(() => {
+  if (!liveConnected.value || !liveStatus.running) return "badge-gray";
+  const st = poseState.value?.status;
+  if (st === "tracking") return "badge-emerald";
+  if (st === "transition") return "badge-gold";
+  return "badge-orange";
+});
+
+const livePillLabel = computed(() => {
+  if (!liveConnected.value) return "实时定位";
+  if (!liveStatus.running) return "已暂停";
+  const st = poseState.value?.status;
+  if (st === "tracking" && poseState.value?.currentPose) {
+    return `${poseState.value.currentPose.floor}F 追踪中`;
+  }
+  if (st === "transition") return "电梯过渡";
+  if (liveStatus.captureState !== "ok") return "等待游戏";
+  return "定位中";
+});
+
+const liveHeadline = computed(() => {
+  if (!liveConnected.value) return "引擎未连接";
+  if (!liveStatus.running) return "实时定位已暂停";
+  const st = poseState.value?.status;
+  if (st === "tracking") return "实时定位已锁定";
+  if (st === "transition") return "电梯 / 升降台过渡中";
+  if (liveStatus.captureState !== "ok") return "等待游戏窗口";
+  return "未检测到小地图 / 重定位中";
+});
+
+const liveCardTone = computed(() => {
+  if (!liveConnected.value || !liveStatus.running) return "tone-muted";
+  if (poseState.value?.status === "tracking") return "tone-ok";
+  if (poseState.value?.status === "transition") return "tone-warn";
+  return "tone-wait";
+});
+
+const livePoseStatusLabel = computed(() => {
+  const st = poseState.value?.status ?? "idle";
+  if (st === "tracking") return "追踪锁定";
+  if (st === "transition") return "梯井过渡";
+  if (st === "uncertain") return "弱信号";
+  if (st === "lost") return "暂离地图";
+  if (st === "stale") return "已断开";
+  return "待机";
+});
 
 interface DropdownOption {
   value: string;
@@ -1183,15 +1537,12 @@ const activeCameraModeLabel = computed(() => {
   return cameraModeOptions.find((m) => m.id === cameraMode.value)?.short ?? "沙盘";
 });
 
-const shareUrlText = ref("");
-const copiedNotice = ref(false);
-
 // Filters using exact pixel-identical 3D map icon assets
 const tacticalFilterList: Array<{ key: TacticalCategory; label: string; iconKey: MarkerIconKey }> = [
   { key: "power_switch", label: "总控电闸", iconKey: "power_switch" },
   { key: "keycard", label: "门禁 / 房卡", iconKey: "keycard" },
   { key: "extraction", label: "撤离锚点", iconKey: "extraction" },
-  { key: "event_pillar", label: "常规事件", iconKey: "event_pillar" },
+  { key: "event_pillar", label: "事件信标", iconKey: "event_pillar" },
   { key: "boss", label: "终结之役 / Boss", iconKey: "boss" },
 ];
 
@@ -1560,7 +1911,7 @@ function tacticalToCard(tf: MapBundle["features"]["tacticalFeatures"][number]): 
   } else if (tf.category === "event_pillar") {
     color = "#e6e8ec";
     fgColor = "#121316";
-    badge = "常规事件";
+    badge = "事件信标";
     iconKey = "event_pillar";
   } else if (tf.category === "extraction") {
     color = "#5cf048";
@@ -1654,7 +2005,7 @@ function clearSelection(): void {
 function closeTransientPopovers(): void {
   legendOpen.value = false;
   settingsOpen.value = false;
-  shareModalOpen.value = false;
+  liveOpen.value = false;
   floorMenuOpen.value = false;
   viewMenuOpen.value = false;
   closeGlobalDropdown();
@@ -1665,7 +2016,7 @@ function toggleFloorMenu(): void {
   viewMenuOpen.value = false;
   legendOpen.value = false;
   settingsOpen.value = false;
-  shareModalOpen.value = false;
+  liveOpen.value = false;
   closeGlobalDropdown();
 }
 
@@ -1674,7 +2025,7 @@ function toggleViewMenu(): void {
   floorMenuOpen.value = false;
   legendOpen.value = false;
   settingsOpen.value = false;
-  shareModalOpen.value = false;
+  liveOpen.value = false;
   closeGlobalDropdown();
 }
 
@@ -1688,18 +2039,22 @@ function selectCameraModeFromMenu(mode: CameraMode): void {
   viewMenuOpen.value = false;
 }
 
-function togglePanel(which: "route" | "legend" | "settings"): void {
+function togglePanel(which: "route" | "legend" | "settings" | "live"): void {
   const nextRoute = which === "route" ? !routeOpen.value : false;
   const nextLegend = which === "legend" ? !legendOpen.value : false;
   const nextSettings = which === "settings" ? !settingsOpen.value : false;
+  const nextLive = which === "live" ? !liveOpen.value : false;
   routeOpen.value = nextRoute;
   legendOpen.value = nextLegend;
   settingsOpen.value = nextSettings;
-  shareModalOpen.value = false;
+  liveOpen.value = nextLive;
   floorMenuOpen.value = false;
   viewMenuOpen.value = false;
   closeGlobalDropdown();
-  if ((nextRoute || nextLegend || nextSettings) && detailCard.value) {
+  if (nextLive && liveConnected.value) {
+    void refreshLiveWindows();
+  }
+  if ((nextRoute || nextLegend || nextSettings || nextLive) && detailCard.value) {
     detailCollapsed.value = true;
   }
 }
@@ -1835,38 +2190,6 @@ function setAsRouteEndpoint(side: "from" | "to"): void {
   settingsOpen.value = false;
   if (routeFromId.value && routeToId.value && routeFromId.value !== routeToId.value) {
     computeRoute();
-  }
-}
-
-function openShareModal(): void {
-  const base = window.location.origin + window.location.pathname;
-  shareUrlText.value = encodeShareUrl(
-    {
-      mapId: "blackwater",
-      mapVersion: activeVersion.value,
-      floor: activeFloor.value === 0 ? 2 : activeFloor.value,
-      layer: activeSublayer.value ?? undefined,
-      poi: selectedId.value ?? undefined,
-    },
-    base,
-    "hash"
-  );
-  copiedNotice.value = false;
-  closeTransientPopovers();
-  shareModalOpen.value = true;
-}
-
-function copyDetailShareLink(): void {
-  openShareModal();
-  copyShareText();
-}
-
-async function copyShareText(): Promise<void> {
-  try {
-    await navigator.clipboard.writeText(shareUrlText.value);
-    copiedNotice.value = true;
-  } catch {
-    copiedNotice.value = false;
   }
 }
 
@@ -2023,8 +2346,288 @@ async function loadDemoReplay(): Promise<void> {
   }
   const text = await props.adapter.fetchText(`${props.adapter.contractsBaseUrl}/player-pose.demo.jsonl`);
   replayEvents.value = parsePoseJsonl(text);
+  replayBannerText.value = "纯模拟回放样本（demo-1）· 不读取游戏进程与屏幕";
   replayOpen.value = true;
   jumpToReplayIndex(0);
+}
+
+function triggerJsonlImport(): void {
+  jsonlInputRef.value?.click();
+}
+
+async function onJsonlFileSelected(ev: Event): Promise<void> {
+  const input = ev.target as HTMLInputElement;
+  const file = input.files?.[0];
+  input.value = "";
+  if (!file) return;
+  try {
+    stopReplayPlay();
+    const text = await file.text();
+    const parsed = parsePoseJsonl(text);
+    if (parsed.length === 0) return;
+    const firstVer = (parsed[0] as { mapVersion?: unknown })?.mapVersion;
+    if (typeof firstVer === "string" && firstVer !== activeVersion.value && bundle.value) {
+      await switchVersion(firstVer);
+    }
+    replayEvents.value = parsed;
+    replayBannerText.value = `本地回放：${file.name} (${parsed.length} 帧)`;
+    replayOpen.value = true;
+    jumpToReplayIndex(0);
+  } catch (err) {
+    syncStatusNote.value = `JSONL 导入失败：${String(err)}`;
+  }
+}
+
+// === Local Real-Time Vision WebSocket Client (127.0.0.1 loopback only) ===
+function applyLiveStatusPayload(st: Record<string, unknown> | undefined): void {
+  if (!st) return;
+  Object.assign(liveStatus, st);
+  if (typeof st.previewEnabled === "boolean") {
+    livePreviewOn.value = st.previewEnabled;
+  }
+}
+
+function ingestLivePoseEvent(rawEvent: unknown): void {
+  if (!bundle.value || !rawEvent || typeof rawEvent !== "object") return;
+  if (!poseController) {
+    poseController = new PoseSessionController(bundle.value);
+  }
+  const evObj = rawEvent as { sessionId?: string; mapVersion?: string };
+  if (evObj.mapVersion && evObj.mapVersion !== bundle.value.manifest.mapVersion) {
+    return;
+  }
+  const curSid = poseController.getState().sessionId;
+  if (evObj.sessionId && curSid !== null && evObj.sessionId !== curSid) {
+    poseController.switchSession(evObj.sessionId);
+    hasAutoFramedFollow.value = false;
+  }
+  const prevStatus = poseController.getState().status;
+  const res = poseController.ingest(rawEvent);
+  if (!res.accepted) return;
+  poseState.value = res.state;
+
+  if (res.state.status === "tracking" && res.state.currentPose) {
+    const p = res.state.currentPose;
+    const floorChanged = liveAutoFloor.value && activeFloor.value !== 0 && activeFloor.value !== p.floor;
+    if (floorChanged) {
+      selectFloor(p.floor, false);
+    }
+    if (liveFollowCamera.value && followYieldedByDrag.value) {
+      if (engine?.isUserInteracting()) {
+        // Keep updating anchor while user is actively holding/dragging the camera
+        followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
+        followYieldedAtMs = performance.now();
+      } else if (!followYieldAnchor) {
+        followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
+      } else if (performance.now() - followYieldedAtMs >= 250) {
+        const movedDist = Math.hypot(p.x - followYieldAnchor.x, p.z - followYieldAnchor.z);
+        const moved =
+          p.floor !== followYieldAnchor.floor ||
+          p.sublayerId !== followYieldAnchor.sublayerId ||
+          movedDist >= 1.15;
+        if (moved) {
+          followYieldedByDrag.value = false;
+          followYieldAnchor = null;
+        }
+      }
+    }
+    if (liveFollowCamera.value && !followYieldedByDrag.value) {
+      const needInitialFrame = !hasAutoFramedFollow.value || prevStatus === "transition" || floorChanged;
+      if (needInitialFrame) {
+        engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
+          halfSpanUnits: isPureMiniView.value ? 26 : 36,
+          northUp: !hasAutoFramedFollow.value,
+          keepZoom: hasAutoFramedFollow.value,
+        });
+        hasAutoFramedFollow.value = true;
+      } else {
+        engine?.setFollowTarget(
+          p.floor,
+          p.sublayerId,
+          { x: p.x, y: p.y, z: p.z },
+          p.yawDeg ?? p.viewYawDeg
+        );
+      }
+    }
+  }
+  engine?.renderPoseState(res.state);
+  fallback2d?.renderPoseState(res.state);
+}
+
+function resumeFollowOnPlayer(resetZoom = false): void {
+  liveFollowCamera.value = true;
+  followYieldedByDrag.value = false;
+  followYieldAnchor = null;
+  const p = poseState.value?.currentPose ?? poseState.value?.lastReliablePose;
+  if (!p) return;
+  if (activeFloor.value !== 0 && activeFloor.value !== p.floor) {
+    selectFloor(p.floor, false);
+  }
+  engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
+    halfSpanUnits: isPureMiniView.value ? 26 : 36,
+    northUp: true,
+    keepZoom: !resetZoom && hasAutoFramedFollow.value,
+  });
+  hasAutoFramedFollow.value = true;
+}
+
+function setPureMode(enabled: boolean): void {
+  miniMode.value = enabled;
+  if (enabled) {
+    closeTransientPopovers();
+    routeOpen.value = false;
+    detailCard.value = null;
+    liveFollowCamera.value = true;
+    followYieldedByDrag.value = false;
+    const p = poseState.value?.currentPose ?? poseState.value?.lastReliablePose;
+    if (p) {
+      engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
+        halfSpanUnits: 26,
+        northUp: true,
+        keepZoom: true,
+      });
+      hasAutoFramedFollow.value = true;
+    }
+  }
+}
+
+async function refreshLiveWindows(): Promise<void> {
+  if (!isLocalLiveHost.value) return;
+  try {
+    const resp = await fetch("/api/windows", { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = (await resp.json()) as {
+      windows?: Array<{ hwnd: number; title: string; clientWidth: number; clientHeight: number; isGame: boolean }>;
+      monitors?: Array<{ id: string; label: string; width: number; height: number }>;
+    };
+    liveWindows.value = data.windows ?? [];
+    liveMonitors.value = data.monitors ?? [];
+  } catch {
+    // ignore when backend is offline
+  }
+}
+
+async function sendLiveControl(action: string, extra: Record<string, unknown> = {}): Promise<void> {
+  if (liveWs && liveWs.readyState === WebSocket.OPEN) {
+    liveWs.send(JSON.stringify({ action, ...extra }));
+    return;
+  }
+  try {
+    const resp = await fetch("/api/control", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action, ...extra }),
+    });
+    if (resp.ok) {
+      applyLiveStatusPayload((await resp.json()) as Record<string, unknown>);
+    }
+  } catch {
+    // ignore
+  }
+}
+
+function onSelectLiveTarget(target: string): void {
+  void sendLiveControl("select_window", { target });
+}
+
+function toggleLivePreview(enabled: boolean): void {
+  livePreviewOn.value = enabled;
+  if (!enabled) livePreviewUrl.value = null;
+  void sendLiveControl("set_preview", { enabled });
+  syncLivePreviewTimer();
+}
+
+function toggleLiveTopmost(enabled: boolean): void {
+  liveStatus.alwaysOnTop = enabled;
+  void sendLiveControl("set_topmost", { enabled });
+}
+
+function syncLivePreviewTimer(): void {
+  if (livePreviewTimer !== null) {
+    clearInterval(livePreviewTimer);
+    livePreviewTimer = null;
+  }
+  if (liveConnected.value && livePreviewOn.value && liveOpen.value) {
+    const pull = () => {
+      livePreviewUrl.value = `/api/debug-roi.jpg?t=${Date.now()}`;
+    };
+    pull();
+    livePreviewTimer = window.setInterval(pull, 550);
+  }
+}
+
+function disconnectLiveWs(): void {
+  if (liveReconnectTimer !== null) {
+    clearTimeout(liveReconnectTimer);
+    liveReconnectTimer = null;
+  }
+  if (livePreviewTimer !== null) {
+    clearInterval(livePreviewTimer);
+    livePreviewTimer = null;
+  }
+  if (liveWs) {
+    liveWs.onclose = null;
+    liveWs.onerror = null;
+    liveWs.onmessage = null;
+    liveWs.close();
+    liveWs = null;
+  }
+  liveConnected.value = false;
+}
+
+function connectLiveWs(manual = false): void {
+  if (!isLocalLiveHost.value || typeof window === "undefined") return;
+  if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
+    return;
+  }
+  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
+  const wsUrl = `${proto}//${window.location.host}/ws`;
+  try {
+    const ws = new WebSocket(wsUrl);
+    liveWs = ws;
+    ws.onopen = () => {
+      liveConnected.value = true;
+      void refreshLiveWindows();
+      syncLivePreviewTimer();
+    };
+    ws.onmessage = (msgEv) => {
+      try {
+        const msg = JSON.parse(String(msgEv.data)) as {
+          type?: string;
+          status?: Record<string, unknown>;
+          event?: unknown;
+          lastEvent?: unknown;
+        };
+        if (msg.status) applyLiveStatusPayload(msg.status);
+        if (msg.type === "pose" && msg.event) {
+          ingestLivePoseEvent(msg.event);
+        } else if (msg.type === "hello" && msg.lastEvent) {
+          ingestLivePoseEvent(msg.lastEvent);
+        }
+      } catch {
+        // ignore malformed message
+      }
+    };
+    ws.onclose = () => {
+      liveConnected.value = false;
+      liveWs = null;
+      if (poseController && poseState.value && poseState.value.status !== "idle") {
+        poseState.value = poseController.markStale();
+        engine?.renderPoseState(poseState.value);
+      }
+      if (liveReconnectTimer === null) {
+        liveReconnectTimer = window.setTimeout(() => {
+          liveReconnectTimer = null;
+          connectLiveWs(false);
+        }, manual ? 1500 : 3000);
+      }
+    };
+    ws.onerror = () => {
+      ws.close();
+    };
+  } catch {
+    liveConnected.value = false;
+  }
 }
 
 function jumpToReplayIndex(targetIdx: number): void {
@@ -2139,11 +2742,21 @@ function drawSimulatedMinimapCrop(): void {
 }
 
 function handleResize(): void {
-  isMobile.value = window.innerWidth <= 820;
+  isMobile.value = window.innerWidth <= 560;
   closeGlobalDropdown();
   engine?.resize();
   fallback2d?.render();
   updateProjectedPins();
+}
+
+function handleKeyDown(e: KeyboardEvent): void {
+  if (e.target instanceof HTMLInputElement || e.target instanceof HTMLSelectElement || e.target instanceof HTMLTextAreaElement) {
+    return;
+  }
+  if (e.code === "Space" && (poseState.value?.currentPose || poseState.value?.lastReliablePose)) {
+    e.preventDefault();
+    resumeFollowOnPlayer(false);
+  }
 }
 
 async function handleHashChange(): Promise<void> {
@@ -2157,8 +2770,9 @@ async function handleHashChange(): Promise<void> {
 }
 
 onMounted(async () => {
-  isMobile.value = window.innerWidth <= 820;
+  isMobile.value = window.innerWidth <= 560;
   window.addEventListener("resize", handleResize);
+  window.addEventListener("keydown", handleKeyDown);
   window.addEventListener("hashchange", handleHashChange);
 
   const stage = stageRef.value!;
@@ -2168,6 +2782,14 @@ onMounted(async () => {
         cameraZoom.value = cam.zoom;
         cameraMode.value = cam.mode;
         compassDeg.value = Math.round((cam.azimuth * 180) / Math.PI);
+      },
+      onFollowYielded: () => {
+        followYieldedByDrag.value = true;
+        followYieldedAtMs = performance.now();
+        const cur = poseState.value?.currentPose ?? poseState.value?.lastReliablePose;
+        followYieldAnchor = cur
+          ? { floor: cur.floor, sublayerId: cur.sublayerId, x: cur.x, z: cur.z }
+          : null;
       },
       onMarkerPick: (markerId) => selectMarkerById(markerId),
       onLabelPick: (label) => selectZoneLabel(label),
@@ -2184,7 +2806,7 @@ onMounted(async () => {
           fgColor: "#0e151d",
           iconKey: "elevator",
           title: `${pick.floor}F · ${sublayerDisplayName(pick.sublayerId)}`,
-          subtitle: "点击下方按钮可基于该区域规划路线或分享位置",
+          subtitle: "点击下方按钮可基于该区域规划路线",
           floor: pick.floor,
           sublayerId: pick.sublayerId,
           surfaceId: pick.surfaceId,
@@ -2229,13 +2851,33 @@ onMounted(async () => {
     if (shareInit.floor) selectFloor(shareInit.floor, !shareInit.poi);
     if (shareInit.layer) selectSublayer(shareInit.layer, false);
     if (shareInit.poi) locatePoiById(shareInit.poi);
+    if (isLocalLiveHost.value) {
+      connectLiveWs(false);
+      try {
+        if (!localStorage.getItem(DISCLAIMER_ACK_KEY)) {
+          showDesktopDisclaimer.value = true;
+        }
+      } catch {
+        // ignore
+      }
+    }
   } else {
     syncStatusNote.value = `加载失败：${res.error}`;
   }
 });
 
-watch([routeOpen, settingsOpen, replayOpen], () => {
+watch([routeOpen, settingsOpen, replayOpen, liveOpen], () => {
   closeGlobalDropdown();
+  syncLivePreviewTimer();
+});
+
+watch(liveFollowCamera, (on) => {
+  if (!on) {
+    engine?.clearFollowTarget();
+    followYieldedByDrag.value = false;
+  } else {
+    resumeFollowOnPlayer(false);
+  }
 });
 
 watch(replayOpen, (open) => {
@@ -2244,8 +2886,10 @@ watch(replayOpen, (open) => {
 
 onBeforeUnmount(() => {
   stopReplayPlay();
+  disconnectLiveWs();
   if (toastTimer !== null) clearTimeout(toastTimer);
   window.removeEventListener("resize", handleResize);
+  window.removeEventListener("keydown", handleKeyDown);
   window.removeEventListener("hashchange", handleHashChange);
   engine?.dispose();
   fallback2d?.dispose();
@@ -2297,56 +2941,56 @@ onBeforeUnmount(() => {
   height: 0;
 }
 
-/* Signature ZZZ Decoupled Motion:
- * 1) zzz-accent-breathe: Continuous non-stop Acid-Lime (#9EC900) <-> Vivid Gold (#FFE400) color flow on ALL active highlights
- * 2) zzz-key-swell: Selective backplate scale pulse with a calm rest pause ONLY on high-priority focal/CTA highlights & hovered key triggers
+/* Signature ZZZ Decoupled Motion (measured frame-by-frame from in-game 60fps capture):
+ * 1) zzz-accent-breathe (1.52s): Continuous Acid-Lime (#92C908) <-> Vivid Yellow (#F7E70A) color flow
+ * 2) zzz-key-swell (0.76s, 2:1 sync): Borderless fill-only swell — calm rest -> smooth inhale -> crisp snappy exhale
+ *    (black border stays strictly static on the button element, NEVER breathing with the fill!)
  */
 @keyframes zzz-accent-breathe {
   0%, 100% {
-    background-color: #9ec900;
-    box-shadow: 0 2px 10px rgba(158, 201, 0, 0.24);
+    background-color: #92c908;
+    box-shadow: 0 2px 10px rgba(146, 201, 8, 0.24);
   }
   50% {
-    background-color: #ffe400;
-    box-shadow: 0 4px 16px rgba(255, 228, 0, 0.42);
+    background-color: #f7e70a;
+    box-shadow: 0 4px 16px rgba(247, 231, 10, 0.42);
   }
 }
 @keyframes zzz-key-swell {
-  0% {
+  0%, 22% {
     transform: scale(1, 1);
+    animation-timing-function: cubic-bezier(0.32, 0.04, 0.48, 1);
   }
-  18% {
-    transform: scale(1.05, 1.125);
+  72% {
+    transform: scale(1.05, 1.15);
+    animation-timing-function: cubic-bezier(0.16, 0.86, 0.32, 1);
   }
-  38% {
-    transform: scale(1, 1);
-  }
-  100% {
+  96%, 100% {
     transform: scale(1, 1);
   }
 }
 @keyframes zzz-rim-breathe {
   0%, 100% {
-    border-color: #a6d000;
+    border-color: #92c908;
     box-shadow:
-      0 0 0 1.8px #a6d000,
-      0 5px 14px rgba(166, 208, 0, 0.24),
+      0 0 0 1.8px #92c908,
+      0 5px 14px rgba(146, 201, 8, 0.24),
       inset 0 0 0 2.2px #070709;
   }
   50% {
-    border-color: #ffe400;
+    border-color: #f7e70a;
     box-shadow:
-      0 0 0 2px #ffe400,
-      0 6px 20px rgba(255, 228, 0, 0.38),
+      0 0 0 2px #f7e70a,
+      0 6px 20px rgba(247, 231, 10, 0.38),
       inset 0 0 0 2.2px #070709;
   }
 }
 @keyframes zzz-icon-breathe {
   0%, 100% {
-    color: #9ec900;
+    color: #92c908;
   }
   50% {
-    color: #ffe400;
+    color: #f7e70a;
   }
 }
 
@@ -2496,6 +3140,447 @@ onBeforeUnmount(() => {
 .pill-badge.badge-orange {
   background: #f06a14;
 }
+.pill-badge.badge-emerald {
+  background: #22e58b;
+  box-shadow: 0 0 10px rgba(34, 229, 139, 0.7);
+}
+.pill-badge.badge-gray {
+  background: #6c7078;
+}
+.live-dot-core {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #0b0c0e;
+}
+.live-pill.is-tracking {
+  border-color: #22e58b;
+}
+.live-popover {
+  top: 74px;
+  right: 18px;
+  width: 344px;
+  max-height: calc(100vh - 150px);
+}
+.live-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.disclaimer-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background:
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.24) 0 4px, transparent 4px 10px),
+    rgba(8, 9, 12, 0.72);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+.zzz-guide-modal {
+  width: min(620px, 100%);
+  border-radius: 18px;
+  border: 2.5px solid #2d2f36;
+  background: #141518;
+  box-shadow:
+    0 0 0 2px #070709,
+    0 24px 60px rgba(0, 0, 0, 0.76);
+  overflow: hidden;
+}
+.guide-header {
+  height: 54px;
+  padding: 0 18px 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    radial-gradient(rgba(255, 255, 255, 0.055) 1px, transparent 1px) 0 0 / 5px 5px,
+    linear-gradient(180deg, #1b1c20 0%, #101114 100%);
+  border-bottom: 1.5px solid #09090b;
+}
+.guide-title {
+  font-size: 16.5px;
+  font-weight: 900;
+  color: #f4f5f7;
+  letter-spacing: 0.8px;
+}
+.guide-close-pill {
+  width: 44px;
+  height: 28px;
+  border-radius: 10px 14px 10px 14px;
+  border: 2.5px solid #09090b;
+  background: linear-gradient(180deg, #f24a24 0%, #d42b12 100%);
+  color: #0b0c0e;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  transform: skewX(-10deg);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: filter 0.14s ease, transform 0.14s ease;
+}
+.guide-close-pill svg {
+  width: 15px;
+  height: 15px;
+  transform: skewX(10deg);
+}
+.guide-close-pill:hover {
+  filter: brightness(1.12);
+}
+.guide-close-pill:active {
+  transform: skewX(-10deg) scale(0.94);
+}
+.guide-shell {
+  padding: 16px 20px 18px;
+  background:
+    repeating-linear-gradient(-45deg, rgba(0, 0, 0, 0.14) 0 18px, transparent 18px 36px),
+    #1c1d21;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.guide-screen {
+  border-radius: 14px;
+  background: #060709;
+  border: 1.5px solid #26282e;
+  padding: 16px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 16px;
+  align-items: stretch;
+}
+.guide-left {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.guide-sub-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #32343b 0%, #26282e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.4px;
+}
+.guide-copy {
+  margin: 0;
+  padding: 0 4px;
+  font-size: 12.5px;
+  line-height: 1.68;
+  color: #e4e6ec;
+  font-weight: 600;
+}
+.guide-hl {
+  color: #ff9f1c;
+  font-weight: 800;
+}
+.guide-right-card {
+  border-radius: 12px;
+  background:
+    repeating-linear-gradient(-55deg, rgba(0, 0, 0, 0.18) 0 10px, transparent 10px 20px),
+    #2f3138;
+  border: 1.5px solid #444750;
+  padding: 8px 8px 6px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+}
+.guide-preview-frame {
+  border-radius: 8px;
+  overflow: hidden;
+  border: 2px solid #09090b;
+  background: #14161a;
+}
+.guide-roi-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.guide-card-foot {
+  font-size: 9px;
+  font-weight: 900;
+  letter-spacing: 1px;
+  color: rgba(10, 11, 14, 0.55);
+  text-align: right;
+  padding-right: 4px;
+}
+.guide-footer {
+  display: flex;
+  justify-content: center;
+}
+.guide-btn-dock {
+  padding: 4px;
+  border-radius: 999px;
+  background: #2b2d34;
+  border: 1.5px solid #0c0d10;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+.guide-ok-btn {
+  min-width: 148px;
+  height: 32px;
+  padding: 0 24px;
+  border-radius: 999px;
+  border: 1.5px solid #4c4f58;
+  background: linear-gradient(180deg, #1b1d22 0%, #0d0e11 100%);
+  color: #f3f5f8;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease, transform 0.12s ease;
+}
+.guide-ok-btn:hover {
+  border-color: #d8df00;
+  background: #e4ec00;
+  color: #0b0c0e;
+}
+.guide-ok-btn:active {
+  transform: scale(0.96);
+}
+@media (max-width: 580px) {
+  .guide-screen {
+    grid-template-columns: 1fr;
+  }
+  .guide-right-card {
+    display: none;
+  }
+}
+.live-action-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.live-status-card {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #1e1f22;
+  border: 1.5px solid #35373d;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.live-status-card.tone-ok {
+  border-color: rgba(34, 229, 139, 0.55);
+  background: rgba(34, 229, 139, 0.08);
+}
+.live-status-card.tone-warn {
+  border-color: rgba(255, 211, 38, 0.55);
+  background: rgba(255, 211, 38, 0.08);
+}
+.live-status-card.tone-wait {
+  border-color: rgba(240, 106, 20, 0.55);
+  background: rgba(240, 106, 20, 0.08);
+}
+.live-status-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #ffffff;
+}
+.live-status-head code {
+  font-size: 11px;
+  color: #a8b2c1;
+}
+.live-status-sub {
+  font-size: 11.5px;
+  color: #c2c6ce;
+  line-height: 1.4;
+}
+.live-win-meta {
+  font-size: 10.5px;
+  color: #8b95a5;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.cal-ok {
+  color: #22e58b;
+  font-weight: 700;
+}
+.live-select {
+  width: 100%;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 8px;
+  border: 1.5px solid #44464e;
+  background: #141518;
+  color: #eef1f5;
+  font-size: 12px;
+  outline: none;
+}
+.live-select:focus {
+  border-color: #d8df00;
+}
+.live-toggle-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.live-toggle-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 8px;
+  background: #202125;
+  font-size: 12px;
+  color: #e4e7ec;
+  cursor: pointer;
+}
+.live-toggle-row input {
+  accent-color: #d8df00;
+  width: 15px;
+  height: 15px;
+  cursor: pointer;
+}
+.live-preview-box {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px;
+  border-radius: 10px;
+  background: #111214;
+  border: 1.5px solid #35373d;
+  min-height: 180px;
+}
+.live-preview-img {
+  width: 196px;
+  height: 196px;
+  object-fit: contain;
+  border-radius: 8px;
+}
+.live-preview-empty {
+  font-size: 11.5px;
+  color: #8b95a5;
+}
+
+/* === PURE MINI RADAR MODE (Ultra-minimal 2-element overlay) === */
+.mini-hud-layer {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  right: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+  z-index: 25;
+}
+.mini-hud-layer > * {
+  pointer-events: auto;
+}
+.mini-status-chip {
+  height: 26px;
+  padding: 0 10px 0 8px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 15, 18, 0.68);
+  backdrop-filter: blur(8px);
+  color: #f3f5f8;
+  font-size: 11px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.3);
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.mini-status-chip.needs-recenter {
+  border-color: #d8df00;
+  background: rgba(14, 15, 18, 0.88);
+  color: #eef56b;
+}
+.mini-status-chip:hover {
+  background: rgba(14, 15, 18, 0.92);
+  border-color: #d8df00;
+}
+.mini-status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+.mini-status-dot.badge-emerald {
+  background: #22e58b;
+  box-shadow: 0 0 8px rgba(34, 229, 139, 0.85);
+}
+.mini-status-dot.badge-gold {
+  background: #ffd326;
+}
+.mini-status-dot.badge-orange {
+  background: #f06a14;
+}
+.mini-status-dot.badge-gray {
+  background: #777b84;
+}
+.mini-status-text {
+  max-width: 190px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.mini-expand-btn {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: rgba(14, 15, 18, 0.56);
+  backdrop-filter: blur(8px);
+  color: #e4e7ee;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  padding: 0;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.mini-expand-btn svg {
+  width: 13px;
+  height: 13px;
+}
+.mini-hud-layer:hover .mini-expand-btn,
+.mini-expand-btn:hover {
+  opacity: 1;
+  background: rgba(14, 15, 18, 0.92);
+  border-color: #d8df00;
+}
+.settings-github-link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+  border-radius: 9px;
+  border: 1.5px solid #35373d;
+  background: #1c1d21;
+  color: #e4e7ee;
+  font-size: 12.5px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: border-color 0.14s ease, color 0.14s ease;
+}
+.settings-github-link svg {
+  width: 16px;
+  height: 16px;
+  flex: none;
+}
+.settings-github-link .gh-ext {
+  margin-left: auto;
+  color: #8b95a5;
+  font-size: 12px;
+}
+.settings-github-link:hover {
+  border-color: #d8df00;
+  color: #ffffff;
+}
 .pill-text {
   flex: 1;
   text-align: center;
@@ -2536,11 +3621,11 @@ onBeforeUnmount(() => {
 .zzz-icon-pill.active::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -5.5px;
   z-index: -1;
-  border-radius: inherit;
-  border: 2.5px solid #09090b;
-  animation: zzz-accent-breathe 2.4s ease-in-out infinite;
+  border-radius: 999px;
+  border: none;
+  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   will-change: transform, background-color;
 }
 .zzz-pill.active:hover::before,
@@ -2548,14 +3633,14 @@ onBeforeUnmount(() => {
 .zzz-icon-pill.active:hover::before,
 .zzz-icon-pill.active:focus-visible::before {
   animation:
-    zzz-accent-breathe 2.4s ease-in-out infinite,
-    zzz-key-swell 1.05s cubic-bezier(0.32, 0, 0.22, 1) infinite;
+    zzz-accent-breathe 1.52s ease-in-out infinite,
+    zzz-key-swell 0.76s linear infinite;
 }
 .zzz-pill.active .pill-badge {
   background: #101113;
 }
 .zzz-pill.active .pill-badge svg {
-  animation: zzz-icon-breathe 2.1s ease-in-out infinite;
+  animation: zzz-icon-breathe 1.52s ease-in-out infinite;
 }
 
 /* === RIGHT COLLAPSIBLE DETAIL CARD (Rigid fixed-width slide via GPU transform — zero text reflow) === */
@@ -2624,6 +3709,7 @@ onBeforeUnmount(() => {
 }
 
 .card-header {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2657,6 +3743,8 @@ onBeforeUnmount(() => {
 
 /* Recessed Inner Black Screen Chassis */
 .card-screen {
+  flex: 1 1 auto;
+  min-height: 0;
   margin: 0 10px;
   border-radius: 13px;
   background: #1b1c1f;
@@ -2670,6 +3758,7 @@ onBeforeUnmount(() => {
 }
 
 .card-banner {
+  flex: 0 0 auto;
   position: relative;
   padding: 12px 13px;
   background: linear-gradient(135deg, #212a36 0%, #171d26 55%, #13161b 100%);
@@ -2719,6 +3808,7 @@ onBeforeUnmount(() => {
 }
 
 .card-status-strip {
+  flex: 0 0 auto;
   margin: 10px 10px 0;
   padding: 7px 13px;
   border-radius: 999px;
@@ -2746,12 +3836,12 @@ onBeforeUnmount(() => {
 }
 
 .card-body {
+  flex: 0 0 auto;
   position: relative;
   padding: 13px 13px 14px;
   display: flex;
   flex-direction: column;
   gap: 11px;
-  min-height: 148px;
   overflow: hidden;
 }
 .card-watermark {
@@ -2812,6 +3902,7 @@ onBeforeUnmount(() => {
 }
 
 .card-footer {
+  flex: 0 0 auto;
   padding: 12px 24px 8px;
   display: flex;
   justify-content: center;
@@ -2821,6 +3912,7 @@ onBeforeUnmount(() => {
 }
 
 .card-screw-bar {
+  flex: 0 0 auto;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2898,13 +3990,13 @@ onBeforeUnmount(() => {
 .zzz-btn.primary::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -4px;
   z-index: -1;
-  border-radius: inherit;
-  border: 2.2px solid #09090b;
+  border-radius: 13px;
+  border: none;
   animation:
-    zzz-accent-breathe 2.4s ease-in-out infinite,
-    zzz-key-swell 1.35s cubic-bezier(0.32, 0, 0.22, 1) infinite;
+    zzz-accent-breathe 1.52s ease-in-out infinite,
+    zzz-key-swell 0.76s linear infinite;
   will-change: transform, background-color;
 }
 .card-primary-pill {
@@ -2923,13 +4015,13 @@ onBeforeUnmount(() => {
 .card-primary-pill:focus-visible::before {
   content: "";
   position: absolute;
-  inset: -2px;
+  inset: -4.5px;
   z-index: -1;
-  border-radius: inherit;
-  border: 2.2px solid #09090b;
+  border-radius: 999px;
+  border: none;
   animation:
-    zzz-accent-breathe 2.4s ease-in-out infinite,
-    zzz-key-swell 1.05s cubic-bezier(0.32, 0, 0.22, 1) infinite;
+    zzz-accent-breathe 1.52s ease-in-out infinite,
+    zzz-key-swell 0.76s linear infinite;
   will-change: transform, background-color;
 }
 .zzz-btn.accent {
@@ -3021,7 +4113,7 @@ onBeforeUnmount(() => {
   z-index: -1;
   border-radius: inherit;
   border: 2px solid #0b0b0d;
-  animation: zzz-accent-breathe 2.4s ease-in-out infinite;
+  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   will-change: background-color;
 }
 
@@ -3299,7 +4391,7 @@ onBeforeUnmount(() => {
   z-index: -1;
   border-radius: inherit;
   border: 1.8px solid #09090b;
-  animation: zzz-accent-breathe 2.4s ease-in-out infinite;
+  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   will-change: background-color;
 }
 .legend-capsule-list {
@@ -3545,25 +4637,6 @@ onBeforeUnmount(() => {
   font-family: Consolas, monospace;
 }
 
-/* Share Modal */
-.share-desc {
-  margin: 0;
-  font-size: 12px;
-  color: var(--text-muted);
-  font-weight: 800;
-}
-.share-url-input {
-  width: 100%;
-  box-sizing: border-box;
-  height: 36px;
-  padding: 0 10px;
-  border-radius: 10px;
-  border: 2px solid #0b0b0b;
-  background: #111113;
-  color: var(--accent-lime);
-  font: 700 11.5px Consolas, monospace;
-}
-
 /* Developer Replay Debugger */
 .zzz-replay-panel {
   position: absolute;
@@ -3744,7 +4817,7 @@ onBeforeUnmount(() => {
   padding: 2px 8px;
   border-radius: 999px;
   background: #d8df00;
-  animation: zzz-accent-breathe 2.4s ease-in-out infinite;
+  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   color: #0e0f11;
   font-size: 11px;
   font-weight: 900;
@@ -3816,13 +4889,13 @@ onBeforeUnmount(() => {
 .floor-drop-item.active::before {
   content: "";
   position: absolute;
-  inset: -1px;
+  inset: -3px;
   z-index: -1;
-  border-radius: inherit;
-  border: 2px solid #0b0b0d;
+  border-radius: 13px;
+  border: none;
   animation:
-    zzz-accent-breathe 2.4s ease-in-out infinite,
-    zzz-key-swell 1.35s cubic-bezier(0.32, 0, 0.22, 1) infinite;
+    zzz-accent-breathe 1.52s ease-in-out infinite,
+    zzz-key-swell 0.76s linear infinite;
   will-change: transform, background-color;
 }
 .floor-pin-diamond {
@@ -3905,7 +4978,7 @@ onBeforeUnmount(() => {
   z-index: -1;
   border-radius: inherit;
   border: 1.8px solid #0b0b0d;
-  animation: zzz-accent-breathe 2.4s ease-in-out infinite;
+  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   will-change: background-color;
 }
 
@@ -4121,6 +5194,23 @@ onBeforeUnmount(() => {
   opacity: 0;
   transform: translateY(-8px) scale(0.97);
 }
+.zzz-modal-enter-active,
+.zzz-modal-leave-active {
+  transition: opacity 0.2s ease;
+}
+.zzz-modal-enter-active .disclaimer-modal,
+.zzz-modal-leave-active .disclaimer-modal {
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zzz-modal-enter-from,
+.zzz-modal-leave-to {
+  opacity: 0;
+}
+.zzz-modal-enter-from .disclaimer-modal,
+.zzz-modal-leave-to .disclaimer-modal {
+  opacity: 0;
+  transform: translateY(-8px) scale(0.95);
+}
 .zzz-slide-right-enter-active,
 .zzz-slide-right-leave-active {
   transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
@@ -4140,30 +5230,30 @@ onBeforeUnmount(() => {
   transform: translate(-50%, -12px);
 }
 
-/* === MOBILE RESPONSIVE ADAPTATION (390px+) === */
-@media (max-width: 820px) {
+/* === COMPACT DESKTOP WINDOW SCALING (<= 1120px wide or <= 660px tall) === */
+@media (max-width: 1120px), (max-height: 660px) {
   .zzz-topbar {
-    top: 10px;
-    left: 10px;
-    right: 10px;
-    flex-wrap: wrap;
-    gap: 8px;
+    top: 12px;
+    left: 14px;
+    right: 14px;
   }
   .map-title {
-    font-size: 18px;
+    font-size: 17px;
+    -webkit-text-stroke: 3.5px #121214;
   }
   .map-subtitle {
-    font-size: 9px;
+    font-size: 8.5px;
   }
   .zzz-top-actions {
-    gap: 8px;
+    gap: 10px;
   }
   .zzz-pill {
-    min-width: auto;
+    min-width: 88px;
     height: 36px;
-    padding: 0 12px 0 5px;
-    font-size: 12px;
-    gap: 6px;
+    padding: 0 14px 0 5px;
+    font-size: 12.5px;
+    gap: 8px;
+    border-width: 2.8px;
   }
   .pill-badge {
     width: 22px;
@@ -4176,77 +5266,197 @@ onBeforeUnmount(() => {
   .zzz-icon-pill {
     width: 36px;
     height: 36px;
+    border-width: 2.8px;
+  }
+  .zzz-icon-pill svg {
+    width: 17px;
+    height: 17px;
+  }
+  .zzz-popover {
+    top: 58px;
+    right: 14px;
+    width: 308px;
+  }
+  .zzz-detail-drawer {
+    top: 58px;
+    right: 14px;
+    width: 304px;
+    max-height: calc(100vh - 120px);
+  }
+  .zzz-card-shell {
+    max-height: calc(100vh - 120px);
+  }
+  .card-header {
+    padding: 10px 12px 8px;
+  }
+  .card-head-title {
+    font-size: 15px;
+  }
+  .card-banner {
+    padding: 10px 12px;
+  }
+  .card-body {
+    padding: 11px 12px 12px;
+    gap: 9px;
+  }
+  .card-footer {
+    padding: 10px 18px 6px;
+  }
+  .zzz-bottom-hud {
+    left: 14px;
+    right: 14px;
+    bottom: 12px;
+  }
+  .gesture-hints {
+    display: none;
+  }
+  .zzz-floor-trigger {
+    min-width: 132px;
+    height: 38px;
+    padding: 0 12px 0 14px;
+  }
+  .zzz-floor-trigger.view-trigger {
+    min-width: 104px;
+  }
+  .trigger-name {
+    font-size: 13.5px;
+  }
+  .zoom-range {
+    width: 140px;
+  }
+  .zoom-btn {
+    width: 32px;
+    height: 32px;
+  }
+  .zzz-circle-btn,
+  .zzz-compass-btn {
+    width: 38px;
+    height: 38px;
+  }
+  .zzz-compass-btn svg {
+    width: 28px;
+    height: 28px;
+  }
+  .compass-n-label {
+    display: none;
+  }
+  .compass-needles {
+    transform: scale(1.22);
+  }
+}
+
+@media (max-width: 960px) {
+  .bottom-center-group {
+    display: none;
+  }
+}
+
+/* === MEDIUM-NARROW WINDOW ADAPTATION (<= 820px: keep side card & right popover!) === */
+@media (max-width: 820px) {
+  .zzz-topbar {
+    top: 10px;
+    left: 10px;
+    right: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .map-title {
+    font-size: 16px;
+  }
+  .map-subtitle {
+    font-size: 8.5px;
+  }
+  .zzz-top-actions {
+    gap: 8px;
+  }
+  .zzz-pill {
+    min-width: auto;
+    height: 34px;
+    padding: 0 11px 0 5px;
+    font-size: 12px;
+    gap: 6px;
+  }
+  .pill-badge {
+    width: 21px;
+    height: 21px;
+  }
+  .pill-badge svg {
+    width: 12px;
+    height: 12px;
+  }
+  .zzz-icon-pill {
+    width: 34px;
+    height: 34px;
   }
 
   .zzz-popover {
-    top: 106px;
-    left: 10px;
+    top: 54px;
     right: 10px;
-    width: auto;
-    max-height: calc(100vh - 190px);
+    width: min(304px, calc(100vw - 20px));
+    max-height: calc(100vh - 118px);
   }
 
   .zzz-detail-drawer {
-    top: auto;
-    left: 10px;
+    top: 54px;
     right: 10px;
-    bottom: 72px;
-    width: auto;
-    max-height: 46vh;
+    width: min(296px, calc(100vw - 44px));
+    max-height: calc(100vh - 114px);
   }
   .zzz-card-shell {
-    max-height: 46vh;
+    max-height: calc(100vh - 114px);
   }
 
   .zzz-bottom-hud {
     left: 10px;
     right: 10px;
     bottom: 10px;
-    flex-direction: column;
-    align-items: stretch;
-    gap: 6px;
-  }
-  .bottom-left-group {
-    align-items: flex-start;
+    gap: 8px;
   }
   .zzz-floor-trigger {
-    min-width: 126px;
+    min-width: 112px;
     height: 36px;
-    padding: 0 12px 0 14px;
+    padding: 0 10px 0 12px;
   }
   .zzz-floor-trigger.view-trigger {
-    min-width: 102px;
+    min-width: 92px;
   }
   .trigger-name {
-    font-size: 13.5px;
+    font-size: 13px;
   }
   .zzz-floor-dropup {
     bottom: 44px;
     width: 212px;
   }
   .bottom-center-group {
-    position: static;
-    transform: none;
-    width: 100%;
-  }
-  .zoom-range {
-    width: 150px;
-  }
-  .zoom-btn {
-    width: 32px;
-    height: 32px;
-  }
-  .bottom-right-group {
-    position: fixed;
-    right: 10px;
-    bottom: 120px;
-    flex-direction: column;
-    gap: 6px;
+    display: none;
   }
   .zzz-circle-btn,
   .zzz-compass-btn {
-    width: 38px;
-    height: 38px;
+    width: 36px;
+    height: 36px;
+  }
+}
+
+/* === TRUE MOBILE BOTTOM-SHEET MODE (<= 560px) === */
+@media (max-width: 560px) {
+  .zzz-popover {
+    left: 10px;
+    right: 10px;
+    width: auto;
+  }
+  .zzz-detail-drawer {
+    top: auto;
+    left: 10px;
+    right: 10px;
+    bottom: 58px;
+    width: auto;
+    max-height: min(56vh, calc(100vh - 122px));
+  }
+  .zzz-detail-drawer.collapsed {
+    transform: translateY(calc(100% + 70px));
+  }
+  .zzz-card-shell {
+    max-height: min(56vh, calc(100vh - 122px));
   }
 }
 </style>
