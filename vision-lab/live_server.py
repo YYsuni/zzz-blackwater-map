@@ -20,7 +20,10 @@ import json
 import math
 import os
 import re
+import shutil
+import socket
 import subprocess
+import sys
 import tempfile
 import threading
 import time
@@ -40,9 +43,42 @@ from route_optimizer import RouteOptimizer
 from tracker import PoseTracker
 from win_capture import MinimapRoiCapturer, ensure_dpi_awareness, list_candidate_windows
 
-REPO_ROOT = Path(__file__).resolve().parents[1]
+IS_FROZEN = bool(getattr(sys, "frozen", False))
+REPO_ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parents[1]))
+APP_BASE_DIR = Path(sys.executable).resolve().parent if IS_FROZEN else Path(__file__).resolve().parents[1]
 WEB_DIST_DIR = REPO_ROOT / "apps" / "web" / "dist"
-ROUTES_PUBLIC_DIR = REPO_ROOT / "apps" / "web" / "public" / "routes"
+ROUTES_PUBLIC_DIR = (APP_BASE_DIR / "routes") if IS_FROZEN else (REPO_ROOT / "apps" / "web" / "public" / "routes")
+
+
+def _seed_frozen_routes(dist_dir: Path) -> None:
+    """In frozen exe mode, copy built-in curated routes into writable <exe>/routes/ on first run."""
+    if not IS_FROZEN:
+        return
+    ROUTES_PUBLIC_DIR.mkdir(parents=True, exist_ok=True)
+    builtin_dir = dist_dir / "routes"
+    if not builtin_dir.exists():
+        return
+    for src in builtin_dir.glob("*.json"):
+        if src.name == "index.json":
+            continue
+        dst = ROUTES_PUBLIC_DIR / src.name
+        if not dst.exists():
+            try:
+                shutil.copy2(src, dst)
+            except Exception:
+                pass
+
+
+def _pick_available_port(preferred: int, host: str = "127.0.0.1") -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        try:
+            s.bind((host, preferred))
+            return preferred
+        except OSError:
+            pass
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind((host, 0))
+        return int(s.getsockname()[1])
 
 
 @dataclass
@@ -935,9 +971,10 @@ def create_app(engine: LiveLocalizationEngine, dist_dir: Path) -> web.Applicatio
 
     def _route_dirs() -> list[Path]:
         dirs = [ROUTES_PUBLIC_DIR]
-        dist_routes = dist_dir / "routes"
-        if dist_dir.exists() and dist_routes != ROUTES_PUBLIC_DIR:
-            dirs.append(dist_routes)
+        if not IS_FROZEN:
+            dist_routes = dist_dir / "routes"
+            if dist_dir.exists() and dist_routes != ROUTES_PUBLIC_DIR:
+                dirs.append(dist_routes)
         return dirs
 
     def _safe_route_id(raw_id: str) -> str:
@@ -1098,6 +1135,10 @@ def _run_aiohttp_in_background(app: web.Application, host: str, port: int) -> tu
 
 
 def main() -> None:
+    if sys.stdout is None:
+        sys.stdout = open(os.devnull, "w", encoding="utf-8")
+    if sys.stderr is None:
+        sys.stderr = open(os.devnull, "w", encoding="utf-8")
     ensure_dpi_awareness()
     parser = argparse.ArgumentParser(description="Blackwater local real-time tactical map server")
     parser.add_argument("--port", type=int, default=17420)
@@ -1109,7 +1150,7 @@ def main() -> None:
     parser.add_argument(
         "--window-mode",
         choices=("app", "browser", "none"),
-        default="none",
+        default="app" if IS_FROZEN else "none",
         help="'app' opens a standalone chromeless WebView2 window; 'browser' opens default tab; 'none' server only",
     )
     parser.add_argument("--width", type=int, default=1160)
@@ -1144,10 +1185,12 @@ def main() -> None:
         video_r=args.video_r,
         log_dir=args.log_dir,
     )
+    _seed_frozen_routes(args.dist_dir)
+    port = _pick_available_port(args.port) if IS_FROZEN else args.port
     engine = LiveLocalizationEngine(map_version=args.map_version, cfg=cfg)
     app = create_app(engine, args.dist_dir)
 
-    url = f"http://127.0.0.1:{args.port}/"
+    url = f"http://127.0.0.1:{port}/"
     ui_url = args.dev_url or url
     print("============================================================", flush=True)
     print("  黑水基地 3D 战术地图 · 阶段二本地实时视觉定位引擎", flush=True)
@@ -1167,7 +1210,7 @@ def main() -> None:
             saved_full_size = [args.width, args.height]
             saved_full_topmost = [bool(args.on_top)]
 
-            loop, http_thread, _ = _run_aiohttp_in_background(app, "127.0.0.1", args.port)
+            loop, http_thread, _ = _run_aiohttp_in_background(app, "127.0.0.1", port)
             win = webview.create_window(
                 title="黑水基地 · 3D 实时战术地图",
                 url=ui_url,
@@ -1218,13 +1261,13 @@ def main() -> None:
         except Exception as exc:
             print(f"[warn] WebView2 独立窗口初始化失败 ({exc})，自动回退到 Edge/Chrome 无框应用窗口...", flush=True)
             threading.Timer(0.8, lambda: _launch_chromium_app_window(ui_url, args.width, args.height)).start()
-            web.run_app(app, host="127.0.0.1", port=args.port, print=None)
+            web.run_app(app, host="127.0.0.1", port=port, print=None)
             return
 
     if window_mode == "browser":
         threading.Timer(0.8, lambda: webbrowser.open(ui_url)).start()
 
-    web.run_app(app, host="127.0.0.1", port=args.port, print=None)
+    web.run_app(app, host="127.0.0.1", port=port, print=None)
 
 
 if __name__ == "__main__":
