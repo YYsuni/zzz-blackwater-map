@@ -17,7 +17,7 @@
 ```text
 ├── apps/
 │   ├── web/              # Vue 3 + Vite Web 应用
-│   └── desktop/          # Tauri 2 + Rust Windows 桌面客户端
+│   └── desktop/          # Tauri 2 + Rust 原生视觉定位与路线优化 Windows 桌面客户端
 ├── packages/
 │   ├── map-core/         # 地图数据加载校验、坐标转换、Dijkstra 寻路、PlayerPose v1 协议
 │   ├── map-three/        # Three.js 3D 建筑沙盘引擎、Canvas2D 降级渲染器与同源高清图标生成
@@ -25,13 +25,12 @@
 ├── maps/blackwater/      # 结构化地图数据包（v1.0.0 / v1.0.1-test / demo-1）
 ├── generated/            # 9 个逻辑分层栅格切片（walkable / edges / distance.f32 / slice.json）
 ├── contracts/            # PlayerPose v1 JSON Schema 与合成回放样本
-├── tools/map-build/      # 离线地图数据与分层切片构建管线（Python）
-└── vision-lab/           # 二期离线视觉定位实验说明（不随客户端分发）
+└── tools/map-build/      # 离线地图数据与分层切片构建管线（仅重编地图数据时使用）
 ```
 
 ## 快速开始
 
-需要 **Node.js 20+** 与 **pnpm 9+**（构建 Windows 桌面安装包另需 Rust 与 WebView2 环境）。
+需要 **Node.js 20+** 与 **pnpm 9+**；Windows 桌面端本地开发与打包需 **Rust（MSVC 工具链）**、**Visual Studio C++ 生成工具 + Windows SDK** 与 **WebView2**。
 
 ```bash
 # 1. 安装依赖
@@ -40,14 +39,23 @@ pnpm install
 # 2. 启动 Web 本地开发服务器（默认 http://localhost:5173/）
 pnpm dev:web
 
-# 3. 全仓类型检查与单元测试
+# 3. 启动 Windows 桌面端本地开发（Tauri 2 + Rust 原生引擎 + Vite HMR，零 Python 依赖）
+pnpm --filter @blackwater/desktop tauri:dev
+
+# 4. 全仓类型检查、前端单元测试与 Rust 引擎单元测试
 pnpm typecheck
 pnpm test
+cargo test --manifest-path apps/desktop/src-tauri/Cargo.toml
 
-# 4. 生产构建（Web / Desktop 前端包）
+# 5. 生产构建（Web / Desktop 前端包 / Windows NSIS 安装包）
 pnpm build:web
 pnpm build:desktop
+pnpm --filter @blackwater/desktop tauri:build
 ```
+
+## 桌面端架构说明
+
+实时小地图视觉定位、Win32 只读抓帧、路线优化与存储管理均由 `apps/desktop/src-tauri/src/vision/` 原生 Rust 引擎实现，通过 Tauri 2 IPC `Channel` 与前端通信，**零本地 HTTP/WS 端口、零 Python 运行时依赖**（旧版 `vision-lab/` 与 `start-live-map.*` 已移除；仅保留离线地图重编脚本 `tools/map-build/build_maps.py`）。
 
 ## 参考与合规说明
 

@@ -24,8 +24,8 @@ use super::matcher::{MapWorldIndex, MatchCandidate};
 use super::route_optimizer::{PolishedTrail, RouteOptimizer, SavedRouteDoc};
 use super::tracker::{PlayerPoseEvent, PoseTracker};
 use super::win_capture::{
-    ensure_dpi_awareness, grab_minimap_roi_default, list_candidate_windows, list_monitors,
-    MonitorInfo, WindowInfo,
+    ensure_dpi_awareness, find_game_window, grab_minimap_roi_default, list_candidate_windows,
+    list_monitors, MonitorInfo, WindowInfo,
 };
 
 #[derive(Clone, Debug, Serialize)]
@@ -35,6 +35,7 @@ pub struct LiveStatusSnapshot {
     pub map_version: String,
     pub running: bool,
     pub run_active: bool,
+    pub locate_only: bool,
     pub run_finished: bool,
     pub run_point_count: usize,
     pub run_stop_count: usize,
@@ -71,6 +72,7 @@ struct LiveRuntimeState {
     session_id: String,
     running: bool,
     run_active: bool,
+    locate_only: bool,
     run_finished: bool,
     run_point_count: usize,
     run_stop_count: usize,
@@ -273,11 +275,14 @@ impl LiveLocalizationEngine {
 
         let sid = format!("live-{}-1", unix_secs());
         let monitors_cache = list_monitors();
+        let detected_game = find_game_window();
+        let auto_start_locate = detected_game.is_some();
         let rt_state = LiveRuntimeState {
             session_counter: 2,
             session_id: sid,
-            running: false,
+            running: auto_start_locate,
             run_active: false,
+            locate_only: auto_start_locate,
             run_finished: false,
             run_point_count: 0,
             run_stop_count: 0,
@@ -285,10 +290,24 @@ impl LiveLocalizationEngine {
             target: "auto".to_string(),
             fps: 12.0,
             preview_enabled: false,
-            capture_state: "idle".to_string(),
-            capture_message: "待机中（点击「开始记录」启动本局定位）".to_string(),
-            window_title: String::new(),
-            client_size: (0, 0),
+            capture_state: if auto_start_locate {
+                "starting".to_string()
+            } else {
+                "idle".to_string()
+            },
+            capture_message: if auto_start_locate {
+                "检测到《绝区零》窗口，已自动启动实时定位（不记录路线）".to_string()
+            } else {
+                "待机中（点击「实时定位」检查位置，或「开始记录」录路线）".to_string()
+            },
+            window_title: detected_game
+                .as_ref()
+                .map(|w| w.title.clone())
+                .unwrap_or_default(),
+            client_size: detected_game
+                .as_ref()
+                .map(|w| (w.client_width, w.client_height))
+                .unwrap_or((0, 0)),
             calibrated: false,
             ring_offset: (0.0, 0.0, 0.0),
             ring_err_px: 0.0,
@@ -347,6 +366,7 @@ impl LiveLocalizationEngine {
             map_version: self.map_version.clone(),
             running: st.running,
             run_active: st.run_active,
+            locate_only: st.locate_only,
             run_finished: st.run_finished,
             run_point_count: st.run_point_count,
             run_stop_count: st.run_stop_count,
@@ -450,31 +470,74 @@ impl LiveLocalizationEngine {
         {
             let mut st = self.state.lock().unwrap();
             match action {
-                "start" | "start_run" => {
-                    let is_new_run = action == "start_run" || !st.run_active || st.run_finished;
-                    if is_new_run {
-                        st.reset_session_flag = true;
-                        st.run_events.clear();
-                        st.last_polished = None;
-                        st.last_draft_route = None;
-                        st.run_point_count = 0;
-                        st.run_stop_count = 0;
-                        st.run_elapsed_sec = 0.0;
-                        st.run_finished = false;
-                    }
+                "start_locate" => {
+                    st.reset_session_flag = true;
+                    st.run_events.clear();
+                    st.last_polished = None;
+                    st.last_draft_route = None;
+                    st.run_point_count = 0;
+                    st.run_stop_count = 0;
+                    st.run_elapsed_sec = 0.0;
+                    st.run_finished = false;
+                    st.run_active = false;
+                    st.locate_only = true;
                     st.running = true;
-                    st.run_active = true;
                     st.capture_state = "starting".to_string();
-                    st.capture_message = "正在记录本局路线...".to_string();
+                    st.capture_message = "正在实时定位（仅分析位置，不记录路线）...".to_string();
+                }
+                "stop_locate" => {
+                    st.running = false;
+                    st.run_active = false;
+                    st.locate_only = false;
+                    st.run_finished = false;
+                    st.run_events.clear();
+                    st.last_polished = None;
+                    st.last_draft_route = None;
+                    st.run_point_count = 0;
+                    st.run_stop_count = 0;
+                    st.run_elapsed_sec = 0.0;
+                    st.reset_session_flag = true;
+                    st.capture_state = "idle".to_string();
+                    st.capture_message = "实时定位已停止，待机中".to_string();
+                }
+                "start" | "start_run" => {
+                    if action == "start" && st.locate_only {
+                        st.running = true;
+                        st.capture_state = "starting".to_string();
+                        st.capture_message = "正在实时定位（仅分析位置，不记录路线）...".to_string();
+                    } else {
+                        let is_new_run =
+                            action == "start_run" || !st.run_active || st.run_finished || st.locate_only;
+                        if is_new_run {
+                            st.reset_session_flag = true;
+                            st.run_events.clear();
+                            st.last_polished = None;
+                            st.last_draft_route = None;
+                            st.run_point_count = 0;
+                            st.run_stop_count = 0;
+                            st.run_elapsed_sec = 0.0;
+                            st.run_finished = false;
+                        }
+                        st.locate_only = false;
+                        st.running = true;
+                        st.run_active = true;
+                        st.capture_state = "starting".to_string();
+                        st.capture_message = "正在记录本局路线...".to_string();
+                    }
                 }
                 "pause" => {
                     st.running = false;
                     st.capture_state = "paused".to_string();
-                    st.capture_message = "已暂停（当前路线进度已保留）".to_string();
+                    st.capture_message = if st.locate_only {
+                        "实时定位已暂停".to_string()
+                    } else {
+                        "已暂停（当前路线进度已保留）".to_string()
+                    };
                 }
                 "stop" | "finish_run" => {
                     st.running = false;
                     st.run_active = false;
+                    st.locate_only = false;
                     st.run_finished = true;
                     st.capture_state = "finished".to_string();
                     st.capture_message = "本局记录已结束，可保存为可回顾路线".to_string();
@@ -483,6 +546,7 @@ impl LiveLocalizationEngine {
                 "discard_run" => {
                     st.running = false;
                     st.run_active = false;
+                    st.locate_only = false;
                     st.run_finished = false;
                     st.run_events.clear();
                     st.last_polished = None;
@@ -871,23 +935,26 @@ impl LiveLocalizationEngine {
                 None
             };
 
-            let status = {
+            let (status, record_route) = {
                 let mut st = self.state.lock().unwrap();
+                let record_route = st.run_active && !st.locate_only;
                 st.last_latency_ms = latency_ms;
                 st.effective_fps = ema_fps;
                 st.last_sym_chamfer = cand.as_ref().map(|c| c.sym_chamfer);
                 st.last_event = Some(ev.clone());
-                st.run_events.push(ev.clone());
-                if ev.status == "tracking" {
-                    st.run_point_count += 1;
+                if record_route {
+                    st.run_events.push(ev.clone());
+                    if ev.status == "tracking" {
+                        st.run_point_count += 1;
+                    }
+                    st.run_elapsed_sec = t_capture_ms as f64 / 1000.0;
                 }
-                st.run_elapsed_sec = t_capture_ms as f64 / 1000.0;
                 if let Some(pb) = preview_bytes {
                     st.last_preview_jpeg = Some(pb);
                 } else if !presence.present && preview_on {
                     st.last_preview_jpeg = None;
                 }
-                self.status_from_locked(&st)
+                (self.status_from_locked(&st), record_route)
             };
 
             self.send_channel(json!({
@@ -897,7 +964,7 @@ impl LiveLocalizationEngine {
             }));
             last_status_push = now;
 
-            if now.duration_since(last_polish_ts) >= Duration::from_millis(1500) {
+            if record_route && now.duration_since(last_polish_ts) >= Duration::from_millis(1500) {
                 let (ev_snap, sid_snap) = {
                     let st = self.state.lock().unwrap();
                     (st.run_events.clone(), st.session_id.clone())

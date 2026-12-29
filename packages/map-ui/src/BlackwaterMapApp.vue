@@ -30,7 +30,6 @@
         <img class="brand-logo" :src="'./favicon.svg'" alt="" aria-hidden="true" draggable="false" />
         <div class="brand-titles">
           <h1 class="map-title">黑水基地</h1>
-          <div class="map-subtitle">DARKWATER RESEARCH CENTER</div>
         </div>
       </div>
 
@@ -489,28 +488,87 @@
 
           <div class="ui-btn-row">
             <template v-if="liveConnected">
-              <button v-if="!liveStatus.runActive" class="ui-btn ui-btn-accent" @click="startLiveRun">
-                {{ liveStatus.videoMode ? '开始播放记录' : '开始记录' }}
-              </button>
-              <button v-else class="ui-btn ui-btn-danger" @click="finishLiveRun">
-                结束并结算
-              </button>
+              <template v-if="liveStatus.locateOnly">
+                <button class="ui-btn ui-btn-danger" @click="stopLiveLocate">停止定位</button>
+                <button class="ui-btn" @click="sendLiveControl('relocalize')">重新定位</button>
+              </template>
+              <template v-else-if="liveStatus.runActive">
+                <button class="ui-btn ui-btn-danger" @click="finishLiveRun">结束并结算</button>
+                <button
+                  class="ui-btn"
+                  @click="sendLiveControl(liveStatus.running ? 'pause' : 'start')"
+                >
+                  {{ liveStatus.running ? '暂停' : '继续' }}
+                </button>
+              </template>
+              <template v-else>
+                <button class="ui-btn ui-btn-accent" @click="startLiveLocate">实时定位</button>
+                <button class="ui-btn" @click="startLiveRun">
+                  {{ liveStatus.videoMode ? '开始播放记录' : '开始记录' }}
+                </button>
+              </template>
             </template>
-            <button v-else class="ui-btn ui-btn-accent" @click="connectLiveWs(true)">重新连接</button>
-
-            <button
-              v-if="liveConnected && liveStatus.runActive"
-              class="ui-btn"
-              @click="sendLiveControl(liveStatus.running ? 'pause' : 'start')"
-            >
-              {{ liveStatus.running ? '暂停' : '继续' }}
-            </button>
-            <button v-else class="ui-btn" @click="setPureMode(true)">纯净模式</button>
+            <template v-else>
+              <button class="ui-btn ui-btn-accent" @click="connectLiveWs(true)">重新连接</button>
+              <button class="ui-btn" @click="setPureMode(true)">纯净模式</button>
+            </template>
           </div>
 
-          <div v-if="liveConnected && (liveStatus.runActive || liveStatus.runPointCount > 0)" class="live-run-line">
+          <div v-if="liveConnected" class="ui-btn-row" :class="{ 'single-btn': !liveStatus.locateOnly }">
+            <button
+              v-if="liveStatus.locateOnly"
+              class="ui-btn"
+              @click="sendLiveControl('recalibrate')"
+            >
+              重新标定
+            </button>
+            <button class="ui-btn" @click="setPureMode(true)">纯净模式</button>
+          </div>
+
+          <div v-if="liveConnected && !liveStatus.locateOnly && (liveStatus.runActive || liveStatus.runPointCount > 0)" class="live-run-line">
             <span>已录 {{ formatDurationSec(liveStatus.runElapsedSec) }}</span>
             <span>{{ liveStatus.runStopCount }} 处停留</span>
+          </div>
+
+          <div v-if="liveConnected && liveStatus.locateOnly" class="live-analysis-card">
+            <div class="live-analysis-head">
+              <span>位置分析 · 不记录路线</span>
+              <strong :class="`st-${poseState?.status ?? 'idle'}`">{{ livePoseStatusLabel }}</strong>
+            </div>
+            <div class="telemetry-mini">
+              <div>
+                <span>楼层</span>
+                <strong>{{ livePositionAnalysis.layerText }}</strong>
+              </div>
+              <div>
+                <span>置信度</span>
+                <code>{{ livePositionAnalysis.confidenceText }}</code>
+              </div>
+              <div class="span-2">
+                <span>坐标 (X, Y, Z)</span>
+                <code>{{ livePositionAnalysis.coordText }}</code>
+              </div>
+              <div>
+                <span>朝向 / 视角</span>
+                <code>{{ livePositionAnalysis.headingText }}</code>
+              </div>
+              <div>
+                <span>匹配 / 外环</span>
+                <code>{{ livePositionAnalysis.qualityText }}</code>
+              </div>
+              <div class="span-2">
+                <span>承载面</span>
+                <code>{{ livePositionAnalysis.surfaceText }}</code>
+              </div>
+              <div v-if="livePositionAnalysis.nearestZoneText" class="span-2">
+                <span>最近区域</span>
+                <strong>{{ livePositionAnalysis.nearestZoneText }}</strong>
+              </div>
+              <div v-if="livePositionAnalysis.nearestSpotText" class="span-2">
+                <span>最近点位</span>
+                <strong>{{ livePositionAnalysis.nearestSpotText }}</strong>
+              </div>
+            </div>
           </div>
 
           <div v-if="liveConnected" class="pop-sec sec-divider">
@@ -546,7 +604,7 @@
               <span class="ui-switch" :class="{ on: liveStatus.alwaysOnTop }"></span>
             </button>
             <button
-              v-if="liveConnected && devMode"
+              v-if="liveConnected && (liveStatus.locateOnly || devMode)"
               class="flat-switch-row"
               @click="toggleLivePreview(!livePreviewOn)"
             >
@@ -555,7 +613,7 @@
             </button>
           </div>
 
-          <div v-if="liveConnected && devMode && poseState" class="telemetry-mini">
+          <div v-if="liveConnected && devMode && !liveStatus.locateOnly && poseState" class="telemetry-mini">
             <div><span>状态</span><strong :class="`st-${poseState.status}`">{{ livePoseStatusLabel }}</strong></div>
             <div>
               <span>坐标</span>
@@ -989,7 +1047,7 @@
     <footer v-if="!isPureMiniView" class="zzz-bottom-hud">
       <!-- Bottom-Left: Official Mouse Hints + Compact Floor Drop-Up + View Mode Drop-Up -->
       <div class="bottom-left-group" @click.stop>
-        <div v-if="!isMobile && !floorMenuOpen && !viewMenuOpen" class="gesture-hints">
+        <div v-if="!isMobile" class="gesture-hints">
           <div class="gesture-row">
             <svg class="mouse-hint-ico" viewBox="0 0 32 32" aria-hidden="true">
               <rect x="4" y="2.5" width="18" height="25" rx="9" fill="#323438" />
@@ -1241,11 +1299,10 @@
         </button>
         <button class="zzz-compass-btn" @click="setPreset('north')" title="点击正北朝上">
           <svg viewBox="-36 -36 72 72" :style="{ transform: `rotate(${compassDeg}deg)` }">
-            <circle cx="0" cy="0" r="30" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="1.5" />
-            <text class="compass-n-label" x="0" y="-19" fill="#e4ec00" font-size="11" font-weight="900" text-anchor="middle">N</text>
+            <circle cx="0" cy="0" r="30" fill="none" stroke="rgba(255,255,255,0.16)" stroke-width="1.6" />
             <g class="compass-needles">
-              <path fill="#e4ec00" d="M0 -15 L5.5 2 L0 -1 L-5.5 2 Z" />
-              <path fill="#7a7e86" d="M0 15 L5 3 L0 1 L-5 3 Z" />
+              <path fill="#e4ec00" d="M0 -21 L6.8 2 L0 -1.5 L-6.8 2 Z" />
+              <path fill="#7a7e86" d="M0 21 L6 3 L0 1.2 L-6 3 Z" />
             </g>
           </svg>
         </button>
@@ -1336,8 +1393,6 @@ let fallback2d: Canvas2DFallback | null = null;
 let poseController: PoseSessionController | null = null;
 let replayTimer: number | null = null;
 let toastTimer: number | null = null;
-let liveWs: WebSocket | null = null;
-let liveReconnectTimer: number | null = null;
 let livePreviewTimer: number | null = null;
 
 const bundle = ref<MapBundle | null>(null);
@@ -1389,11 +1444,9 @@ const viewMenuOpen = ref(false);
 const replayOpen = ref(false);
 const detailCollapsed = ref(false);
 
-// Local Real-Time Vision Localization State (active only on 127.0.0.1 / localhost)
+// Native Desktop Real-Time Vision Localization State (Tauri 2 IPC only)
 const isLocalLiveHost = computed(() => {
-  if (typeof window === "undefined") return false;
-  const h = window.location.hostname;
-  return h === "127.0.0.1" || h === "localhost" || props.adapter.platform === "desktop-tauri";
+  return Boolean(props.adapter.liveBridge) || props.adapter.platform === "desktop-tauri";
 });
 const DISCLAIMER_ACK_KEY = "blackwater_desktop_disclaimer_ack_v2";
 const showDesktopDisclaimer = ref(false);
@@ -1415,6 +1468,7 @@ const liveStatus = reactive({
   mapVersion: "v1.0.0",
   running: false,
   runActive: false,
+  locateOnly: false,
   runFinished: false,
   runPointCount: 0,
   runStopCount: 0,
@@ -1574,6 +1628,16 @@ const liveBadgeClass = computed(() => {
 
 const livePillLabel = computed(() => {
   if (!liveConnected.value) return "实时定位";
+  if (liveStatus.locateOnly) {
+    if (!liveStatus.running) return "定位暂停";
+    const st = poseState.value?.status;
+    if (st === "tracking" && poseState.value?.currentPose) {
+      return `${poseState.value.currentPose.floor}F 定位中`;
+    }
+    if (st === "transition") return "电梯过渡";
+    if (liveStatus.captureState !== "ok") return "等待游戏";
+    return "定位中";
+  }
   if (!liveStatus.runActive) return "待机";
   if (!liveStatus.running) return "已暂停";
   const st = poseState.value?.status;
@@ -1587,6 +1651,14 @@ const livePillLabel = computed(() => {
 
 const liveHeadline = computed(() => {
   if (!liveConnected.value) return "引擎未连接";
+  if (liveStatus.locateOnly) {
+    if (!liveStatus.running) return "实时定位已暂停";
+    const st = poseState.value?.status;
+    if (st === "tracking") return "实时定位已锁定（不记录路线）";
+    if (st === "transition") return "电梯 / 升降台过渡中";
+    if (liveStatus.captureState !== "ok") return "等待游戏窗口";
+    return "未检测到小地图 / 重定位中";
+  }
   if (!liveStatus.runActive) {
     return liveStatus.runFinished ? "本局记录已结束" : "待机中 · 等待开始";
   }
@@ -1596,6 +1668,72 @@ const liveHeadline = computed(() => {
   if (st === "transition") return "电梯 / 升降台过渡中";
   if (liveStatus.captureState !== "ok") return "等待游戏窗口";
   return "未检测到小地图 / 重定位中";
+});
+
+const livePositionAnalysis = computed(() => {
+  const st = poseState.value;
+  const p = st?.currentPose ?? st?.lastReliablePose ?? null;
+  const layerText = p ? `${p.floor}F · ${sublayerDisplayName(p.sublayerId)}` : "—";
+  const confidenceText = st && st.status !== "idle" ? `${(st.confidence * 100).toFixed(0)}%` : "—";
+  const coordText = p ? `${p.x.toFixed(1)}, ${p.y.toFixed(1)}, ${p.z.toFixed(1)}` : "—";
+  const yawStr = p && p.yawDeg !== null ? `${Math.round(p.yawDeg)}°` : "—";
+  const viewStr = p && p.viewYawDeg !== null ? `${Math.round(p.viewYawDeg)}°` : "—";
+  const headingText = p ? `${yawStr} / ${viewStr}` : "—";
+  const chamferStr = liveStatus.symChamfer !== null ? liveStatus.symChamfer.toFixed(2) : "—";
+  const ringStr = liveStatus.calibrated ? `${liveStatus.ringErrPx.toFixed(2)}px` : "标定中";
+  const qualityText = `${chamferStr} · ${ringStr}`;
+  const surfaceText = p ? p.surfaceId : "—";
+
+  let nearestZoneText = "";
+  let nearestSpotText = "";
+  if (p && bundle.value) {
+    let bestZoneDist = Number.POSITIVE_INFINITY;
+    let bestZoneName = "";
+    for (const lb of bundle.value.features.labels) {
+      if (lb.floor !== p.floor) continue;
+      const d = Math.hypot(lb.position.x - p.x, lb.position.z - p.z);
+      if (d < bestZoneDist) {
+        bestZoneDist = d;
+        bestZoneName = lb.name;
+      }
+    }
+    if (bestZoneName && Number.isFinite(bestZoneDist)) {
+      nearestZoneText = `${bestZoneName} (${bestZoneDist.toFixed(1)}u)`;
+    }
+
+    let bestSpotDist = Number.POSITIVE_INFINITY;
+    let bestSpotName = "";
+    for (const tf of bundle.value.features.tactical) {
+      if (tf.floor !== p.floor) continue;
+      const d = Math.hypot(tf.position.x - p.x, tf.position.z - p.z);
+      if (d < bestSpotDist) {
+        bestSpotDist = d;
+        bestSpotName = tf.name;
+      }
+    }
+    for (const it of bundle.value.features.items) {
+      if (it.floor !== p.floor) continue;
+      const d = Math.hypot(it.position.x - p.x, it.position.z - p.z);
+      if (d < bestSpotDist) {
+        bestSpotDist = d;
+        bestSpotName = it.roomName ? `${it.roomName}·${it.lootTypeName}` : it.lootTypeName;
+      }
+    }
+    if (bestSpotName && Number.isFinite(bestSpotDist)) {
+      nearestSpotText = `${bestSpotName} (${bestSpotDist.toFixed(1)}u)`;
+    }
+  }
+
+  return {
+    layerText,
+    confidenceText,
+    coordText,
+    headingText,
+    qualityText,
+    surfaceText,
+    nearestZoneText,
+    nearestSpotText,
+  };
 });
 
 const liveCardTone = computed(() => {
@@ -2612,7 +2750,7 @@ function applyLiveStatusPayload(st: Record<string, unknown> | undefined): void {
 function ingestLivePoseEvent(rawEvent: unknown): void {
   if (!bundle.value || !rawEvent || typeof rawEvent !== "object") return;
   if (!poseController) {
-    poseController = new PoseSessionController(bundle.value);
+    poseController = new PoseSessionController(bundle.value, liveStatus.locateOnly ? 0 : 20000);
   }
   const evObj = rawEvent as { sessionId?: string; mapVersion?: string };
   if (evObj.mapVersion && evObj.mapVersion !== bundle.value.manifest.mapVersion) {
@@ -2678,8 +2816,15 @@ function ingestLivePoseEvent(rawEvent: unknown): void {
       }
     }
   }
-  engine?.renderPoseState(res.state);
-  fallback2d?.renderPoseState(res.state);
+  if (liveStatus.locateOnly) {
+    engine?.setPolishedTrail(null);
+    const locatePoseState: PoseSessionState = { ...res.state, trailSegments: [] };
+    engine?.renderPoseState(locatePoseState);
+    fallback2d?.renderPoseState(locatePoseState);
+  } else {
+    engine?.renderPoseState(res.state);
+    fallback2d?.renderPoseState(res.state);
+  }
 }
 
 function resumeFollowOnPlayer(resetZoom = false): void {
@@ -2720,25 +2865,45 @@ function setPureMode(enabled: boolean): void {
 }
 
 async function refreshLiveWindows(): Promise<void> {
-  if (!isLocalLiveHost.value) return;
+  if (!props.adapter.liveBridge) return;
   try {
-    if (props.adapter.liveBridge) {
-      const data = await props.adapter.liveBridge.listWindows();
-      liveWindows.value = data.windows ?? [];
-      liveMonitors.value = data.monitors ?? [];
-      return;
-    }
-    const resp = await fetch("/api/windows", { cache: "no-store" });
-    if (!resp.ok) return;
-    const data = (await resp.json()) as {
-      windows?: Array<{ hwnd: number; title: string; clientWidth: number; clientHeight: number; isGame: boolean }>;
-      monitors?: Array<{ id: string; label: string; width: number; height: number }>;
-    };
+    const data = await props.adapter.liveBridge.listWindows();
     liveWindows.value = data.windows ?? [];
     liveMonitors.value = data.monitors ?? [];
   } catch {
     // ignore when backend is offline
   }
+}
+
+async function startLiveLocate(): Promise<void> {
+  if (routeFollowing.value) {
+    stopSavedRouteFollow(false);
+  }
+  clearSavedRouteView();
+  saveRouteModalOpen.value = false;
+  draftRoute.value = null;
+  if (bundle.value) {
+    poseController = new PoseSessionController(bundle.value, 0);
+    poseState.value = poseController.getState();
+    engine?.setPolishedTrail(null);
+    engine?.renderPoseState(poseState.value);
+    fallback2d?.renderPoseState(poseState.value);
+  }
+  hasAutoFramedFollow.value = false;
+  await sendLiveControl("start_locate");
+}
+
+async function stopLiveLocate(): Promise<void> {
+  await sendLiveControl("stop_locate");
+  if (bundle.value) {
+    poseController = new PoseSessionController(bundle.value);
+    poseState.value = poseController.getState();
+  } else {
+    poseState.value = null;
+  }
+  engine?.setPolishedTrail(null);
+  engine?.renderPoseState(null);
+  fallback2d?.renderPoseState(null);
 }
 
 async function startLiveRun(): Promise<void> {
@@ -2815,22 +2980,16 @@ async function refreshSavedRoutes(): Promise<void> {
     }
   }
   if (byId.size === 0) {
-    const urls =
-      isLocalLiveHost.value && !props.adapter.liveBridge
-        ? ["/api/routes", "./routes/index.json"]
-        : ["./routes/index.json"];
-    for (const url of urls) {
-      try {
-        const resp = await fetch(url, { cache: "no-store" });
-        if (!resp.ok) continue;
+    try {
+      const resp = await fetch("./routes/index.json", { cache: "no-store" });
+      if (resp.ok) {
         const data = (await resp.json()) as { routes?: SavedRouteSummary[] };
         for (const r of data.routes ?? []) {
           byId.set(r.id, r);
         }
-        break;
-      } catch {
-        // try fallback
       }
+    } catch {
+      // ignore
     }
   }
   for (const doc of loadLocalStoredRoutes()) {
@@ -2868,26 +3027,6 @@ async function confirmSaveRoute(): Promise<void> {
       })) as SavedRouteDoc | null;
       if (res) {
         savedDoc = res;
-        persistedRemote = true;
-      }
-    } catch {
-      // fallback to localStorage
-    }
-  } else if (isLocalLiveHost.value) {
-    try {
-      const resp = await fetch("/api/routes", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          id: payloadDoc.id,
-          title: payloadDoc.title,
-          description: payloadDoc.description,
-          route: payloadDoc,
-        }),
-      });
-      if (resp.ok) {
-        const data = (await resp.json()) as { route?: SavedRouteDoc };
-        if (data.route) savedDoc = data.route;
         persistedRemote = true;
       }
     } catch {
@@ -3440,7 +3579,7 @@ function showSavedRouteDoc(doc: SavedRouteDoc): void {
   savedRouteTotalSec.value = savedRoutePhases.length > 0 ? savedRoutePhases[savedRoutePhases.length - 1].endSec : 0;
   savedRoutePlaySec.value = 0;
   savedRoutePlayFloorLabel.value = "完整路线总览";
-  if (poseState.value && !liveStatus.runActive) {
+  if (poseState.value && !liveStatus.runActive && !liveStatus.locateOnly) {
     engine?.setPolishedTrail(null);
     engine?.renderPoseState(null);
   }
@@ -3473,20 +3612,15 @@ async function loadAndShowSavedRoute(id: string): Promise<void> {
       // fall through to static routes
     }
   }
-  const urls =
-    isLocalLiveHost.value && !props.adapter.liveBridge
-      ? [`/api/routes/${id}`, `./routes/${id}.json`]
-      : [`./routes/${id}.json`];
-  for (const url of urls) {
-    try {
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) continue;
+  try {
+    const resp = await fetch(`./routes/${id}.json`, { cache: "no-store" });
+    if (resp.ok) {
       const doc = (await resp.json()) as SavedRouteDoc;
       showSavedRouteDoc(doc);
       return;
-    } catch {
-      // try next
     }
+  } catch {
+    // fallback to localStorage
   }
   if (localHit) {
     showSavedRouteDoc(localHit);
@@ -3509,12 +3643,6 @@ async function deleteSavedRoute(id: string): Promise<void> {
   if (props.adapter.liveBridge) {
     try {
       await props.adapter.liveBridge.deleteRoute(id);
-    } catch {
-      // ignore
-    }
-  } else if (isLocalLiveHost.value) {
-    try {
-      await fetch(`/api/routes/${id}`, { method: "DELETE" });
     } catch {
       // ignore
     }
@@ -3592,7 +3720,7 @@ function handleLiveBridgeMessage(msg: {
   if (msg.type === "pose" && msg.event) {
     ingestLivePoseEvent(msg.event);
   } else if (msg.type === "trail_polished" && msg.polished) {
-    if (!routeFollowing.value) {
+    if (!routeFollowing.value && !liveStatus.locateOnly) {
       engine?.setPolishedTrail(msg.polished);
     }
   } else if (msg.type === "run_finished") {
@@ -3603,34 +3731,16 @@ function handleLiveBridgeMessage(msg: {
       openSaveRoutePrompt(msg.draftRoute ?? null, msg.reason ?? "user_stop");
     }
   } else if (msg.type === "hello") {
-    if (msg.polished && !routeFollowing.value) engine?.setPolishedTrail(msg.polished);
+    if (msg.polished && !routeFollowing.value && !liveStatus.locateOnly) engine?.setPolishedTrail(msg.polished);
     if (msg.lastEvent) ingestLivePoseEvent(msg.lastEvent);
   }
 }
 
 async function sendLiveControl(action: string, extra: Record<string, unknown> = {}): Promise<void> {
-  if (props.adapter.liveBridge) {
-    try {
-      const res = await props.adapter.liveBridge.control(action, extra);
-      if (res) applyLiveStatusPayload(res);
-    } catch {
-      // ignore
-    }
-    return;
-  }
-  if (liveWs && liveWs.readyState === WebSocket.OPEN) {
-    liveWs.send(JSON.stringify({ action, ...extra }));
-    return;
-  }
+  if (!props.adapter.liveBridge) return;
   try {
-    const resp = await fetch("/api/control", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ action, ...extra }),
-    });
-    if (resp.ok) {
-      applyLiveStatusPayload((await resp.json()) as Record<string, unknown>);
-    }
+    const res = await props.adapter.liveBridge.control(action, extra);
+    if (res) applyLiveStatusPayload(res);
   } catch {
     // ignore
   }
@@ -3657,15 +3767,12 @@ function syncLivePreviewTimer(): void {
     clearInterval(livePreviewTimer);
     livePreviewTimer = null;
   }
-  if (liveConnected.value && livePreviewOn.value && liveOpen.value) {
+  if (liveConnected.value && livePreviewOn.value && liveOpen.value && props.adapter.liveBridge) {
+    const bridge = props.adapter.liveBridge;
     const pull = () => {
-      if (props.adapter.liveBridge) {
-        void props.adapter.liveBridge.getDebugRoiDataUrl().then((url) => {
-          if (livePreviewOn.value) livePreviewUrl.value = url;
-        });
-      } else {
-        livePreviewUrl.value = `/api/debug-roi.jpg?t=${Date.now()}`;
-      }
+      void bridge.getDebugRoiDataUrl().then((url) => {
+        if (livePreviewOn.value) livePreviewUrl.value = url;
+      });
     };
     pull();
     livePreviewTimer = window.setInterval(pull, 550);
@@ -3673,10 +3780,6 @@ function syncLivePreviewTimer(): void {
 }
 
 function disconnectLiveWs(): void {
-  if (liveReconnectTimer !== null) {
-    clearTimeout(liveReconnectTimer);
-    liveReconnectTimer = null;
-  }
   if (livePreviewTimer !== null) {
     clearInterval(livePreviewTimer);
     livePreviewTimer = null;
@@ -3689,80 +3792,29 @@ function disconnectLiveWs(): void {
     }
     liveBridgeDisconnect = null;
   }
-  if (liveWs) {
-    liveWs.onclose = null;
-    liveWs.onerror = null;
-    liveWs.onmessage = null;
-    liveWs.close();
-    liveWs = null;
-  }
   liveConnected.value = false;
 }
 
 function connectLiveWs(manual = false): void {
-  if (!isLocalLiveHost.value || typeof window === "undefined") return;
-  if (props.adapter.liveBridge) {
-    if (liveConnected.value && !manual) return;
-    if (liveBridgeDisconnect) {
-      liveBridgeDisconnect();
-      liveBridgeDisconnect = null;
-    }
-    void props.adapter.liveBridge
-      .connect((msg) => {
-        handleLiveBridgeMessage(msg as Parameters<typeof handleLiveBridgeMessage>[0]);
-      })
-      .then((disconnect) => {
-        liveBridgeDisconnect = disconnect;
-        liveConnected.value = true;
-        void refreshLiveWindows();
-        syncLivePreviewTimer();
-      })
-      .catch(() => {
-        liveConnected.value = false;
-      });
-    return;
+  if (!props.adapter.liveBridge || typeof window === "undefined") return;
+  if (liveConnected.value && !manual) return;
+  if (liveBridgeDisconnect) {
+    liveBridgeDisconnect();
+    liveBridgeDisconnect = null;
   }
-  if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
-    return;
-  }
-  const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-  const wsUrl = `${proto}//${window.location.host}/ws`;
-  try {
-    const ws = new WebSocket(wsUrl);
-    liveWs = ws;
-    ws.onopen = () => {
+  void props.adapter.liveBridge
+    .connect((msg) => {
+      handleLiveBridgeMessage(msg as Parameters<typeof handleLiveBridgeMessage>[0]);
+    })
+    .then((disconnect) => {
+      liveBridgeDisconnect = disconnect;
       liveConnected.value = true;
       void refreshLiveWindows();
       syncLivePreviewTimer();
-    };
-    ws.onmessage = (msgEv) => {
-      try {
-        const msg = JSON.parse(String(msgEv.data)) as Parameters<typeof handleLiveBridgeMessage>[0];
-        handleLiveBridgeMessage(msg);
-      } catch {
-        // ignore malformed message
-      }
-    };
-    ws.onclose = () => {
+    })
+    .catch(() => {
       liveConnected.value = false;
-      liveWs = null;
-      if (poseController && poseState.value && poseState.value.status !== "idle") {
-        poseState.value = poseController.markStale();
-        engine?.renderPoseState(poseState.value);
-      }
-      if (liveReconnectTimer === null) {
-        liveReconnectTimer = window.setTimeout(() => {
-          liveReconnectTimer = null;
-          connectLiveWs(false);
-        }, manual ? 1500 : 3000);
-      }
-    };
-    ws.onerror = () => {
-      ws.close();
-    };
-  } catch {
-    liveConnected.value = false;
-  }
+    });
 }
 
 function jumpToReplayIndex(targetIdx: number): void {
@@ -4178,12 +4230,12 @@ onBeforeUnmount(() => {
 /* === TOP BAR === */
 .zzz-topbar {
   position: absolute;
-  top: 14px;
-  left: 16px;
-  right: 16px;
+  top: 10px;
+  left: 12px;
+  right: 12px;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   pointer-events: none;
   z-index: 15;
 }
@@ -4198,8 +4250,8 @@ onBeforeUnmount(() => {
   padding-left: 2px;
 }
 .brand-logo {
-  width: 38px;
-  height: 38px;
+  width: 28px;
+  height: 28px;
   flex: none;
   display: block;
   object-fit: contain;
@@ -4212,22 +4264,14 @@ onBeforeUnmount(() => {
 }
 .map-title {
   margin: 0;
-  font-size: 22px;
+  font-size: 17px;
   font-weight: 900;
   line-height: 1.08;
   color: #ffffff;
-  letter-spacing: 0.8px;
-  -webkit-text-stroke: 4.5px #121214;
+  letter-spacing: 0.6px;
+  -webkit-text-stroke: 3.4px #121214;
   paint-order: stroke fill;
-  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
-}
-.map-subtitle {
-  font-size: 10px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: 1px;
-  color: #4b4a47;
-  margin-top: 3px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.25);
 }
 
 /* Authentic ZZZ Action Capsule Buttons (thick gray outer rim #4A4C52 + recessed black seam + pitch-black #0F1012 core) */
@@ -4235,49 +4279,49 @@ onBeforeUnmount(() => {
   margin-left: auto;
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 10px;
 }
 .zzz-pill,
 .zzz-icon-pill {
-  height: 44px;
+  height: 34px;
   border-radius: 999px;
-  border: 3.5px solid #4c4e54;
+  border: 2.6px solid #4c4e54;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 5px),
     #0e0f11;
   color: #ffffff;
   font-weight: 900;
-  font-size: 14.5px;
-  letter-spacing: 0.8px;
+  font-size: 12.5px;
+  letter-spacing: 0.6px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
+  gap: 8px;
   box-shadow:
-    0 0 0 1.5px #09090b,
-    0 5px 12px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 2.2px #070709;
+    0 0 0 1.2px #09090b,
+    0 4px 10px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1.8px #070709;
   transition: transform 0.14s ease, border-color 0.14s ease, filter 0.14s ease;
   white-space: nowrap;
 }
 .zzz-pill {
-  min-width: 112px;
-  padding: 0 22px 0 6px;
+  min-width: 86px;
+  padding: 0 13px 0 4px;
 }
 .pill-badge {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 2px solid #08080a;
+  border: 1.8px solid #08080a;
   display: grid;
   place-items: center;
   flex: none;
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .pill-badge svg {
-  width: 15px;
-  height: 15px;
+  width: 12px;
+  height: 12px;
   color: #0b0c0e;
 }
 .pill-badge.badge-cyan {
@@ -4291,14 +4335,14 @@ onBeforeUnmount(() => {
 }
 .pill-badge.badge-emerald {
   background: #22e58b;
-  box-shadow: 0 0 10px rgba(34, 229, 139, 0.7);
+  box-shadow: 0 0 8px rgba(34, 229, 139, 0.7);
 }
 .pill-badge.badge-gray {
   background: #6c7078;
 }
 .live-dot-core {
-  width: 10px;
-  height: 10px;
+  width: 8px;
+  height: 8px;
   border-radius: 50%;
   background: #0b0c0e;
 }
@@ -4306,15 +4350,15 @@ onBeforeUnmount(() => {
   border-color: #22e58b;
 }
 .live-popover {
-  top: 74px;
-  right: 18px;
-  width: 312px;
-  max-height: calc(100vh - 150px);
+  top: 54px;
+  right: 12px;
+  width: 286px;
+  max-height: calc(100vh - 116px);
 }
 .live-tray {
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 9px;
 }
 .disclaimer-backdrop {
   position: fixed;
@@ -4738,14 +4782,14 @@ onBeforeUnmount(() => {
   font-style: italic;
 }
 .zzz-icon-pill {
-  width: 44px;
+  width: 34px;
   padding: 0;
   text-decoration: none;
   box-sizing: border-box;
 }
 .zzz-icon-pill svg {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
 }
 .zzz-pill:hover,
 .zzz-icon-pill:hover {
@@ -4795,10 +4839,10 @@ onBeforeUnmount(() => {
 /* === RIGHT COLLAPSIBLE DETAIL CARD (Rigid fixed-width slide via GPU transform — zero text reflow) === */
 .zzz-detail-drawer {
   position: absolute;
-  top: 74px;
-  right: 18px;
-  width: 344px;
-  max-height: calc(100vh - 166px);
+  top: 54px;
+  right: 12px;
+  width: 296px;
+  max-height: calc(100vh - 118px);
   z-index: 14;
   transform: translateX(0);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
@@ -5195,10 +5239,10 @@ onBeforeUnmount(() => {
 /* === POPOVERS (Clean Single-Surface Minimal Panels for Live / Route / Legend / Settings) === */
 .zzz-popover {
   position: absolute;
-  top: 74px;
-  right: 18px;
-  width: 320px;
-  max-height: calc(100vh - 150px);
+  top: 54px;
+  right: 12px;
+  width: 286px;
+  max-height: calc(100vh - 116px);
   z-index: 24;
   display: flex;
   flex-direction: column;
@@ -5236,8 +5280,8 @@ onBeforeUnmount(() => {
 /* Clean Unified Panel Shell (Matches bottom-left #2f3033 matte charcoal tone) */
 .zzz-legend-shell {
   padding: 0;
-  width: 320px;
-  border-radius: 16px;
+  width: 286px;
+  border-radius: 14px;
   background: #2f3033;
   border: 1.8px solid #141517;
   box-shadow:
@@ -5250,10 +5294,10 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 11px 14px;
+  padding: 8px 12px;
   background: transparent;
   border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-  font-size: 14.5px;
+  font-size: 13px;
   font-weight: 800;
   color: #f6f7f9;
   letter-spacing: 0.3px;
@@ -5365,17 +5409,20 @@ onBeforeUnmount(() => {
   grid-template-columns: 1fr 1fr;
   gap: 8px;
 }
+.ui-btn-row.single-btn {
+  grid-template-columns: 1fr;
+}
 .ui-btn-row.planner-btns {
   grid-template-columns: 1.6fr 1fr;
 }
 .ui-btn {
-  height: 36px;
-  padding: 0 12px;
-  border-radius: 8px;
+  height: 31px;
+  padding: 0 10px;
+  border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.12);
   background: rgba(0, 0, 0, 0.22);
   color: #f2f4f7;
-  font-size: 13.5px;
+  font-size: 12.5px;
   font-weight: 700;
   cursor: pointer;
   display: inline-flex;
@@ -6165,6 +6212,20 @@ onBeforeUnmount(() => {
   font-size: 11.5px;
   color: var(--text-muted);
 }
+.live-analysis-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+.live-analysis-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
 .telemetry-mini {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -6177,9 +6238,22 @@ onBeforeUnmount(() => {
   border-radius: 7px;
   display: flex;
   justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+.telemetry-mini > div.span-2 {
+  grid-column: span 2;
+}
+.telemetry-mini > div strong,
+.telemetry-mini > div code {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 .telemetry-mini span {
   color: var(--text-muted);
+  flex-shrink: 0;
 }
 .st-tracking {
   color: var(--accent-cyan);
@@ -6203,13 +6277,13 @@ onBeforeUnmount(() => {
 /* === BOTTOM HUD BAR === */
 .zzz-bottom-hud {
   position: absolute;
-  left: 16px;
-  right: 16px;
-  bottom: 16px;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   pointer-events: none;
   z-index: 14;
 }
@@ -6222,34 +6296,34 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 7px;
+  gap: 5px;
 }
 .gesture-hints {
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  padding: 0 0 6px 4px;
+  gap: 4px;
+  padding: 0 0 4px 2px;
   pointer-events: none;
 }
 .gesture-row {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
 }
 .mouse-hint-ico {
-  width: 28px;
-  height: 28px;
+  width: 22px;
+  height: 22px;
   display: block;
   flex: none;
   filter: drop-shadow(0 1.5px 2px rgba(0, 0, 0, 0.2));
 }
 .gesture-label {
-  font-size: 13.5px;
+  font-size: 11.5px;
   font-weight: 900;
   line-height: 1.1;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   color: #ffffff;
-  -webkit-text-stroke: 3.6px #0b0b0d;
+  -webkit-text-stroke: 3px #0b0b0d;
   paint-order: stroke fill;
   text-shadow: 0 1.5px 3px rgba(0, 0, 0, 0.28);
 }
@@ -6258,17 +6332,17 @@ onBeforeUnmount(() => {
 .bottom-left-pills {
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
 }
 .dropup-anchor {
   position: relative;
 }
 .zzz-floor-trigger {
-  min-width: 154px;
-  height: 42px;
-  padding: 0 15px 0 18px;
+  min-width: 122px;
+  height: 34px;
+  padding: 0 11px 0 13px;
   border-radius: 999px;
-  border: 3.5px solid #4c4e54;
+  border: 2.6px solid #4c4e54;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.032) 0 2px, transparent 2px 5px),
     #0e0f11;
@@ -6276,16 +6350,16 @@ onBeforeUnmount(() => {
   display: inline-flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 8px;
   cursor: pointer;
   box-shadow:
-    0 0 0 1.5px #09090b,
-    0 6px 14px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 2.2px #070709;
+    0 0 0 1.2px #09090b,
+    0 4px 10px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1.8px #070709;
   transition: border-color 0.14s ease, box-shadow 0.14s ease, transform 0.12s ease;
 }
 .zzz-floor-trigger.view-trigger {
-  min-width: 124px;
+  min-width: 96px;
 }
 .zzz-floor-trigger:hover {
   border-color: #70737c;
@@ -6299,32 +6373,32 @@ onBeforeUnmount(() => {
 .trigger-main {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 7px;
   min-width: 0;
 }
 .trigger-name {
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
   color: #ffffff;
   white-space: nowrap;
 }
 .trigger-sub-badge {
-  padding: 2px 8px;
+  padding: 1.5px 6px;
   border-radius: 999px;
   background: #d8df00;
   animation: zzz-accent-breathe 1.52s ease-in-out infinite;
   color: #0e0f11;
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 900;
   font-style: normal;
   line-height: 1.2;
   white-space: nowrap;
 }
 .trigger-caret {
-  width: 13px;
-  height: 13px;
+  width: 11px;
+  height: 11px;
   color: #ffffff;
   flex: none;
   transition: transform 0.18s ease;
@@ -6337,39 +6411,39 @@ onBeforeUnmount(() => {
 .zzz-floor-dropup {
   position: absolute;
   left: 0;
-  bottom: 52px;
-  width: 232px;
-  padding: 8px;
-  border-radius: 22px;
+  bottom: 42px;
+  width: 204px;
+  padding: 6px;
+  border-radius: 18px;
   background: #2f3033;
-  border: 2.2px solid #0b0b0d;
+  border: 2px solid #0b0b0d;
   box-shadow:
-    0 14px 32px rgba(14, 13, 11, 0.46),
+    0 12px 26px rgba(14, 13, 11, 0.44),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 5px;
   z-index: 26;
 }
 .zzz-floor-dropup.view-dropup {
-  width: 222px;
+  width: 196px;
 }
 .floor-drop-list {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 3px;
 }
 .floor-drop-item {
   width: 100%;
-  height: 44px;
-  padding: 0 15px;
+  height: 36px;
+  padding: 0 12px;
   border-radius: 999px;
   border: 2px solid transparent;
   background: transparent;
   color: #f4f3ef;
   display: flex;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   cursor: pointer;
   transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
 }
@@ -6396,24 +6470,24 @@ onBeforeUnmount(() => {
   will-change: transform, background-color;
 }
 .floor-pin-diamond {
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   display: grid;
   place-items: center;
   flex: none;
 }
 .floor-pin-diamond svg {
-  width: 26px;
-  height: 26px;
+  width: 20px;
+  height: 20px;
   display: block;
 }
 .floor-drop-name {
   flex: 1;
   text-align: left;
-  font-size: 16px;
+  font-size: 13.5px;
   font-weight: 900;
   font-style: italic;
-  letter-spacing: 0.6px;
+  letter-spacing: 0.4px;
 }
 .floor-drop-code {
   font-size: 11px;
@@ -6551,14 +6625,14 @@ onBeforeUnmount(() => {
 .zzz-zoom-bar {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .zoom-btn {
-  width: 38px;
-  height: 38px;
+  width: 30px;
+  height: 30px;
   padding: 0;
   border-radius: 50%;
-  border: 3px solid #4c4e54;
+  border: 2.4px solid #4c4e54;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.032) 0 2px, transparent 2px 5px),
     #0d0e10;
@@ -6568,14 +6642,14 @@ onBeforeUnmount(() => {
   align-items: center;
   justify-content: center;
   box-shadow:
-    0 0 0 1.8px #08080a,
-    0 4px 10px rgba(0, 0, 0, 0.28),
-    inset 0 0 0 2px #070709;
+    0 0 0 1.4px #08080a,
+    0 3px 8px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1.6px #070709;
   transition: transform 0.12s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .zoom-btn svg {
-  width: 18px;
-  height: 18px;
+  width: 14px;
+  height: 14px;
   display: block;
 }
 .zoom-btn.muted {
@@ -6591,13 +6665,13 @@ onBeforeUnmount(() => {
 .zoom-range {
   -webkit-appearance: none;
   appearance: none;
-  width: 214px;
-  height: 9px;
+  width: 156px;
+  height: 7px;
   border-radius: 999px;
   background: linear-gradient(180deg, #3c3e44 0%, #2a2c31 100%);
-  border: 2px solid #08080a;
+  border: 1.8px solid #08080a;
   box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.22),
+    0 2px 5px rgba(0, 0, 0, 0.22),
     inset 0 1px 2px rgba(0, 0, 0, 0.65);
   outline: none;
   cursor: pointer;
@@ -6605,15 +6679,15 @@ onBeforeUnmount(() => {
 .zoom-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  width: 22px;
-  height: 22px;
+  width: 17px;
+  height: 17px;
   border-radius: 50%;
   background:
     radial-gradient(circle at 38% 32%, #f0f2f7 0%, #adb1ba 38%, #676b74 78%, #474a52 100%);
-  border: 2.2px solid #08080a;
+  border: 2px solid #08080a;
   box-shadow:
-    0 2px 7px rgba(0, 0, 0, 0.48),
-    inset 0 0 0 2.2px rgba(255, 255, 255, 0.28);
+    0 2px 6px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1.8px rgba(255, 255, 255, 0.28);
   cursor: pointer;
   transition: transform 0.12s ease, box-shadow 0.14s ease;
 }
@@ -6627,21 +6701,21 @@ onBeforeUnmount(() => {
 .bottom-right-group {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 .zzz-circle-btn,
 .zzz-compass-btn {
-  width: 44px;
-  height: 44px;
+  width: 34px;
+  height: 34px;
   border-radius: 50%;
-  border: 3.5px solid #4c4e54;
+  border: 2.6px solid #4c4e54;
   background:
     repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.028) 0 2px, transparent 2px 5px),
     #0e0f11;
   box-shadow:
-    0 0 0 1.5px #09090b,
-    0 5px 12px rgba(0, 0, 0, 0.34),
-    inset 0 0 0 2px #070709;
+    0 0 0 1.2px #09090b,
+    0 4px 10px rgba(0, 0, 0, 0.32),
+    inset 0 0 0 1.8px #070709;
   padding: 0;
   display: grid;
   place-items: center;
@@ -6658,12 +6732,12 @@ onBeforeUnmount(() => {
   transform: scale(0.94);
 }
 .zzz-circle-btn svg {
-  width: 20px;
-  height: 20px;
+  width: 16px;
+  height: 16px;
 }
 .zzz-compass-btn svg {
-  width: 36px;
-  height: 36px;
+  width: 28px;
+  height: 28px;
   transition: transform 0.15s ease;
 }
 
@@ -6727,230 +6801,30 @@ onBeforeUnmount(() => {
   transform: translate(-50%, -12px);
 }
 
-/* === COMPACT DESKTOP WINDOW SCALING (<= 1120px wide or <= 660px tall) === */
-@media (max-width: 1120px), (max-height: 660px) {
-  .zzz-topbar {
-    top: 12px;
-    left: 14px;
-    right: 14px;
-  }
-  .zzz-brand-group {
-    gap: 5px;
-  }
-  .brand-logo {
-    width: 30px;
-    height: 30px;
-  }
-  .map-title {
-    font-size: 17px;
-    -webkit-text-stroke: 3.5px #121214;
-  }
-  .map-subtitle {
-    font-size: 8.5px;
-  }
-  .zzz-top-actions {
-    gap: 10px;
-  }
-  .zzz-pill {
-    min-width: 88px;
-    height: 36px;
-    padding: 0 14px 0 5px;
-    font-size: 12.5px;
-    gap: 8px;
-    border-width: 2.8px;
-  }
-  .pill-badge {
-    width: 22px;
-    height: 22px;
-  }
-  .pill-badge svg {
-    width: 12px;
-    height: 12px;
-  }
-  .zzz-icon-pill {
-    width: 36px;
-    height: 36px;
-    border-width: 2.8px;
-  }
-  .zzz-icon-pill svg {
-    width: 17px;
-    height: 17px;
-  }
-  .zzz-popover {
-    top: 58px;
-    right: 14px;
-    width: 308px;
-  }
-  .zzz-detail-drawer {
-    top: 58px;
-    right: 14px;
-    width: 304px;
-    max-height: calc(100vh - 120px);
-  }
-  .zzz-card-shell {
-    max-height: calc(100vh - 120px);
-  }
-  .card-header {
-    padding: 10px 12px 8px;
-  }
-  .card-head-title {
-    font-size: 15px;
-  }
-  .card-banner {
-    padding: 10px 12px;
-  }
-  .card-body {
-    padding: 11px 12px 12px;
-    gap: 9px;
-  }
-  .card-footer {
-    padding: 10px 18px 6px;
-  }
-  .zzz-bottom-hud {
-    left: 14px;
-    right: 14px;
-    bottom: 12px;
-  }
-  .gesture-hints {
-    display: none;
-  }
-  .zzz-floor-trigger {
-    min-width: 132px;
-    height: 38px;
-    padding: 0 12px 0 14px;
-  }
-  .zzz-floor-trigger.view-trigger {
-    min-width: 104px;
-  }
-  .trigger-name {
-    font-size: 13.5px;
-  }
-  .zoom-range {
-    width: 140px;
-  }
-  .zoom-btn {
-    width: 32px;
-    height: 32px;
-  }
-  .zzz-circle-btn,
-  .zzz-compass-btn {
-    width: 38px;
-    height: 38px;
-  }
-  .zzz-compass-btn svg {
-    width: 28px;
-    height: 28px;
-  }
-  .compass-n-label {
-    display: none;
-  }
-  .compass-needles {
-    transform: scale(1.22);
-  }
-}
-
+/* === UNIFIED RESPONSIVE SAFEGUARDS (Keep identical compact UI sizes across all window sizes) === */
 @media (max-width: 960px) {
   .bottom-center-group {
     display: none;
   }
 }
 
-/* === MEDIUM-NARROW WINDOW ADAPTATION (<= 820px: keep side card & right popover!) === */
 @media (max-width: 820px) {
   .zzz-topbar {
-    top: 10px;
-    left: 10px;
-    right: 10px;
     flex-wrap: wrap;
-    gap: 8px;
   }
-  .zzz-brand-group {
-    gap: 5px;
+  .zzz-popover,
+  .zzz-legend-shell {
+    width: min(286px, calc(100vw - 24px));
   }
-  .brand-logo {
-    width: 28px;
-    height: 28px;
-  }
-  .map-title {
-    font-size: 16px;
-  }
-  .map-subtitle {
-    font-size: 8.5px;
-  }
-  .zzz-top-actions {
-    gap: 8px;
-  }
-  .zzz-pill {
-    min-width: auto;
-    height: 34px;
-    padding: 0 11px 0 5px;
-    font-size: 12px;
-    gap: 6px;
-  }
-  .pill-badge {
-    width: 21px;
-    height: 21px;
-  }
-  .pill-badge svg {
-    width: 12px;
-    height: 12px;
-  }
-  .zzz-icon-pill {
-    width: 34px;
-    height: 34px;
-  }
-
-  .zzz-popover {
-    top: 54px;
-    right: 10px;
-    width: min(304px, calc(100vw - 20px));
-    max-height: calc(100vh - 118px);
-  }
-
   .zzz-detail-drawer {
-    top: 54px;
-    right: 10px;
     width: min(296px, calc(100vw - 44px));
-    max-height: calc(100vh - 114px);
-  }
-  .zzz-card-shell {
-    max-height: calc(100vh - 114px);
-  }
-
-  .zzz-bottom-hud {
-    left: 10px;
-    right: 10px;
-    bottom: 10px;
-    gap: 8px;
-  }
-  .zzz-floor-trigger {
-    min-width: 112px;
-    height: 36px;
-    padding: 0 10px 0 12px;
-  }
-  .zzz-floor-trigger.view-trigger {
-    min-width: 92px;
-  }
-  .trigger-name {
-    font-size: 13px;
-  }
-  .zzz-floor-dropup {
-    bottom: 44px;
-    width: 212px;
-  }
-  .bottom-center-group {
-    display: none;
-  }
-  .zzz-circle-btn,
-  .zzz-compass-btn {
-    width: 36px;
-    height: 36px;
   }
 }
 
 /* === TRUE MOBILE BOTTOM-SHEET MODE (<= 560px) === */
 @media (max-width: 560px) {
-  .zzz-popover {
+  .zzz-popover,
+  .zzz-legend-shell {
     left: 10px;
     right: 10px;
     width: auto;
@@ -6959,15 +6833,15 @@ onBeforeUnmount(() => {
     top: auto;
     left: 10px;
     right: 10px;
-    bottom: 58px;
+    bottom: 54px;
     width: auto;
-    max-height: min(56vh, calc(100vh - 122px));
+    max-height: min(56vh, calc(100vh - 116px));
   }
   .zzz-detail-drawer.collapsed {
     transform: translateY(calc(100% + 70px));
   }
   .zzz-card-shell {
-    max-height: min(56vh, calc(100vh - 122px));
+    max-height: min(56vh, calc(100vh - 116px));
   }
 }
 
