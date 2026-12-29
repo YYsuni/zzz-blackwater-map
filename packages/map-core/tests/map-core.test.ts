@@ -238,16 +238,58 @@ describe("@blackwater/map-core P0 & P1 verification", () => {
     expect(decodeShareUrl(hashUrl)).toEqual(state);
     expect(decodeShareUrl(queryUrl)).toEqual(state);
 
-    // Version switch v1.0.0 -> v1.0.1-test
+    // Atomic version switch v1.0.0 -> synthetic in-memory v1.0.1-mock
     const v100 = (await loadVerifiedBundle("v1.0.0", fsFetchBytes, nodeSha256Hex)).bundle!;
-    const sw = await trySwitchBundleVersion(v100, "v1.0.1-test", fsFetchBytes, nodeSha256Hex);
+    const mockFeaturesObj = structuredClone(v100.features);
+    mockFeaturesObj.tacticalFeatures.push({
+      id: "f2-sync-probe-v101",
+      geometryType: "point",
+      category: "event_pillar",
+      name: "同步验证点（mock）",
+      floor: 2,
+      sublayerId: "2f-upper",
+      surfaceId: v100.geometry.surfaces.find((s) => !s.isBase && s.floor === 2 && s.sublayerId === "2f-upper")!.id,
+      position: { x: 62.0, y: 38.9, z: -76.0 },
+      attachment: "on-surface",
+      snapDistance: 0.0,
+      source: "sync-test",
+      verification: "synthetic-test",
+      spawnCondition: "测试点位",
+      meta: { roomHint: "研究区 · 2 区" },
+    });
+    const mockFeaturesBytes = new TextEncoder().encode(JSON.stringify(mockFeaturesObj));
+    const mockGeomBytes = new TextEncoder().encode(
+      JSON.stringify({ ...v100.geometry, mapVersion: "v1.0.1-mock" })
+    );
+    const mockManifest = structuredClone(v100.manifest);
+    mockManifest.mapVersion = "v1.0.1-mock";
+    mockManifest.files["geometry.json"] = {
+      file: "geometry.json",
+      size: mockGeomBytes.byteLength,
+      sha256: await nodeSha256Hex(mockGeomBytes),
+    };
+    mockManifest.files["features.json"] = {
+      file: "features.json",
+      size: mockFeaturesBytes.byteLength,
+      sha256: await nodeSha256Hex(mockFeaturesBytes),
+    };
+    const mockManifestBytes = new TextEncoder().encode(JSON.stringify(mockManifest));
+
+    const mockFetch = async (rel: string): Promise<Uint8Array> => {
+      if (rel === "v1.0.1-mock/manifest.json") return mockManifestBytes;
+      if (rel === "v1.0.1-mock/geometry.json") return mockGeomBytes;
+      if (rel === "v1.0.1-mock/features.json") return mockFeaturesBytes;
+      return fsFetchBytes(rel.replace("v1.0.1-mock/", "v1.0.0/"));
+    };
+
+    const sw = await trySwitchBundleVersion(v100, "v1.0.1-mock", mockFetch, nodeSha256Hex);
     expect(sw.switched).toBe(true);
-    expect(sw.activeVersion).toBe("v1.0.1-test");
+    expect(sw.activeVersion).toBe("v1.0.1-mock");
     expect(sw.bundle.features.tacticalFeatures.some((f) => f.id === "f2-sync-probe-v101")).toBe(true);
 
     // Corrupt file tampering -> rejected atomically, stays on v1.0.0
     const tamperedFetch = async (rel: string): Promise<Uint8Array> => {
-      const data = await fsFetchBytes(rel);
+      const data = await mockFetch(rel);
       if (rel.endsWith("features.json")) {
         const copy = new Uint8Array(data);
         copy[0] ^= 0x20; // flip 1 bit
@@ -255,7 +297,7 @@ describe("@blackwater/map-core P0 & P1 verification", () => {
       }
       return data;
     };
-    const corrupt = await trySwitchBundleVersion(v100, "v1.0.1-test", tamperedFetch, nodeSha256Hex);
+    const corrupt = await trySwitchBundleVersion(v100, "v1.0.1-mock", tamperedFetch, nodeSha256Hex);
     expect(corrupt.switched).toBe(false);
     expect(corrupt.activeVersion).toBe("v1.0.0");
     expect(corrupt.statusNote).toContain("sha256_mismatch");
@@ -264,7 +306,7 @@ describe("@blackwater/map-core P0 & P1 verification", () => {
     const offlineFetch = async (): Promise<Uint8Array> => {
       throw new Error("network_offline");
     };
-    const offline = await trySwitchBundleVersion(v100, "v1.0.1-test", offlineFetch, nodeSha256Hex);
+    const offline = await trySwitchBundleVersion(v100, "v1.0.1-mock", offlineFetch, nodeSha256Hex);
     expect(offline.switched).toBe(false);
     expect(offline.activeVersion).toBe("v1.0.0");
   });

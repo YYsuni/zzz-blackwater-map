@@ -512,15 +512,15 @@
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
         "position": {
-          "x": -52.0,
+          "x": -52,
           "y": 35.1,
-          "z": -112.0
+          "z": -112
         },
         "attachment": "on-surface",
         "walkableAnchor": {
-          "x": -52.0,
+          "x": -52,
           "y": 35.1,
-          "z": -112.0
+          "z": -112
         }
       }
     },
@@ -542,13 +542,13 @@
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
         "position": {
-          "x": 10.0,
+          "x": 10,
           "y": 40.6,
-          "z": -182.0
+          "z": -182
         },
         "attachment": "shaft-adjacent",
         "walkableAnchor": {
-          "x": 10.0,
+          "x": 10,
           "y": 40.6,
           "z": -180.02
         }
@@ -560,13 +560,13 @@
         "position": {
           "x": 123.5,
           "y": 40.6,
-          "z": -115.0
+          "z": -115
         },
         "attachment": "on-surface",
         "walkableAnchor": {
           "x": 123.5,
           "y": 40.6,
-          "z": -115.0
+          "z": -115
         }
       }
     }

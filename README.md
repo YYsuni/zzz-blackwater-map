@@ -22,10 +22,10 @@
 │   ├── map-core/         # 地图数据加载校验、坐标转换、Dijkstra 寻路、PlayerPose v1 协议
 │   ├── map-three/        # Three.js 3D 建筑沙盘引擎、Canvas2D 降级渲染器与同源高清图标生成
 │   └── map-ui/           # 双端共享 Vue 3 交互界面
-├── maps/blackwater/      # 结构化地图数据包（v1.0.0 / v1.0.1-test / demo-1）
+├── maps/blackwater/      # 结构化地图数据包（v1.0.0 / demo-1）
 ├── generated/            # 9 个逻辑分层栅格切片（walkable / edges / distance.f32 / slice.json）
 ├── contracts/            # PlayerPose v1 JSON Schema 与合成回放样本
-└── tools/map-build/      # 离线地图数据与分层切片构建管线（仅重编地图数据时使用）
+└── tools/map-build/      # 离线地图数据与分层切片构建管线（零依赖 Node ESM，pnpm map:build）
 ```
 
 ## 快速开始
@@ -55,7 +55,7 @@ pnpm --filter @blackwater/desktop tauri:build
 
 ## 桌面端架构说明
 
-实时小地图视觉定位、Win32 只读抓帧、路线优化与存储管理均由 `apps/desktop/src-tauri/src/vision/` 原生 Rust 引擎实现，通过 Tauri 2 IPC `Channel` 与前端通信，**零本地 HTTP/WS 端口、零 Python 运行时依赖**（旧版 `vision-lab/` 与 `start-live-map.*` 已移除；仅保留离线地图重编脚本 `tools/map-build/build_maps.py`）。
+实时小地图视觉定位、Win32 只读抓帧、路线优化与存储管理均由 `apps/desktop/src-tauri/src/vision/` 原生 Rust 引擎实现，通过 Tauri 2 IPC `Channel` 与前端通信，**零本地 HTTP/WS 端口、全仓零 Python 依赖**。地图与 9 层切片离线构建工具位于 `tools/map-build/build-maps.mjs`（可通过 `pnpm map:build` 重编与同步双端静态数据包）。
 
 ## 参考与合规说明
 

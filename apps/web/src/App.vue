@@ -5,6 +5,6 @@
 <script setup lang="ts">
 import { BlackwaterMapApp, createBrowserPlatformAdapter } from "@blackwater/map-ui";
 
-// Web app runs 100% standalone against static HTTPS/local files with zero EXE/Python/bridge dependency.
+// Web app runs 100% standalone against static HTTPS/local files.
 const adapter = createBrowserPlatformAdapter("web", "./maps/blackwater", "./contracts");
 </script>

@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.0.0",
-  "buildVersion": "map-build-1.0.0",
+  "buildVersion": "map-build-2.0.0-node",
   "sourceHtml": "黑水基地三层互动地图.html",
   "sourceHash": "754b2a540702722695307c25393e89e4677a6d2308d1febbd27eb86ddaffa27e",
   "reconciliation": {
@@ -20,9 +20,9 @@
     "unverifiedArcLinks": 2,
     "labelsTotal": 12,
     "roomsTotal": 38,
-    "tacticalFeaturesTotal": 46,
+    "tacticalFeaturesTotal": 51,
     "navNodes": 60,
-    "navEdges": 140
+    "navEdges": 137
   },
   "anomalies": [
     {

@@ -13,23 +13,23 @@
     "yawDirection": "clockwise"
   },
   "sourceHash": "synthetic-demo-1",
-  "buildVersion": "map-build-1.0.0",
+  "buildVersion": "map-build-2.0.0-node",
   "isDemo": true,
   "files": {
     "geometry.json": {
       "file": "geometry.json",
-      "size": 1649,
-      "sha256": "7e58c8d59136e066fbe25ea251775bcdd370ef059a9c8d2f42e573c594a76d17"
+      "size": 1641,
+      "sha256": "18698092f3728a6d6e677740651373cdb1ad5922ab100f7c2dfef556f17788ff"
     },
     "features.json": {
       "file": "features.json",
-      "size": 647,
-      "sha256": "3196df504a1bdef825ba31f18a197744b1ffad822db24958e7bb8261f6e64606"
+      "size": 649,
+      "sha256": "eb9bfe3557baae099ad0315d737dcb83184086e5a3e8eb9877c671a6ea272870"
     },
     "links.json": {
       "file": "links.json",
-      "size": 1071,
-      "sha256": "9ce3ded8cbebc170a30c664c9abe6e36a7dea6c9b81716b3132795e80f7b067c"
+      "size": 1075,
+      "sha256": "17c0733e411915938408ab3a76514a5f86c662d1585ffdc3d0996cf099958de2"
     },
     "rooms.json": {
       "file": "rooms.json",
@@ -38,8 +38,8 @@
     },
     "navgraph.json": {
       "file": "navgraph.json",
-      "size": 2748,
-      "sha256": "535aba44769e84c100dd5ed14f7449080528011de2f0464308989a2d0c98728f"
+      "size": 2740,
+      "sha256": "1a859cf99421b82fd571b49430279c56100e58984652cd9e4c305ae89e376356"
     }
   }
 }

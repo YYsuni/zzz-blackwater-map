@@ -16,8 +16,8 @@
         "z": 5
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
-      "source": "codex-demo",
+      "snapDistance": 0,
+      "source": "synthetic-demo",
       "verification": "synthetic-demo",
       "spawnCondition": "合成演示固定点",
       "meta": {

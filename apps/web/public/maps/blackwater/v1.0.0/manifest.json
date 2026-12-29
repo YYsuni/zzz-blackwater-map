@@ -13,7 +13,7 @@
     "yawDirection": "clockwise"
   },
   "sourceHash": "754b2a540702722695307c25393e89e4677a6d2308d1febbd27eb86ddaffa27e",
-  "buildVersion": "map-build-1.0.0",
+  "buildVersion": "map-build-2.0.0-node",
   "isDemo": false,
   "counts": {
     "bodiesTotal": 108,
@@ -34,7 +34,7 @@
     "roomsTotal": 38,
     "tacticalFeaturesTotal": 51,
     "navNodes": 60,
-    "navEdges": 140
+    "navEdges": 137
   },
   "files": {
     "geometry.json": {
@@ -44,13 +44,13 @@
     },
     "features.json": {
       "file": "features.json",
-      "size": 139656,
-      "sha256": "686fc210376b9bd6955f84b99f7f8a2d9700fd3e46acb5c6865b8c2723036ae5"
+      "size": 139460,
+      "sha256": "dd2cce9b3ee71e35bcb43cf59882f948158d28b9d3b67413943a6f259d13efc0"
     },
     "links.json": {
       "file": "links.json",
-      "size": 14179,
-      "sha256": "ad580599560b3df360e009babaa075bd25bba1ad6e9135765ae8d730fc3c6538"
+      "size": 14161,
+      "sha256": "73c19694751e7cdcf107c8c81e5007427f0a336e18c1425598ff9b33c7a4fdf8"
     },
     "rooms.json": {
       "file": "rooms.json",
@@ -59,13 +59,13 @@
     },
     "navgraph.json": {
       "file": "navgraph.json",
-      "size": 151313,
-      "sha256": "b538058163b87386bae80ae1ecfb9bf45d1cc2f8b94dd398b37b8d982e4ba032"
+      "size": 161590,
+      "sha256": "766ec93c54c629175cdf5c5e93ee7fe397b03a1a29cdacbc9ae148a2c8342666"
     },
     "build-report.json": {
       "file": "build-report.json",
-      "size": 1788,
-      "sha256": "d0178802f91d20f9c7a9b3d50f8842fd483d80a763b45770d22e1b78a8806983"
+      "size": 1793,
+      "sha256": "571abd5744e1337f807f194c117cd3ccd8fee9135c42d2b0921aafd84c89f787"
     }
   }
 }

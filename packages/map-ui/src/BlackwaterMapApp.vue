@@ -425,7 +425,7 @@
           </div>
           <div class="save-route-body">
             <p class="save-route-lead">
-              {{ saveRouteReason === 'video_eof' ? '视频已单次播放完毕，系统已完成断点补齐与战斗/停留区域归并。是否将这段路线保存为可回顾地图？' : '本局记录已结束，已完成轨迹去噪、走廊补齐与战斗/停留点归并。是否保存这段路线？' }}
+              本局记录已结束，已完成轨迹去噪、走廊补齐与战斗/停留点归并。是否保存这段路线？
             </p>
             <div class="save-route-chips">
               <span>楼层：{{ (draftRoute.stats.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
@@ -503,9 +503,7 @@
               </template>
               <template v-else>
                 <button class="ui-btn ui-btn-accent" @click="startLiveLocate">实时定位</button>
-                <button class="ui-btn" @click="startLiveRun">
-                  {{ liveStatus.videoMode ? '开始播放记录' : '开始记录' }}
-                </button>
+                <button class="ui-btn" @click="startLiveRun">开始记录</button>
               </template>
             </template>
             <template v-else>
@@ -935,16 +933,16 @@
             </div>
             <p class="dev-status-text">{{ syncStatusNote }}</p>
             <div class="dev-btn-grid">
-              <button class="ui-btn mini" :class="{ 'ui-btn-accent': activeVersion === 'v1.0.0' }" @click="switchVersion('v1.0.0')">
+              <button
+                class="ui-btn mini"
+                :class="{ 'ui-btn-accent': activeVersion === 'v1.0.0' }"
+                @click="switchVersion('v1.0.0')"
+              >
                 v1.0.0
-              </button>
-              <button class="ui-btn mini" :class="{ 'ui-btn-accent': activeVersion === 'v1.0.1-test' }" @click="switchVersion('v1.0.1-test')">
-                v1.0.1-test
               </button>
               <button class="ui-btn mini" :class="{ 'ui-btn-accent': replayOpen }" @click="toggleReplayPanel">
                 位姿回放器
               </button>
-              <button class="ui-btn mini ui-btn-danger" @click="simulateCorruptUpdate">篡改回退</button>
             </div>
           </div>
 
@@ -1476,8 +1474,6 @@ const liveStatus = reactive({
   target: "auto",
   fps: 12,
   previewEnabled: false,
-  videoMode: false,
-  videoName: "",
   captureState: "offline",
   captureMessage: "未连接本地定位服务",
   windowTitle: "",
@@ -1490,7 +1486,6 @@ const liveStatus = reactive({
   symChamfer: null as number | null,
   desktopWindow: false,
   alwaysOnTop: false,
-  miniMode: false,
 });
 
 // Route archive & save-confirmation modal state
@@ -1552,7 +1547,6 @@ const routeFollowStatusText = computed(() => {
 });
 const draftRoute = ref<SavedRouteDoc | null>(null);
 const saveRouteModalOpen = ref(false);
-const saveRouteReason = ref<"user_stop" | "video_eof">("user_stop");
 const saveRouteTitle = ref("");
 const saveRouteDesc = ref("");
 const savingRoute = ref(false);
@@ -2674,26 +2668,6 @@ async function switchVersion(targetVer: string): Promise<void> {
   }
 }
 
-async function simulateCorruptUpdate(): Promise<void> {
-  if (!bundle.value) return;
-  const tamperedFetch = async (rel: string): Promise<Uint8Array> => {
-    const raw = await props.adapter.fetchMapBytes(rel);
-    if (rel.endsWith("features.json")) {
-      const copy = new Uint8Array(raw);
-      copy[0] ^= 0xff;
-      return copy;
-    }
-    return raw;
-  };
-  const outcome = await trySwitchBundleVersion(
-    bundle.value,
-    "v1.0.1-test",
-    tamperedFetch,
-    props.adapter.sha256Hex
-  );
-  syncStatusNote.value = outcome.statusNote;
-}
-
 // Developer PlayerPose v1 Replay
 function toggleReplayPanel(): void {
   replayOpen.value = !replayOpen.value;
@@ -2928,12 +2902,11 @@ async function finishLiveRun(): Promise<void> {
   await sendLiveControl("finish_run");
 }
 
-function openSaveRoutePrompt(draft: SavedRouteDoc | null, reason: "user_stop" | "video_eof"): void {
+function openSaveRoutePrompt(draft: SavedRouteDoc | null): void {
   if (!draft || !draft.segments || draft.segments.length === 0) {
     return;
   }
   draftRoute.value = draft;
-  saveRouteReason.value = reason;
   saveRouteTitle.value = draft.title || "黑水基地跑图路线";
   saveRouteDesc.value = draft.description || "";
   saveRouteModalOpen.value = true;
@@ -3714,7 +3687,6 @@ function handleLiveBridgeMessage(msg: {
   lastEvent?: unknown;
   polished?: PolishedTrailPayload | null;
   draftRoute?: SavedRouteDoc | null;
-  reason?: "user_stop" | "video_eof";
 }): void {
   if (msg.status) applyLiveStatusPayload(msg.status);
   if (msg.type === "pose" && msg.event) {
@@ -3728,7 +3700,7 @@ function handleLiveBridgeMessage(msg: {
       routeFollowStartedLive = false;
       stopSavedRouteFollow(true);
     } else {
-      openSaveRoutePrompt(msg.draftRoute ?? null, msg.reason ?? "user_stop");
+      openSaveRoutePrompt(msg.draftRoute ?? null);
     }
   } else if (msg.type === "hello") {
     if (msg.polished && !routeFollowing.value && !liveStatus.locateOnly) engine?.setPolishedTrail(msg.polished);

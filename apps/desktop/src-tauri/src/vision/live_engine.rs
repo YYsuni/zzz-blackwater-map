@@ -1,5 +1,5 @@
 //! Background native Rust localization worker pushing `PlayerPose v1` over Tauri IPC `Channel`.
-//! Zero HTTP/WebSocket ports, zero Python runtime, strict read-only minimap ROI capture.
+//! Zero HTTP/WebSocket ports, strict read-only minimap ROI capture.
 
 use std::fs;
 use std::io::Cursor;
@@ -43,8 +43,6 @@ pub struct LiveStatusSnapshot {
     pub target: String,
     pub fps: f64,
     pub preview_enabled: bool,
-    pub video_mode: bool,
-    pub video_name: String,
     pub capture_state: String,
     pub capture_message: String,
     pub window_title: String,
@@ -57,7 +55,6 @@ pub struct LiveStatusSnapshot {
     pub sym_chamfer: Option<f64>,
     pub desktop_window: bool,
     pub always_on_top: bool,
-    pub mini_mode: bool,
     pub safety_mode: &'static str,
 }
 
@@ -94,7 +91,6 @@ struct LiveRuntimeState {
     last_preview_jpeg: Option<Vec<u8>>,
     calib_samples: Vec<(f64, f64, f64)>,
     always_on_top: bool,
-    mini_mode: bool,
     recalibrate_flag: bool,
     relocalize_flag: bool,
     reset_session_flag: bool,
@@ -318,7 +314,6 @@ impl LiveLocalizationEngine {
             last_preview_jpeg: None,
             calib_samples: Vec::new(),
             always_on_top: false,
-            mini_mode: false,
             recalibrate_flag: false,
             relocalize_flag: false,
             reset_session_flag: false,
@@ -374,8 +369,6 @@ impl LiveLocalizationEngine {
             target: st.target.clone(),
             fps: st.fps,
             preview_enabled: st.preview_enabled,
-            video_mode: false,
-            video_name: String::new(),
             capture_state: st.capture_state.clone(),
             capture_message: st.capture_message.clone(),
             window_title: st.window_title.clone(),
@@ -388,7 +381,6 @@ impl LiveLocalizationEngine {
             sym_chamfer: st.last_sym_chamfer.map(|v| round_to(v, 3)),
             desktop_window: true,
             always_on_top: st.always_on_top,
-            mini_mode: st.mini_mode,
             safety_mode: "external-visual-readonly-minimap-roi-only",
         }
     }

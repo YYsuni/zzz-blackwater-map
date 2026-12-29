@@ -50,8 +50,8 @@
       "id": "demo-deck-1",
       "floor": 1,
       "sublayerId": "demo-1f",
-      "topY": 12.0,
-      "depth": 2.0,
+      "topY": 12,
+      "depth": 2,
       "isBase": false,
       "outer": [
         -2,
@@ -75,8 +75,8 @@
       "id": "demo-deck-2",
       "floor": 2,
       "sublayerId": "demo-2f",
-      "topY": 10.0,
-      "depth": 2.0,
+      "topY": 10,
+      "depth": 2,
       "isBase": false,
       "outer": [
         17,

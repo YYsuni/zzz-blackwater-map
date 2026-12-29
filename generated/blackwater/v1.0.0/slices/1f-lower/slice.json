@@ -10,12 +10,12 @@
   ],
   "slopeIds": [],
   "origin": {
-    "x0": 31.0,
-    "z0": -46.0
+    "x0": 31,
+    "z0": -46
   },
   "width": 91,
   "height": 69,
-  "pixelsPerUnit": 2.0,
+  "pixelsPerUnit": 2,
   "axisDirection": {
     "u": "+X",
     "v": "+Z"
@@ -27,31 +27,31 @@
     "minZ": -39.49,
     "maxZ": -18.19
   },
-  "edgePixelCount": 242,
+  "edgePixelCount": 238,
   "overlappingSurfacePairs": [],
   "roundTripMaxAxisErrorPx": 0.5,
   "roundTripPass": true,
   "files": {
     "walkable": {
       "file": "walkable.png",
-      "sha256": "259fe118e6dffe51185eceb84bd0d2f3b1c67b8505049854056d68a90563b046",
-      "size": 167
+      "sha256": "1d92393500bdec329921bd76efd80274ea05d3988266e73524f224738f84333e",
+      "size": 126
     },
     "edges": {
       "file": "edges.png",
-      "sha256": "e0e6153339e01980469cd2b18e03844eeaec3cd52f58cd0fffa80c16eb570ded",
-      "size": 196
+      "sha256": "8e20bf92bf7da6245481716700b1f3085f3cce766992c5774a1ba9d08ea53aef",
+      "size": 157
     },
     "distance": {
       "file": "distance.f32",
-      "sha256": "02a2b5fbe40f86b693b33b9b6dc3380f328cc89437d1861fddb8811eaa0215b7",
+      "sha256": "3f14d8160161bf3fb2b0e6d3590e261a6d3584b6e5647cd08556e97aaa0f2e4b",
       "size": 25116,
       "dtype": "float32-le",
       "layout": "row-major-headerless"
     }
   },
   "buildParams": {
-    "padUnits": 6.0,
+    "padUnits": 6,
     "liftApertureRadiusUnits": 1.4,
     "slopeVertexCount": 0
   }

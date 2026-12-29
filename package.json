@@ -4,7 +4,7 @@
   "private": true,
   "description": "《绝区零》黑水基地三层 3D 战术地图（Web + Windows Tauri 2 同源双端）",
   "scripts": {
-    "map:build": "python3 tools/map-build/build_maps.py",
+    "map:build": "node tools/map-build/build-maps.mjs",
     "dev:web": "pnpm --filter @blackwater/web dev",
     "build:web": "pnpm --filter @blackwater/web build",
     "dev:desktop": "pnpm --filter @blackwater/desktop dev",

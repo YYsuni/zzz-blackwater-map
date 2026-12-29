@@ -45,12 +45,12 @@
     "slope-3f-manor-walk-134"
   ],
   "origin": {
-    "x0": -52.0,
-    "z0": -62.0
+    "x0": -52,
+    "z0": -62
   },
   "width": 175,
   "height": 281,
-  "pixelsPerUnit": 2.0,
+  "pixelsPerUnit": 2,
   "axisDirection": {
     "u": "+X",
     "v": "+Z"
@@ -62,7 +62,7 @@
     "minZ": -55.48,
     "maxZ": 71.5
   },
-  "edgePixelCount": 2318,
+  "edgePixelCount": 2325,
   "overlappingSurfacePairs": [
     [
       "surf-3f-manor-walk-076",
@@ -86,24 +86,24 @@
   "files": {
     "walkable": {
       "file": "walkable.png",
-      "sha256": "7993c80795a031b280ba3718c5ec956720cef0a507d7fcfb5dd91fc7cfdd8bfa",
-      "size": 1004
+      "sha256": "3958355df5ed9d41e0e26b6a1385c5b3fbfa1ac9a753c1128d3bf9c674a9aa3c",
+      "size": 615
     },
     "edges": {
       "file": "edges.png",
-      "sha256": "bed61f5644737b6a143057c0a2fd6dc5639a8bba7c62aefc2258fc4a994195fa",
-      "size": 1346
+      "sha256": "9a734aff61759d934cd96434cbb1a37b34ecb289ed45f451dae93a8a4d710ab2",
+      "size": 980
     },
     "distance": {
       "file": "distance.f32",
-      "sha256": "2a5d7800b3b840777793a7e6abe97782a585489cc0af0ef75a7a7b0a9d871ee4",
+      "sha256": "809673a20b356c71bcb47cb1da4958c917f444bd3a4f0afc10f1afa50437ab77",
       "size": 196700,
       "dtype": "float32-le",
       "layout": "row-major-headerless"
     }
   },
   "buildParams": {
-    "padUnits": 6.0,
+    "padUnits": 6,
     "liftApertureRadiusUnits": 1.4,
     "slopeVertexCount": 75
   }

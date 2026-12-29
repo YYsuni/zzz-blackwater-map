@@ -67,7 +67,7 @@
       "kind": "cross_floor_elevator",
       "linkId": "demo-lift",
       "bidirectional": true,
-      "cost": 35.0,
+      "cost": 35,
       "costType": "estimated",
       "gate": null,
       "verified": true,
@@ -98,7 +98,7 @@
       "polyline": [
         {
           "x": 0,
-          "y": 12.0,
+          "y": 12,
           "z": -1.6
         }
       ]
@@ -117,12 +117,12 @@
       "polyline": [
         {
           "x": 19.5,
-          "y": 10.0,
+          "y": 10,
           "z": 5
         },
         {
           "x": 18,
-          "y": 10.0,
+          "y": 10,
           "z": 5
         }
       ]

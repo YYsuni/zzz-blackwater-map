@@ -8,7 +8,7 @@
       "direction": "bidirectional",
       "navigable": true,
       "verification": "synthetic-demo",
-      "source": "codex-demo",
+      "source": "synthetic-demo",
       "condition": null,
       "note": "合成回放测试专用连接（高楼层 Y=10 小于低楼层 Y=12）。",
       "from": {

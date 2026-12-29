@@ -3374,12 +3374,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-009",
       "position": {
-        "x": 28.0,
+        "x": 28,
         "y": 11.3,
-        "z": -96.0
+        "z": -96
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3399,12 +3399,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-009",
       "position": {
-        "x": 28.0,
+        "x": 28,
         "y": 11.3,
-        "z": -62.0
+        "z": -62
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3424,12 +3424,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-011",
       "position": {
-        "x": 47.0,
+        "x": 47,
         "y": 20.8,
-        "z": -31.0
+        "z": -31
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3449,12 +3449,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-006",
       "position": {
-        "x": 10.0,
+        "x": 10,
         "y": 28.5,
-        "z": 84.0
+        "z": 84
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3474,12 +3474,12 @@
       "sublayerId": "1f-lower",
       "surfaceId": "surf-1f-lower-walk-014",
       "position": {
-        "x": 60.0,
+        "x": 60,
         "y": 6.3,
-        "z": -30.0
+        "z": -30
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3499,12 +3499,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-010",
       "position": {
-        "x": -28.0,
+        "x": -28,
         "y": 30.1,
-        "z": 36.0
+        "z": 36
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3524,12 +3524,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-006",
       "position": {
-        "x": 33.0,
+        "x": 33,
         "y": 28.5,
-        "z": 37.0
+        "z": 37
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3551,10 +3551,10 @@
       "position": {
         "x": 1.5,
         "y": 45.5,
-        "z": 37.0
+        "z": 37
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3579,7 +3579,7 @@
         "z": -101.6
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "game-screenshot-verified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -3597,12 +3597,12 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-006",
       "position": {
-        "x": -11.0,
+        "x": -11,
         "y": 28.5,
-        "z": 66.0
+        "z": 66
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -3625,7 +3625,7 @@
         "z": -24.4
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "game-screenshot-verified",
       "spawnCondition": "固定设施",
@@ -3669,10 +3669,10 @@
       "position": {
         "x": -10.5,
         "y": 12.4,
-        "z": -270.0
+        "z": -270
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3694,7 +3694,7 @@
       "position": {
         "x": -10.5,
         "y": 40.6,
-        "z": -187.0
+        "z": -187
       },
       "attachment": "shaft-adjacent",
       "snapDistance": 4.81,
@@ -3717,12 +3717,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "position": {
-        "x": -18.0,
+        "x": -18,
         "y": 13.6,
-        "z": -110.0
+        "z": -110
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3742,12 +3742,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "position": {
-        "x": -3.0,
+        "x": -3,
         "y": 13.6,
-        "z": -110.0
+        "z": -110
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3767,12 +3767,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-045",
       "position": {
-        "x": -11.0,
+        "x": -11,
         "y": 13.6,
-        "z": -48.0
+        "z": -48
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3792,12 +3792,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-049",
       "position": {
-        "x": -62.0,
+        "x": -62,
         "y": 16.9,
-        "z": -27.0
+        "z": -27
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3817,12 +3817,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-047",
       "position": {
-        "x": 49.0,
+        "x": 49,
         "y": 13.7,
-        "z": 9.0
+        "z": 9
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3842,12 +3842,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": 95.0,
+        "x": 95,
         "y": 40.6,
-        "z": -12.0
+        "z": -12
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3867,12 +3867,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-051",
       "position": {
-        "x": 69.0,
+        "x": 69,
         "y": 9.5,
-        "z": -120.0
+        "z": -120
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3892,12 +3892,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-051",
       "position": {
-        "x": 105.0,
+        "x": 105,
         "y": 9.5,
-        "z": -80.0
+        "z": -80
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3917,12 +3917,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-051",
       "position": {
-        "x": 68.0,
+        "x": 68,
         "y": 9.5,
-        "z": -80.0
+        "z": -80
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3942,12 +3942,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-047",
       "position": {
-        "x": 35.0,
+        "x": 35,
         "y": 13.7,
-        "z": -3.0
+        "z": -3
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3969,10 +3969,10 @@
       "position": {
         "x": -10.5,
         "y": 13.6,
-        "z": -216.0
+        "z": -216
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -3992,9 +3992,9 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-045",
       "position": {
-        "x": -9.0,
+        "x": -9,
         "y": 13.6,
-        "z": -16.0
+        "z": -16
       },
       "attachment": "shaft-adjacent",
       "snapDistance": 9.53,
@@ -4017,12 +4017,12 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-047",
       "position": {
-        "x": 17.0,
+        "x": 17,
         "y": 13.7,
-        "z": -18.0
+        "z": -18
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -4042,12 +4042,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": 122.0,
+        "x": 122,
         "y": 40.6,
-        "z": -88.0
+        "z": -88
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -4067,12 +4067,12 @@
       "sublayerId": "2f-vip",
       "surfaceId": "surf-2f-vip-walk-041",
       "position": {
-        "x": -9.0,
+        "x": -9,
         "y": 64.1,
-        "z": 93.0
+        "z": 93
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "每局随机刷新，以实机为准",
@@ -4092,12 +4092,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": -38.0,
+        "x": -38,
         "y": 40.6,
-        "z": -196.0
+        "z": -196
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4115,12 +4115,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-043",
       "position": {
-        "x": 22.0,
+        "x": 22,
         "y": 35.1,
-        "z": -116.0
+        "z": -116
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4138,12 +4138,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": 139.0,
+        "x": 139,
         "y": 40.6,
         "z": -87.5
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4166,7 +4166,7 @@
         "z": -68.5
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4184,9 +4184,9 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": 141.0,
+        "x": 141,
         "y": 40.6,
-        "z": -87.0
+        "z": -87
       },
       "attachment": "shaft-adjacent",
       "snapDistance": 4.62,
@@ -4206,12 +4206,12 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-040",
       "position": {
-        "x": 118.0,
+        "x": 118,
         "y": 38.5,
-        "z": -1.0
+        "z": -1
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4233,7 +4233,7 @@
         "z": -176.99
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "html-model",
       "verification": "baseline-html",
       "spawnCondition": "固定设施",
@@ -4255,10 +4255,10 @@
       "position": {
         "x": -10.5,
         "y": 12.4,
-        "z": -286.0
+        "z": -286
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4275,12 +4275,12 @@
       "sublayerId": "2f-vip",
       "surfaceId": "surf-2f-vip-walk-041",
       "position": {
-        "x": -9.0,
+        "x": -9,
         "y": 64.1,
-        "z": 93.0
+        "z": 93
       },
       "attachment": "on-surface",
-      "snapDistance": 0.0,
+      "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "unverified",
       "spawnCondition": "参考社区战术图，待实机复核",
@@ -4402,7 +4402,7 @@
       "position": {
         "x": 4.2,
         "y": 28.5,
-        "z": 68.0
+        "z": 68
       },
       "polygon": [
         16.94,
@@ -4608,7 +4608,7 @@
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "position": {
-        "x": 139.0,
+        "x": 139,
         "y": 40.6,
         "z": -87.5
       },
@@ -4762,7 +4762,7 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "position": {
-        "x": -45.0,
+        "x": -45,
         "y": 13.6,
         "z": -98.5
       },
@@ -4801,7 +4801,7 @@
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "position": {
-        "x": -45.0,
+        "x": -45,
         "y": 13.6,
         "z": -116.5
       },
