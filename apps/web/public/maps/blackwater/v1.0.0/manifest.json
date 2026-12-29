@@ -32,7 +32,7 @@
     "unverifiedArcLinks": 2,
     "labelsTotal": 12,
     "roomsTotal": 38,
-    "tacticalFeaturesTotal": 51,
+    "tacticalFeaturesTotal": 48,
     "navNodes": 60,
     "navEdges": 137
   },
@@ -44,8 +44,8 @@
     },
     "features.json": {
       "file": "features.json",
-      "size": 139460,
-      "sha256": "dd2cce9b3ee71e35bcb43cf59882f948158d28b9d3b67413943a6f259d13efc0"
+      "size": 136704,
+      "sha256": "157d7e47d61c7130c779d39ee10ebf5bae3ac3ff73c20fbbfcef0c737e809421"
     },
     "links.json": {
       "file": "links.json",
@@ -65,7 +65,7 @@
     "build-report.json": {
       "file": "build-report.json",
       "size": 1793,
-      "sha256": "571abd5744e1337f807f194c117cd3ccd8fee9135c42d2b0921aafd84c89f787"
+      "sha256": "e9a2f43ebaa02ec3724f5429645ed873d5952db793c224e157db474d1e611179"
     }
   }
 }

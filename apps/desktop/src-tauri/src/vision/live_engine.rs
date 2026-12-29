@@ -1,8 +1,8 @@
 //! Background native Rust localization worker pushing `PlayerPose v1` over Tauri IPC `Channel`.
 //! Zero HTTP/WebSocket ports, strict read-only minimap ROI capture.
 
-use std::fs;
-use std::io::Cursor;
+use std::fs::{self, OpenOptions};
+use std::io::{Cursor, Write};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
@@ -777,6 +777,32 @@ impl LiveLocalizationEngine {
         let mut ema_fps = 0.0f64;
         let mut last_client_key: Option<(i64, usize, usize)> = None;
 
+        // Dev-mode diagnostic flight recorder (writes strictly to %TEMP%\blackwater-live-logs\)
+        let diag_dir: Option<PathBuf> = std::env::var("BW_DIAG_LOG_DIR")
+            .ok()
+            .filter(|s| !s.trim().is_empty())
+            .map(PathBuf::from)
+            .or_else(|| {
+                if cfg!(debug_assertions) {
+                    Some(std::env::temp_dir().join("blackwater-live-logs"))
+                } else {
+                    None
+                }
+            });
+        let (mut diag_file, diag_snap_dir) = if let Some(ref dir) = diag_dir {
+            let snap_dir = dir.join("snapshots");
+            let _ = fs::create_dir_all(&snap_dir);
+            let ts = Local::now().format("%Y%m%d-%H%M%S").to_string();
+            let log_path = dir.join(format!("diag-{ts}.jsonl"));
+            let f = OpenOptions::new().create(true).append(true).open(&log_path).ok();
+            (f, Some(snap_dir))
+        } else {
+            (None, None)
+        };
+        let mut last_snap_ts = Instant::now() - Duration::from_secs(10);
+        let mut snap_count = 0usize;
+        let mut prev_diag_pose: Option<(String, f64, f64)> = None;
+
         while !self.stop_flag.load(Ordering::Relaxed) {
             let loop_t0 = Instant::now();
             let (running, target, target_fps, preview_on) = {
@@ -948,6 +974,93 @@ impl LiveLocalizationEngine {
                 }
                 (self.status_from_locked(&st), record_route)
             };
+
+            if let Some(ref mut f) = diag_file {
+                let mut jump_dist = 0.0f64;
+                let mut sublayer_changed = false;
+                if let Some(ref p) = ev.pose {
+                    if let Some((ref prev_sub, px, pz)) = prev_diag_pose {
+                        jump_dist = (p.x - px).hypot(p.z - pz);
+                        sublayer_changed = prev_sub != &p.sublayer_id;
+                    }
+                    prev_diag_pose = Some((p.sublayer_id.clone(), p.x, p.z));
+                }
+
+                let is_anomaly = (presence.present && ev.status != "tracking")
+                    || cand.as_ref().map(|c| c.sym_chamfer > 1.8 || c.inlier_ratio < 0.65).unwrap_or(false)
+                    || jump_dist > 8.0
+                    || sublayer_changed
+                    || snap_count == 0;
+
+                let mut snap_rel: Option<String> = None;
+                if is_anomaly
+                    && snap_count < 80
+                    && now.duration_since(last_snap_ts) >= Duration::from_millis(1200)
+                {
+                    if let (Some(ref sdir), Some(ref ft)) = (&diag_snap_dir, &feats) {
+                        if let Some(jpg) = render_minimap_preview_jpeg(&self.index, ft, cand.as_ref()) {
+                            let fname = format!("seq-{:05}.jpg", ev.seq);
+                            if fs::write(sdir.join(&fname), &jpg).is_ok() {
+                                snap_rel = Some(format!("snapshots/{fname}"));
+                                last_snap_ts = now;
+                                snap_count += 1;
+                            }
+                        }
+                    }
+                }
+
+                let line = json!({
+                    "seq": ev.seq,
+                    "tMs": ev.t_capture_ms,
+                    "status": ev.status,
+                    "confidence": ev.confidence,
+                    "linkId": ev.link_id,
+                    "pose": ev.pose,
+                    "jumpDist": round_to(jump_dist, 2),
+                    "sublayerChanged": sublayer_changed,
+                    "client": [win.client_width, win.client_height],
+                    "geom": {
+                        "cx": round_to(geom.cx, 2),
+                        "cy": round_to(geom.cy, 2),
+                        "rOuter": round_to(geom.r_outer, 2),
+                        "ppu": round_to(geom.ppu(), 4),
+                        "calibrated": status.calibrated,
+                        "ringErrPx": status.ring_err_px,
+                    },
+                    "presence": {
+                        "present": presence.present,
+                        "score": round_to(presence.score, 3),
+                        "arrowArea": presence.arrow_area,
+                        "ringFitErr": round_to(presence.ring_fit_err, 3),
+                        "mBadgeScore": round_to(presence.m_badge_score, 3),
+                    },
+                    "features": feats.as_ref().map(|ft| json!({
+                        "edgeCount": ft.edge_count,
+                        "redBorderCount": ft.red_border_count,
+                        "scaleFactor": round_to(ft.scale_factor, 4),
+                        "yawDeg": ft.yaw_deg,
+                        "viewYawDeg": ft.view_yaw_deg,
+                        "viewFovDeg": ft.view_fov_deg,
+                    })),
+                    "match": cand.as_ref().map(|c| json!({
+                        "floor": c.floor,
+                        "sublayerId": c.sublayer_id,
+                        "x": round_to(c.x, 2),
+                        "z": round_to(c.z, 2),
+                        "symChamfer": round_to(c.sym_chamfer, 3),
+                        "fwdChamfer": round_to(c.fwd_chamfer, 3),
+                        "revChamfer": round_to(c.rev_chamfer, 3),
+                        "inlierRatio": round_to(c.inlier_ratio, 3),
+                        "margin": round_to(c.margin_vs_runner_up, 3),
+                        "conf": round_to(c.confidence, 3),
+                        "local": c.used_local_window,
+                    })),
+                    "latencyMs": round_to(latency_ms, 1),
+                    "snapshot": snap_rel,
+                });
+                let _ = writeln!(f, "{line}");
+                let _ = f.flush();
+            }
 
             self.send_channel(json!({
                 "type": "pose",

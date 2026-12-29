@@ -87,7 +87,8 @@ export type TacticalCategory =
   | "red_room"
   | "event_pillar"
   | "power_switch"
-  | "extraction";
+  | "extraction"
+  | "laser";
 
 export interface TacticalFeature {
   id: string;
@@ -98,6 +99,7 @@ export interface TacticalFeature {
   sublayerId: string;
   surfaceId: string | null;
   position: Vec3;
+  line?: [Vec3, Vec3];
   polygon?: number[];
   attachment: string;
   snapDistance?: number;

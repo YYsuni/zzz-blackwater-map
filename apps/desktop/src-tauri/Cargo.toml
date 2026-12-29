@@ -28,3 +28,10 @@ windows = { version = "0.62", features = [
     "Win32_UI_HiDpi",
     "Win32_UI_WindowsAndMessaging",
 ] }
+
+# Enable optimizations in dev builds so real-time vision pixel loops stay <10ms/frame during `tauri dev`
+[profile.dev]
+opt-level = 2
+
+[profile.dev.package."*"]
+opt-level = 3

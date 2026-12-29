@@ -3574,17 +3574,16 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-009",
       "position": {
-        "x": 32.5,
+        "x": 46.2,
         "y": 11.3,
-        "z": -101.6
+        "z": -94.8
       },
       "attachment": "on-surface",
       "snapDistance": 0,
       "source": "bialytv-ref",
       "verification": "game-screenshot-verified",
-      "spawnCondition": "参考社区战术图，待实机复核",
+      "spawnCondition": "实机核验门口房卡位置",
       "meta": {
-        "linkedRoomId": "f1-redroom-1",
         "roomHint": "2 号检修室"
       }
     },
@@ -3597,9 +3596,9 @@
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-006",
       "position": {
-        "x": -11,
+        "x": -5.8,
         "y": 28.5,
-        "z": 66
+        "z": 66.2
       },
       "attachment": "on-surface",
       "snapDistance": 0,
@@ -4159,11 +4158,11 @@
       "name": "房卡 · 研究区 4 区",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
+      "surfaceId": "surf-2f-upper-walk-040",
       "position": {
-        "x": 138.2,
-        "y": 40.6,
-        "z": -68.5
+        "x": 114.47,
+        "y": 38.5,
+        "z": -9.5
       },
       "attachment": "on-surface",
       "snapDistance": 0,
@@ -4289,109 +4288,6 @@
       }
     },
     {
-      "id": "f1-redroom-1",
-      "geometryType": "polygon",
-      "category": "red_room",
-      "name": "2 号检修室（红房）",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "surfaceId": "surf-1f-main-walk-009",
-      "position": {
-        "x": 32.5,
-        "y": 11.3,
-        "z": -101.6
-      },
-      "polygon": [
-        26.17,
-        -107.43,
-        36.33,
-        -107.43,
-        36.33,
-        -109.01,
-        41.78,
-        -109.01,
-        41.78,
-        -104.32,
-        37.64,
-        -104.32,
-        37.64,
-        -95.02,
-        26.17,
-        -95.02
-      ],
-      "attachment": "on-surface",
-      "source": "game-screenshot-2026-12-27",
-      "verification": "game-screenshot-verified",
-      "spawnCondition": "能源层北西侧门禁红房（已由 1F 游戏实机截图核验精确边界）",
-      "meta": {
-        "requiredKeycardId": "f1-keycard-1"
-      }
-    },
-    {
-      "id": "f1-redroom-2",
-      "geometryType": "polygon",
-      "category": "red_room",
-      "name": "枢纽 1 号室（红房）",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "position": {
-        "x": 64.62,
-        "y": 48.9,
-        "z": 48.09
-      },
-      "polygon": [
-        60.37,
-        46.71,
-        63.91,
-        43.99,
-        69.22,
-        43.99,
-        69.22,
-        52.89,
-        60.37,
-        52.89
-      ],
-      "attachment": "on-surface",
-      "source": "bialytv-ref",
-      "verification": "game-screenshot-verified",
-      "spawnCondition": "门禁红房区域（参考手绘图，待实机复核门线）",
-      "meta": {
-        "requiredKeycardId": null
-      }
-    },
-    {
-      "id": "f1-redroom-3",
-      "geometryType": "polygon",
-      "category": "red_room",
-      "name": "枢纽 2 号室（红房）",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "position": {
-        "x": 30.26,
-        "y": 48.9,
-        "z": 59.58
-      },
-      "polygon": [
-        27.12,
-        55.86,
-        33.39,
-        55.86,
-        33.39,
-        63.3,
-        27.12,
-        63.3
-      ],
-      "attachment": "on-surface",
-      "source": "bialytv-ref",
-      "verification": "game-screenshot-verified",
-      "spawnCondition": "门禁红房区域（参考手绘图，待实机复核门线）",
-      "meta": {
-        "requiredKeycardId": null
-      }
-    },
-    {
       "id": "f1-redroom-4",
       "geometryType": "polygon",
       "category": "red_room",
@@ -4464,53 +4360,6 @@
       "spawnCondition": "能源层南西侧 3 号仓库门禁红房（已由 1F 游戏实机截图核验精确边界）",
       "meta": {
         "requiredKeycardId": "f1-keycard-2"
-      }
-    },
-    {
-      "id": "f1-redroom-5",
-      "geometryType": "polygon",
-      "category": "red_room",
-      "name": "检修连接室（红房）",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "surfaceId": "surf-1f-main-walk-007",
-      "position": {
-        "x": 42.5,
-        "y": 25.6,
-        "z": 2.4
-      },
-      "polygon": [
-        49.37,
-        -4.69,
-        49.37,
-        7.85,
-        42.7,
-        7.85,
-        42.7,
-        3.33,
-        37.62,
-        3.33,
-        37.62,
-        8.66,
-        34.72,
-        8.66,
-        34.72,
-        0.11,
-        40.3,
-        0.11,
-        40.3,
-        -1.43,
-        45.01,
-        -1.43,
-        45.01,
-        -4.69
-      ],
-      "attachment": "on-surface",
-      "source": "game-screenshot-2026-12-27",
-      "verification": "game-screenshot-verified",
-      "spawnCondition": "能源层中东侧门禁红房（已由 1F 游戏实机截图核验精确边界）",
-      "meta": {
-        "requiredKeycardId": null
       }
     },
     {
@@ -4842,6 +4691,36 @@
       "meta": {
         "requiredKeycardId": null
       }
+    },
+    {
+      "id": "f1-laser-1",
+      "geometryType": "line",
+      "category": "laser",
+      "name": "激光屏障 · 仓储区南通道",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-006",
+      "position": {
+        "x": -20.9,
+        "y": 28.5,
+        "z": 84.19
+      },
+      "line": [
+        {
+          "x": -20.9,
+          "y": 28.5,
+          "z": 78.04
+        },
+        {
+          "x": -20.9,
+          "y": 28.5,
+          "z": 90.34
+        }
+      ],
+      "attachment": "on-surface",
+      "source": "live-calibration",
+      "verification": "game-screenshot-verified",
+      "spawnCondition": "仓储区南通道横向常驻激光屏障（实机定位校准）"
     }
   ],
   "labels": [

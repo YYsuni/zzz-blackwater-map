@@ -390,10 +390,10 @@ function buildCommunityTacticalFeatures(walkableSurfaces) {
       { drop: "none", position: "current_layer", priority: "optional", roomHint: "总控枢纽" }],
 
     // --- 1F Keycards, Event Pillar, Power Switch ---
-    ["f1-keycard-1", 1, "1f-main", 32.5, 11.3, -101.6, "keycard", "房卡 · 2 号检修室",
-      { linkedRoomId: "f1-redroom-1", roomHint: "2 号检修室", verificationOverride: "game-screenshot-verified" }],
-    ["f1-keycard-2", 1, "1f-main", -11.0, 28.5, 66.0, "keycard", "房卡 · 2 号仓库",
-      { linkedRoomId: "f1-redroom-4", roomHint: "2 号仓库" }],
+    ["f1-keycard-1", 1, "1f-main", 46.2, 11.3, -94.8, "keycard", "房卡 · 2 号检修室",
+      { roomHint: "2 号检修室门口", verificationOverride: "game-screenshot-verified" }],
+    ["f1-keycard-2", 1, "1f-main", -5.8, 28.5, 66.2, "keycard", "房卡 · 2 号仓库",
+      { linkedRoomId: "f1-redroom-4", roomHint: "2 号仓库", verificationOverride: "game-screenshot-verified" }],
     ["f1-event-1", 1, "1f-main", 20.6, 18.5, -24.4, "event_pillar", "事件信标 · 检修站中廊路口",
       { roomHint: "检修站中廊十字路口", verificationOverride: "game-screenshot-verified" }],
     ["f1-switch-1", 1, "1f-hub-upper", 12.23, 45.45, 39.27, "power_switch", "必拉电闸 · 能源层总控电闸",
@@ -442,8 +442,8 @@ function buildCommunityTacticalFeatures(walkableSurfaces) {
       { linkedRoomId: "f2-redroom-2", roomHint: "样本收押区 · 5 区" }],
     ["f2-keycard-3", 2, "2f-upper", 143.0, 40.6, -106.0, "keycard", "房卡 · 研究区 3 区",
       { linkedRoomId: "f2-redroom-3", roomHint: "研究区 · 3 区" }],
-    ["f2-keycard-4", 2, "2f-upper", 118.0, 38.5, -18.0, "keycard", "房卡 · 研究区 4 区",
-      { linkedRoomId: "f2-redroom-4", roomHint: "研究区 · 4 区" }],
+    ["f2-keycard-4", 2, "2f-upper", 114.47, 38.5, -9.5, "keycard", "房卡 · 研究区 4 区",
+      { linkedRoomId: "f2-redroom-4", roomHint: "研究区 · 4 区", verificationOverride: "game-screenshot-verified" }],
     ["f2-event-1", 2, "2f-upper", 141.0, 40.6, -87.0, "event_pillar", "事件信标 · 研究区 3 区东室",
       { roomHint: "研究区 · 3 区" }],
     ["f2-event-2", 2, "2f-upper", 118.0, 38.5, -1.0, "event_pillar", "事件信标 · 研究区 4 区南室",
@@ -488,16 +488,8 @@ function buildCommunityTacticalFeatures(walkableSurfaces) {
   }
 
   const redRooms = [
-    ["f1-redroom-1", 1, "1f-main", 11.3, "2 号检修室（红房）", "f1-keycard-1",
-      [26.17, -107.43, 36.33, -107.43, 36.33, -109.01, 41.78, -109.01, 41.78, -104.32, 37.64, -104.32, 37.64, -95.02, 26.17, -95.02]],
-    ["f1-redroom-2", 1, "1f-hub-upper", 48.9, "枢纽 1 号室（红房）", null,
-      [60.37, 46.71, 63.91, 43.99, 69.22, 43.99, 69.22, 52.89, 60.37, 52.89]],
-    ["f1-redroom-3", 1, "1f-hub-upper", 48.9, "枢纽 2 号室（红房）", null,
-      [27.12, 55.86, 33.39, 55.86, 33.39, 63.3, 27.12, 63.3]],
     ["f1-redroom-4", 1, "1f-main", 28.5, "3 号仓库（红房）", "f1-keycard-2",
       [16.94, 76.72, 16.94, 73.37, 4.27, 73.36, 4.27, 76.36, -0.81, 76.36, -0.81, 72.93, -2.79, 71.07, -5.85, 71.07, -5.85, 68.44, -7.51, 68.44, -7.51, 74.33, -12.01, 74.33, -13.54, 72.86, -20.25, 72.86, -20.25, 63.6, -13.01, 57.63, -8.65, 57.63, -8.65, 65.98, -7.51, 65.98, -7.51, 66.68, -5.85, 66.68, -5.85, 62.3, 19.23, 62.3, 19.23, 59.5, 24.92, 59.5, 24.92, 76.72]],
-    ["f1-redroom-5", 1, "1f-main", 25.6, "检修连接室（红房）", null,
-      [49.37, -4.69, 49.37, 7.85, 42.7, 7.85, 42.7, 3.33, 37.62, 3.33, 37.62, 8.66, 34.72, 8.66, 34.72, 0.11, 40.3, 0.11, 40.3, -1.43, 45.01, -1.43, 45.01, -4.69]],
     ["f2-redroom-1", 2, "2f-upper", 40.6, "供电中心 · 6 区（红房）", "f2-keycard-1",
       [-43.37, -206.67, -32.04, -206.67, -32.03, -187.95, -43.37, -187.95]],
     ["f2-redroom-2", 2, "2f-upper", 35.1, "样本收押区 · 5 区东上层（红房）", "f2-keycard-2",
@@ -542,6 +534,32 @@ function buildCommunityTacticalFeatures(walkableSurfaces) {
       verification: "unverified",
       spawnCondition: "门禁红房区域（参考手绘图，待实机复核门线）",
       meta: { requiredKeycardId: keyId },
+    });
+  }
+
+  const lasers = [
+    ["f1-laser-1", 1, "1f-main", 28.5, "激光屏障 · 仓储区南通道",
+      { x: -20.9, y: 28.5, z: 78.04 }, { x: -20.9, y: 28.5, z: 90.34 }],
+  ];
+
+  for (const [lid, floor, subId, topY, name, pA, pB] of lasers) {
+    const cx = roundTo((pA.x + pB.x) / 2, 2);
+    const cz = roundTo((pA.z + pB.z) / 2, 2);
+    const { surfaceId, attachment } = findSurfaceForPoint(floor, subId, cx, topY, cz, walkableSurfaces);
+    features.push({
+      id: lid,
+      geometryType: "line",
+      category: "laser",
+      name,
+      floor,
+      sublayerId: subId,
+      surfaceId,
+      position: { x: cx, y: topY, z: cz },
+      line: [pA, pB],
+      attachment,
+      source: "live-calibration",
+      verification: "game-screenshot-verified",
+      spawnCondition: "横向常驻激光屏障（实机定位校准）",
     });
   }
 

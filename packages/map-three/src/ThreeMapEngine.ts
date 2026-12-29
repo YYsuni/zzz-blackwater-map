@@ -36,10 +36,10 @@ export type CameraMode = "diorama" | "tactical" | "free";
 
 export interface ViewOptions {
   showBase: boolean;
-  showWalls: boolean;
   showLinks: boolean;
   showUnverifiedArcs: boolean;
   showRedRooms: boolean;
+  showLasers: boolean;
   showGrid: boolean;
   showGateLights: boolean;
   showZoneLabels: boolean;
@@ -120,10 +120,10 @@ export interface FollowCameraConfig {
 
 const DEFAULT_OPTIONS: ViewOptions = {
   showBase: true,
-  showWalls: false, // Match real ZZZ map: open flush walkable decks without protruding parapet fences
   showLinks: true,
   showUnverifiedArcs: true,
   showRedRooms: true,
+  showLasers: true,
   showGrid: true,
   showGateLights: true,
   showZoneLabels: true,
@@ -437,8 +437,9 @@ export class ThreeMapEngine {
   private sublayerOrder = new Map<string, number>();
   private pickableMeshes: THREE.Mesh[] = [];
   private allPieces: THREE.Mesh[] = [];
-  private wallMeshes: THREE.Mesh[] = [];
   private redRoomMeshes: THREE.Mesh[] = [];
+  private laserGroups: THREE.Group[] = [];
+  private laserPickables: THREE.Mesh[] = [];
   private gateLightGroup = new THREE.Group();
   private markerGroup = new THREE.Group();
   private markerSprites: THREE.Sprite[] = [];
@@ -522,6 +523,15 @@ export class ThreeMapEngine {
     mode: "diorama",
   };
   private animTask: { start: CameraSnapshot; end: CameraSnapshot; t0: number; dur: number } | null = null;
+  private introAnim: {
+    startMs: number;
+    riseMs: number;
+    fadeMs: number;
+    landed: boolean;
+    floors: Array<{ obj: THREE.Object3D; baseY: number; minY: number }>;
+    hiddenOverlays: Array<{ obj: THREE.Object3D; baseVisible: boolean }>;
+    fadeMats: Array<{ mat: THREE.Material; baseOpacity: number; baseTransparent: boolean }>;
+  } | null = null;
   private followTarget: THREE.Vector3 | null = null;
   private followLastMs = 0;
   private followConfig: FollowCameraConfig = {
@@ -559,8 +569,6 @@ export class ThreeMapEngine {
   private watermarkTex: THREE.CanvasTexture;
 
   // Architectural Matte Materials (ZZZ Light Diorama Palette)
-  private wallMatTop: THREE.MeshStandardMaterial;
-  private wallMatSide: THREE.MeshStandardMaterial;
   private baseMatTop: THREE.MeshStandardMaterial;
   private baseMatSide: THREE.MeshStandardMaterial;
   private ghostLowerMat: THREE.MeshBasicMaterial;
@@ -613,18 +621,6 @@ export class ThreeMapEngine {
     this.watermarkTex = createWatermarkTexture();
 
     // Shared Silky Matte Architectural Plaster Materials (ZZZ Close-Up Calibrated)
-    this.wallMatTop = new THREE.MeshStandardMaterial({
-      color: 0xf0eee9,
-      roughness: 0.92,
-      metalness: 0.01,
-      side: THREE.DoubleSide,
-    });
-    this.wallMatSide = new THREE.MeshStandardMaterial({
-      color: 0xd0ceca,
-      roughness: 0.94,
-      metalness: 0.01,
-      side: THREE.DoubleSide,
-    });
     this.baseMatTop = new THREE.MeshStandardMaterial({
       color: 0xefede9,
       roughness: 0.94,
@@ -746,6 +742,7 @@ export class ThreeMapEngine {
     this.blueprintMatPlane.position.y = -2.32;
     this.blueprintMatPlane.renderOrder = 1;
     this.blueprintMatPlane.frustumCulled = false;
+    this.blueprintMatPlane.visible = false;
     this.scene.add(this.blueprintMatPlane);
 
     // Thin drafting mat perimeter border
@@ -762,6 +759,7 @@ export class ThreeMapEngine {
     this.blueprintMatBorder.position.y = -2.26;
     this.blueprintMatBorder.renderOrder = 2;
     this.blueprintMatBorder.frustumCulled = false;
+    this.blueprintMatBorder.visible = false;
     this.scene.add(this.blueprintMatBorder);
 
     // Architectural blueprint watermark stamped inside the top-left corner of the plinth mat (never disappears on tilt!)
@@ -782,6 +780,7 @@ export class ThreeMapEngine {
     this.watermarkPlane.position.set(0, -2.14, 0);
     this.watermarkPlane.renderOrder = 4;
     this.watermarkPlane.frustumCulled = false;
+    this.watermarkPlane.visible = false;
     this.scene.add(this.watermarkPlane);
 
     // Soft directional shadow catcher on drafting table
@@ -957,11 +956,7 @@ export class ThreeMapEngine {
       if (!s.isBase) {
         this.pickableMeshes.push(mesh);
         const peers = walkSurfacesByFloor.get(s.floor) ?? [];
-        const wallMesh = this.buildArchitecturalWalls(s, peers, slopeVerts, liftPts, gateCandidates);
-        if (wallMesh) {
-          sg.add(wallMesh);
-          this.wallMeshes.push(wallMesh);
-        }
+        this.collectGateCandidates(s, peers, slopeVerts, liftPts, gateCandidates);
       }
     }
 
@@ -1119,6 +1114,95 @@ export class ThreeMapEngine {
       this.redRoomMeshes.push(m);
     }
 
+    // Build 3D horizontal Laser Barrier entities (slim emitter posts + 2 clear warm-orange beams)
+    const laserPostMat = new THREE.MeshStandardMaterial({
+      color: 0x3a3f4a,
+      roughness: 0.55,
+      metalness: 0.42,
+    });
+    const laserNodeMat = new THREE.MeshBasicMaterial({ color: 0xff5436 });
+    const laserCoreMat = new THREE.MeshBasicMaterial({
+      color: 0xffded4,
+      transparent: true,
+      opacity: 0.96,
+    });
+    const laserGlowMat = new THREE.MeshBasicMaterial({
+      color: 0xff4024,
+      transparent: true,
+      opacity: 0.62,
+      depthWrite: false,
+    });
+    const laserHitMat = new THREE.MeshBasicMaterial({ visible: false });
+
+    for (const feat of bundle.features.tacticalFeatures) {
+      if (feat.category !== "laser" || !feat.line || feat.line.length < 2) continue;
+      const sg = this.sublayerGroups.get(feat.sublayerId);
+      if (!sg) continue;
+      const hostSurf = feat.surfaceId ? surfaceById.get(feat.surfaceId) : undefined;
+      const [pA, pB] = feat.line;
+      const baseY = hostSurf?.topY ?? Math.min(pA.y, pB.y);
+      const dx = pB.x - pA.x;
+      const dz = pB.z - pA.z;
+      const span = Math.hypot(dx, dz);
+      if (span < 0.2) continue;
+
+      const midX = (pA.x + pB.x) * 0.5;
+      const midZ = (pA.z + pB.z) * 0.5;
+      const yaw = Math.atan2(dz, dx);
+      const postH = 2.6;
+      const beamHeights = [0.95, 2.05];
+
+      const lg = new THREE.Group();
+      lg.userData = { floor: feat.floor, sublayerId: feat.sublayerId, featureId: feat.id };
+
+      const postGeo = new THREE.CylinderGeometry(0.18, 0.22, postH, 10);
+      const capGeo = new THREE.CylinderGeometry(0.21, 0.21, 0.12, 10);
+      for (const endPt of [pA, pB]) {
+        const post = new THREE.Mesh(postGeo, laserPostMat);
+        post.position.set(endPt.x, baseY + postH * 0.5, endPt.z);
+        post.castShadow = true;
+        post.receiveShadow = true;
+        lg.add(post);
+
+        for (const h of beamHeights) {
+          const cap = new THREE.Mesh(capGeo, laserNodeMat);
+          cap.position.set(endPt.x, baseY + h, endPt.z);
+          lg.add(cap);
+        }
+      }
+
+      const beamAnchor = new THREE.Group();
+      beamAnchor.position.set(midX, baseY, midZ);
+      beamAnchor.rotation.y = -yaw;
+
+      const coreGeo = new THREE.CylinderGeometry(0.068, 0.068, span, 8);
+      coreGeo.rotateZ(Math.PI / 2);
+      const glowGeo = new THREE.CylinderGeometry(0.17, 0.17, span, 8);
+      glowGeo.rotateZ(Math.PI / 2);
+
+      for (const h of beamHeights) {
+        const core = new THREE.Mesh(coreGeo, laserCoreMat);
+        core.position.y = h;
+        core.renderOrder = 22;
+        beamAnchor.add(core);
+
+        const glow = new THREE.Mesh(glowGeo, laserGlowMat);
+        glow.position.y = h;
+        glow.renderOrder = 21;
+        beamAnchor.add(glow);
+      }
+
+      const hitMesh = new THREE.Mesh(new THREE.BoxGeometry(span + 0.6, postH, 1.3), laserHitMat);
+      hitMesh.position.y = postH * 0.5;
+      hitMesh.userData = { floor: feat.floor, sublayerId: feat.sublayerId, featureId: feat.id };
+      beamAnchor.add(hitMesh);
+      this.laserPickables.push(hitMesh);
+
+      lg.add(beamAnchor);
+      sg.add(lg);
+      this.laserGroups.push(lg);
+    }
+
     // Place tasteful glowing cyan gate indicator lights (#35E8EE) at deduplicated portal thresholds
     this.buildGateIndicators(gateCandidates, bundle);
 
@@ -1165,21 +1249,15 @@ export class ThreeMapEngine {
 
   /**
    * Builds refined architectural perimeter parapet walls while suppressing interior seams,
-   * doorway thresholds, stair contacts, and elevator openings.
+   * Collects cyan gate indicator candidates at doorway thresholds and elevator openings.
    */
-  private buildArchitecturalWalls(
+  private collectGateCandidates(
     s: SurfaceDef,
     floorPeers: SurfaceDef[],
     slopeVerts: Array<[number, string, number, number]>,
     liftPts: Array<[number, string, number, number]>,
     gateCandidates: Array<{ floor: number; sublayerId: string; x: number; y: number; z: number }>
-  ): THREE.Mesh | null {
-    // Low optional architectural curb (disabled by default to match ZZZ open-deck look)
-    const wallH = 0.65;
-    const wallW = 0.42;
-    const topPos: number[] = [];
-    const sidePos: number[] = [];
-
+  ): void {
     const touchesPeerSurface = (mx: number, mz: number): boolean => {
       for (const peer of floorPeers) {
         if (peer.id === s.id) continue;
@@ -1204,22 +1282,20 @@ export class ThreeMapEngine {
       return false;
     };
 
-    const addWallSeg = (x1: number, z1: number, x2: number, z2: number, yBase: number) => {
+    const checkSeg = (x1: number, z1: number, x2: number, z2: number, yBase: number) => {
       const dx = x2 - x1;
       const dz = z2 - z1;
       const len = Math.hypot(dx, dz);
-      if (len < 0.35) return; // filter degenerate micro-chamfer slivers
+      if (len < 0.35) return;
 
       const mx = (x1 + x2) * 0.5;
       const mz = (z1 + z2) * 0.5;
 
-      // Suppress at slope contacts (no wall blocking stairs!)
       const nearSlope = slopeVerts.some(
         ([fl, sub, sx, sz]) => fl === s.floor && sub === s.sublayerId && Math.hypot(mx - sx, mz - sz) < 2.65
       );
       if (nearSlope) return;
 
-      // Suppress at elevator apertures
       const nearLift = liftPts.some(
         ([fl, sub, lx, lz]) => fl === s.floor && sub === s.sublayerId && Math.hypot(mx - lx, mz - lz) < 2.4
       );
@@ -1228,40 +1304,14 @@ export class ThreeMapEngine {
         return;
       }
 
-      // Suppress shared interior seams between adjacent connected walkable slabs
-      if (touchesPeerSurface(mx, mz)) {
-        if (len >= 2.2 && len <= 12) {
-          gateCandidates.push({ floor: s.floor, sublayerId: s.sublayerId, x: mx, y: yBase, z: mz });
-        }
-        return;
+      if (touchesPeerSurface(mx, mz) && len >= 2.2 && len <= 12) {
+        gateCandidates.push({ floor: s.floor, sublayerId: s.sublayerId, x: mx, y: yBase, z: mz });
       }
-
-      const nx = (-dz / len) * (wallW * 0.5);
-      const nz = (dx / len) * (wallW * 0.5);
-      const y0 = yBase - 0.1;
-      const y1 = yBase + wallH;
-
-      const p00 = [x1 - nx, y0, z1 - nz];
-      const p01 = [x1 + nx, y0, z1 + nz];
-      const p10 = [x2 - nx, y0, z2 - nz];
-      const p11 = [x2 + nx, y0, z2 + nz];
-      const t00 = [x1 - nx, y1, z1 - nz];
-      const t01 = [x1 + nx, y1, z1 + nz];
-      const t10 = [x2 - nx, y1, z2 - nz];
-      const t11 = [x2 + nx, y1, z2 + nz];
-
-      // Top roof strip (clean #F4F2EF)
-      topPos.push(...t00, ...t10, ...t11, ...t00, ...t11, ...t01);
-      // Outer, inner & endcap vertical sides (#C2BFBA)
-      sidePos.push(...p00, ...p10, ...t10, ...p00, ...t10, ...t00);
-      sidePos.push(...p11, ...p01, ...t01, ...p11, ...t01, ...t11);
-      sidePos.push(...p01, ...p00, ...t00, ...p01, ...t00, ...t01);
-      sidePos.push(...p10, ...p11, ...t11, ...p10, ...t11, ...t10);
     };
 
     for (const loop of [s.outer, ...s.holes]) {
       for (let i = 0; i < loop.length; i += 2) {
-        addWallSeg(
+        checkSeg(
           loop[i],
           loop[i + 1],
           loop[(i + 2) % loop.length],
@@ -1270,18 +1320,6 @@ export class ThreeMapEngine {
         );
       }
     }
-
-    if (topPos.length === 0) return null;
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute([...topPos, ...sidePos], 3));
-    geo.addGroup(0, topPos.length / 3, 0);
-    geo.addGroup(topPos.length / 3, sidePos.length / 3, 1);
-    geo.computeVertexNormals();
-    const mesh = new THREE.Mesh(geo, [this.wallMatTop, this.wallMatSide]);
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
-    mesh.userData = { floor: s.floor, sublayerId: s.sublayerId };
-    return mesh;
   }
 
   private buildGateIndicators(
@@ -1302,27 +1340,34 @@ export class ThreeMapEngine {
     const kept: typeof candidates = [];
     // Screenshot-verified 1F & 2F cyan gate indicator positions (1:1 against in-game multi-angle screenshots)
     const verifiedGates: typeof candidates = [
-      // 1F (5 verified doorway cyan dots)
-      { floor: 1, sublayerId: "1f-main", x: 57.8, y: 11.3, z: -90.8 },
-      { floor: 1, sublayerId: "1f-main", x: 57.5, y: 11.3, z: -55.0 },
-      { floor: 1, sublayerId: "1f-main", x: 35.8, y: 20.8, z: -26.5 },
-      { floor: 1, sublayerId: "1f-main", x: 40.1, y: 25.6, z: 5.8 },
-      { floor: 1, sublayerId: "1f-main", x: 47.2, y: 28.5, z: 76.5 },
-      // 2F (verified doorway cyan dots across north extraction, octagon chambers, research center, security south, SW corridor)
+      // 1F (screenshot-calibrated & geometry-centered doorway cyan dots)
+      { floor: 1, sublayerId: "1f-main", x: 39.26, y: 11.3, z: -111.8 },
+      { floor: 1, sublayerId: "1f-main", x: 66.32, y: 11.3, z: -96.3 },
+      { floor: 1, sublayerId: "1f-main", x: 27.45, y: 11.3, z: -94.5 },
+      { floor: 1, sublayerId: "1f-main", x: 47.95, y: 11.3, z: -65.65 },
+      { floor: 1, sublayerId: "1f-main", x: 44.27, y: 11.3, z: -57.5 },
+      { floor: 1, sublayerId: "1f-main", x: 8.6, y: 18.5, z: -26.96 },
+      { floor: 1, sublayerId: "1f-main", x: 58.15, y: 20.8, z: -18.5 },
+      { floor: 1, sublayerId: "1f-main", x: 40.32, y: 28.5, z: 9.5 },
+      { floor: 1, sublayerId: "1f-main", x: 32.82, y: 28.5, z: 20.5 },
+      { floor: 1, sublayerId: "1f-hub-upper", x: 34.6, y: 48.9, z: 60.22 },
+      { floor: 1, sublayerId: "1f-main", x: 47.5, y: 28.5, z: 75.2 },
+      { floor: 1, sublayerId: "1f-main", x: 54.75, y: 28.5, z: 82.23 },
+      // 2F (geometry-centered doorway cyan dots)
       { floor: 2, sublayerId: "2f-lower", x: -10.5, y: 12.4, z: -277.0 },
       { floor: 2, sublayerId: "2f-upper", x: -45.0, y: 35.1, z: -105.0 },
-      { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -108.5 },
-      { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -103.0 },
-      { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -109.5 },
-      { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -103.5 },
+      { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -109.45 },
+      { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -102.1 },
+      { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -110.8 },
+      { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -102.75 },
       { floor: 2, sublayerId: "2f-upper", x: 56.5, y: 40.6, z: -112.5 },
-      { floor: 2, sublayerId: "2f-upper", x: 75.5, y: 40.6, z: -106.0 },
+      { floor: 2, sublayerId: "2f-upper", x: 76.75, y: 40.6, z: -106.15 },
       { floor: 2, sublayerId: "2f-upper", x: 75.5, y: 40.6, z: -92.0 },
       { floor: 2, sublayerId: "2f-upper", x: 93.5, y: 40.6, z: -110.0 },
-      { floor: 2, sublayerId: "2f-lower", x: 20.0, y: 13.7, z: -24.5 },
-      { floor: 2, sublayerId: "2f-lower", x: 20.0, y: 13.7, z: -6.5 },
+      { floor: 2, sublayerId: "2f-lower", x: 19.55, y: 13.7, z: -24.5 },
+      { floor: 2, sublayerId: "2f-lower", x: 19.55, y: 13.7, z: -9.25 },
       { floor: 2, sublayerId: "2f-lower", x: -53.5, y: 11.7, z: 3.5 },
-      { floor: 2, sublayerId: "2f-lower", x: -33.5, y: 11.7, z: 11.5 },
+      { floor: 2, sublayerId: "2f-lower", x: -33.5, y: 11.7, z: 10.05 },
     ];
     for (const v of verifiedGates) {
       if (!bundle.manifest.isDemo) kept.push(v);
@@ -1469,7 +1514,13 @@ export class ThreeMapEngine {
     else this.requestRender();
   }
 
-  public setFloorAndSublayer(floor: 0 | 1 | 2 | 3, sublayerId: string | null, autoFit = true): void {
+  public setFloorAndSublayer(
+    floor: 0 | 1 | 2 | 3,
+    sublayerId: string | null,
+    autoFit = true,
+    instant = false
+  ): void {
+    this.finishIntroAnimation();
     this.activeFloor = floor;
     this.activeSublayer = floor === 0 ? null : sublayerId;
     this.applyVisibilityAndTransforms();
@@ -1479,7 +1530,7 @@ export class ThreeMapEngine {
     this.rebuildSavedRouteCursor();
     if (this.lastPoseState) this.renderPoseState(this.lastPoseState);
     this.rebuildSelectionVisual();
-    if (autoFit) this.fitActiveView(false);
+    if (autoFit) this.fitActiveView(instant);
     else this.requestRender();
   }
 
@@ -2904,18 +2955,18 @@ export class ThreeMapEngine {
       }
     }
 
-    for (const w of this.wallMeshes) {
-      const { floor, sublayerId } = w.userData as { floor: number; sublayerId: string };
-      const floorOk = this.isFloorActive(floor);
-      const subOk = !this.activeSublayer || this.activeSublayer === sublayerId;
-      w.visible = this.options.showWalls && floorOk && subOk;
-    }
-
     for (const rm of this.redRoomMeshes) {
       const { floor, sublayerId } = rm.userData as { floor: number; sublayerId: string };
       const floorOk = this.isFloorActive(floor);
       const subOk = !this.activeSublayer || this.activeSublayer === sublayerId;
       rm.visible = this.options.showRedRooms && floorOk && subOk;
+    }
+
+    for (const lg of this.laserGroups) {
+      const { floor, sublayerId } = lg.userData as { floor: number; sublayerId: string };
+      const floorOk = this.isFloorActive(floor);
+      const subOk = !this.activeSublayer || this.activeSublayer === sublayerId;
+      lg.visible = this.options.showLasers && floorOk && subOk;
     }
 
     // Reposition & filter cyan gate lights
@@ -3277,6 +3328,93 @@ export class ThreeMapEngine {
     return { x: center.x, y: center.y, z: center.z, azimuth, elevation, zoom: ratio, mode: this.cameraMode };
   }
 
+  /**
+   * Plays a stately ground-up extrusion entrance where the whole diorama rises cleanly from the drafting mat.
+   */
+  public playIntroAnimation(): void {
+    this.finishIntroAnimation();
+    if (!this.bundle) return;
+    if (
+      typeof window !== "undefined" &&
+      window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches
+    ) {
+      return;
+    }
+
+    const floors: Array<{ obj: THREE.Object3D; baseY: number; minY: number }> = [];
+    const box = new THREE.Box3();
+
+    for (const [floor, fg] of this.floorGroups.entries()) {
+      if (!fg.visible || !this.isFloorActive(floor)) continue;
+      box.setFromObject(fg);
+      if (box.isEmpty()) continue;
+      const baseY = fg.position.y;
+      const localMinY = box.min.y - baseY;
+      floors.push({ obj: fg, baseY, minY: localMinY });
+    }
+    if (floors.length === 0) return;
+
+    const hiddenOverlays: Array<{ obj: THREE.Object3D; baseVisible: boolean }> = [];
+    const seenMats = new Set<THREE.Material>();
+    const fadeMats: Array<{ mat: THREE.Material; baseOpacity: number; baseTransparent: boolean }> = [];
+
+    for (const overlay of [this.gateLightGroup, this.linkGroup, this.markerGroup, this.zoneLabelGroup]) {
+      hiddenOverlays.push({ obj: overlay, baseVisible: overlay.visible });
+      overlay.traverse((child) => {
+        const raw = (child as { material?: THREE.Material | THREE.Material[] }).material;
+        if (!raw) return;
+        const list = Array.isArray(raw) ? raw : [raw];
+        for (const mat of list) {
+          if (seenMats.has(mat)) continue;
+          seenMats.add(mat);
+          fadeMats.push({
+            mat,
+            baseOpacity: mat.opacity,
+            baseTransparent: mat.transparent,
+          });
+          mat.transparent = true;
+          mat.opacity = 0;
+        }
+      });
+      overlay.visible = false;
+    }
+
+    const initScale = 0.02;
+    for (const f of floors) {
+      f.obj.scale.y = initScale;
+      f.obj.position.y = f.baseY + f.minY * (1 - initScale);
+    }
+
+    this.introAnim = {
+      startMs: performance.now(),
+      riseMs: 820,
+      fadeMs: 300,
+      landed: false,
+      floors,
+      hiddenOverlays,
+      fadeMats,
+    };
+    this.renderer.shadowMap.needsUpdate = true;
+    this.requestRender();
+  }
+
+  private finishIntroAnimation(): void {
+    if (!this.introAnim) return;
+    for (const f of this.introAnim.floors) {
+      f.obj.scale.y = 1;
+      f.obj.position.y = f.baseY;
+    }
+    for (const o of this.introAnim.hiddenOverlays) {
+      o.obj.visible = o.baseVisible;
+    }
+    for (const fm of this.introAnim.fadeMats) {
+      fm.mat.opacity = fm.baseOpacity;
+      fm.mat.transparent = fm.baseTransparent;
+    }
+    this.introAnim = null;
+    this.applyVisibilityAndTransforms();
+  }
+
   public fitActiveView(instant = false): void {
     const az = this.cameraMode === "free" ? -0.45 : 0;
     const el =
@@ -3540,6 +3678,45 @@ export class ThreeMapEngine {
       (this.posePulseRing.material as THREE.MeshBasicMaterial).opacity = (1 - p) * 0.75;
     }
 
+    if (this.introAnim) {
+      const elapsed = now - this.introAnim.startMs;
+      const totalMs = this.introAnim.riseMs + this.introAnim.fadeMs;
+      if (elapsed >= totalMs) {
+        this.finishIntroAnimation();
+      } else if (elapsed < this.introAnim.riseMs) {
+        const t = Math.min(1, Math.max(0, elapsed / this.introAnim.riseMs));
+        const ease = 1 - (1 - t) ** 3;
+        const sy = 0.02 + 0.98 * ease;
+        for (const f of this.introAnim.floors) {
+          f.obj.scale.y = sy;
+          f.obj.position.y = f.baseY + f.minY * (1 - sy);
+        }
+        this.renderer.shadowMap.needsUpdate = true;
+      } else {
+        if (!this.introAnim.landed) {
+          this.introAnim.landed = true;
+          for (const f of this.introAnim.floors) {
+            f.obj.scale.y = 1;
+            f.obj.position.y = f.baseY;
+          }
+          for (const o of this.introAnim.hiddenOverlays) {
+            o.obj.visible = o.baseVisible;
+          }
+          this.renderer.shadowMap.needsUpdate = true;
+        }
+        const ft = Math.min(1, (elapsed - this.introAnim.riseMs) / this.introAnim.fadeMs);
+        const fadeEase = 1 - (1 - ft) ** 2;
+        for (const fm of this.introAnim.fadeMats) {
+          fm.mat.opacity = fm.baseOpacity * fadeEase;
+        }
+      }
+    }
+
+    if (!this.bundle) {
+      this.renderer.clear();
+      return;
+    }
+
     this.orientCamera();
     this.renderer.render(this.scene, this.activeCamera);
     this.lastFrameMs = performance.now() - frameStart;
@@ -3556,7 +3733,7 @@ export class ThreeMapEngine {
     this.callbacks.onCameraChange?.(this.getCamera());
     this.callbacks.onFrameRender?.();
 
-    if (this.animTask || this.hasActiveDynamicAnimations()) {
+    if (this.animTask || this.introAnim || this.hasActiveDynamicAnimations()) {
       this.requestRender();
     }
   }
@@ -3719,7 +3896,23 @@ export class ThreeMapEngine {
         }
       }
 
-      // 1. Check links & 2F tunnels next
+      // 1. Check 3D laser barriers
+      if (this.options.showLasers && this.laserPickables.length > 0) {
+        const visibleLasers = this.laserPickables.filter(
+          (m) => m.parent?.parent?.visible && m.parent.parent.parent?.visible && m.parent.parent.parent.parent?.visible
+        );
+        if (visibleLasers.length > 0) {
+          const laserHits = this.raycaster
+            .intersectObjects(visibleLasers, false)
+            .filter((h) => h.distance <= nearestSolidDist + 2.5);
+          if (laserHits.length > 0 && laserHits[0].object.userData?.featureId) {
+            this.callbacks.onMarkerPick?.(laserHits[0].object.userData.featureId as string);
+            return;
+          }
+        }
+      }
+
+      // 1.5. Check links & 2F tunnels next
       if (this.options.showLinks || this.options.showUnverifiedArcs) {
         const lHits = this.raycaster.intersectObjects(this.linkPickables, false);
         if (lHits.length > 0 && lHits[0].object.userData?.link) {
@@ -3765,8 +3958,9 @@ export class ThreeMapEngine {
     this.sublayerOrder.clear();
     this.pickableMeshes = [];
     this.allPieces = [];
-    this.wallMeshes = [];
     this.redRoomMeshes = [];
+    this.laserGroups = [];
+    this.laserPickables = [];
     this.corners = [];
     this.gateLightGroup.clear();
     for (const sp of this.markerSprites) (sp.material as THREE.SpriteMaterial).dispose();

@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "黑水基地战术地图",
+  "productName": "黑水基地",
   "version": "1.0.0",
   "identifier": "com.blackwater.tacticalmap",
   "build": {

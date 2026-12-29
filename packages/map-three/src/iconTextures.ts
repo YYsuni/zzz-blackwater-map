@@ -8,6 +8,7 @@ export type MarkerIconKey =
   | "power_switch"
   | "event_pillar"
   | "extraction"
+  | "laser"
   | "elevator"
   | "loot_0"
   | "loot_1"
@@ -235,8 +236,9 @@ function renderMarkerIconCanvas(key: MarkerIconKey, selected = false): { canvas:
   const isLoot = key.startsWith("loot_");
   const isElevator = key === "elevator";
 
-  const wPx = isPower ? 36 : isKeycard ? 36 : isEvent ? 32 : isLoot ? 26 : isElevator ? 28 : 34;
-  const hPx = isPower ? 32 : isKeycard ? 28 : isEvent ? 36 : isLoot ? 26 : isElevator ? 32 : 34;
+  const isElecSafe = key === "loot_0";
+  const wPx = isPower ? 36 : isKeycard ? 36 : isEvent ? 32 : isElecSafe ? 32 : isLoot ? 26 : isElevator ? 28 : 34;
+  const hPx = isPower ? 32 : isKeycard ? 28 : isEvent ? 36 : isElecSafe ? 24 : isLoot ? 26 : isElevator ? 32 : 34;
 
   const canvas = document.createElement("canvas");
   canvas.width = wPx * scale;
@@ -272,88 +274,106 @@ function renderMarkerIconCanvas(key: MarkerIconKey, selected = false): { canvas:
     ctx.shadowOffsetY = 0;
   };
 
-  // 1. 总控电闸 — Official warm-gold dual-terminal battery box + dual black bolts
+  // 1. 总控电闸 — 1:1 ZZZ warm-gold dual-terminal battery box + bold twin bolts + bottom bar
   if (key === "power_switch") {
     const bx = 5.5;
-    const by = 8.5;
+    const by = 8.2;
     const bw = wPx - 11;
-    const bh = hPx - 13.5;
-    const traceBox = () => roundRectPath(ctx, bx, by, bw, bh, 3.8);
+    const bh = hPx - 12.2;
+    const traceBox = () => roundRectPath(ctx, bx, by, bw, bh, 3.4);
 
     drawSelectedHalo(traceBox);
 
     setDropShadow();
-    ctx.fillStyle = "#ffd632";
-    ctx.strokeStyle = "#101114";
-    ctx.lineWidth = 2.2;
-    roundRectPath(ctx, cx - 8.2, by - 3.6, 4.4, 4.4, 1);
+    ctx.fillStyle = "#ffe856";
+    ctx.strokeStyle = "#090a0c";
+    ctx.lineWidth = 2.6;
+    roundRectPath(ctx, cx - 8.2, by - 4.0, 5.2, 4.8, 1.1);
     ctx.fill();
     ctx.stroke();
-    roundRectPath(ctx, cx + 3.8, by - 3.6, 4.4, 4.4, 1);
+    roundRectPath(ctx, cx + 3.0, by - 4.0, 5.2, 4.8, 1.1);
     ctx.fill();
     ctx.stroke();
 
     const g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, "#ffe44d");
-    g.addColorStop(1, "#efb518");
+    g.addColorStop(0, "#ffea5a");
+    g.addColorStop(0.55, "#fcc926");
+    g.addColorStop(1, "#f09c12");
     traceBox();
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#101114";
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = "#090a0c";
     ctx.stroke();
     clearShadow();
 
-    ctx.fillStyle = "#101114";
-    for (const lx of [cx - 4.5, cx + 4.5]) {
+    // Bold twin lightning bolts in upper-middle area
+    ctx.fillStyle = "#090a0c";
+    const boltTop = by + 2.3;
+    const boltBot = by + bh - 5.4;
+    const boltMid = (boltTop + boltBot) * 0.5;
+    for (const lx of [cx - 4.4, cx + 4.4]) {
       ctx.beginPath();
-      ctx.moveTo(lx + 1.5, by + 3.2);
-      ctx.lineTo(lx - 2.6, by + bh * 0.54);
-      ctx.lineTo(lx + 0.1, by + bh * 0.54);
-      ctx.lineTo(lx - 1.4, by + bh - 2.8);
-      ctx.lineTo(lx + 2.7, by + bh * 0.44);
-      ctx.lineTo(lx + 0.0, by + bh * 0.44);
+      ctx.moveTo(lx + 1.0, boltTop);
+      ctx.lineTo(lx - 3.6, boltMid + 1.1);
+      ctx.lineTo(lx - 0.4, boltMid + 1.1);
+      ctx.lineTo(lx - 1.3, boltBot);
+      ctx.lineTo(lx + 3.8, boltMid - 1.0);
+      ctx.lineTo(lx + 0.5, boltMid - 1.0);
       ctx.closePath();
       ctx.fill();
     }
+
+    // Crisp horizontal black bar beneath the twin bolts
+    roundRectPath(ctx, bx + 4.2, by + bh - 4.2, bw - 8.4, 2.1, 1.0);
+    ctx.fill();
     return { canvas, scale };
   }
 
-  // 2. 门禁 / 房卡 — Official horizontal warm-gold key card
+  // 2. 门禁 / 房卡 — 1:1 ZZZ warm-gold horizontal card + bold upward-toothed key
   if (key === "keycard") {
-    const bx = 5;
-    const by = 5.5;
-    const bw = wPx - 10;
-    const bh = hPx - 11;
-    const traceCard = () => roundRectPath(ctx, bx, by, bw, bh, 4.5);
+    const bx = 4.6;
+    const by = 4.4;
+    const bw = wPx - 9.2;
+    const bh = hPx - 8.8;
+    const traceCard = () => roundRectPath(ctx, bx, by, bw, bh, 3.8);
 
     drawSelectedHalo(traceCard);
 
     setDropShadow();
     const g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, "#ffdc3c");
-    g.addColorStop(1, "#eda714");
+    g.addColorStop(0, "#ffea5a");
+    g.addColorStop(0.55, "#fcc926");
+    g.addColorStop(1, "#f09c12");
     traceCard();
     ctx.fillStyle = g;
     ctx.fill();
-    ctx.lineWidth = 2.5;
-    ctx.strokeStyle = "#101114";
+    ctx.lineWidth = 2.8;
+    ctx.strokeStyle = "#090a0c";
     ctx.stroke();
     clearShadow();
 
-    ctx.strokeStyle = "#101114";
-    ctx.lineWidth = 2.4;
+    // Bold black key: left ring + lower horizontal shaft + two upward rectangular teeth
+    const ringCx = cx - 5.0;
+    const ringCy = cy + 0.3;
+    const shaftY = cy + 0.6;
+
+    ctx.strokeStyle = "#090a0c";
+    ctx.lineWidth = 2.9;
     ctx.beginPath();
-    ctx.arc(cx - 5.4, cy, 3.7, 0, Math.PI * 2);
+    ctx.arc(ringCx, ringCy, 3.7, 0, Math.PI * 2);
     ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(cx - 1.5, cy);
-    ctx.lineTo(cx + 8.8, cy);
-    ctx.moveTo(cx + 4.8, cy);
-    ctx.lineTo(cx + 4.8, cy + 3.6);
-    ctx.moveTo(cx + 8.0, cy);
-    ctx.lineTo(cx + 8.0, cy + 2.9);
-    ctx.stroke();
+
+    ctx.fillStyle = "#090a0c";
+    // Horizontal shaft
+    roundRectPath(ctx, ringCx + 3.0, shaftY, 12.1, 2.9, 0.8);
+    ctx.fill();
+    // Inner upward tooth
+    roundRectPath(ctx, cx + 3.1, shaftY - 3.6, 2.5, 4.2, 0.6);
+    ctx.fill();
+    // Outer upward tooth (flush with shaft end)
+    roundRectPath(ctx, cx + 7.6, shaftY - 4.0, 2.5, 4.6, 0.6);
+    ctx.fill();
     return { canvas, scale };
   }
 
@@ -639,96 +659,292 @@ function renderMarkerIconCanvas(key: MarkerIconKey, selected = false): { canvas:
   const bh = hPx - 9.2;
 
   if (key === "loot_0") {
-    // Official ZZZ 保险箱: Orange-gold square safe with 2 tiny bottom feet & 4-spoke safe dial!
-    const traceSafe = () => roundRectPath(ctx, bx, by, bw, bh, 2.8);
-    drawSelectedHalo(traceSafe);
-
-    setDropShadow();
-    ctx.fillStyle = "#101114";
-    ctx.fillRect(bx + 2, by + bh - 0.5, 3.6, 2.6);
-    ctx.fillRect(bx + bw - 5.6, by + bh - 0.5, 3.6, 2.6);
-
-    const g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, "#ffb836");
-    g.addColorStop(1, "#e87816");
-    traceSafe();
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.lineWidth = 2.3;
-    ctx.strokeStyle = "#101114";
-    ctx.stroke();
-    clearShadow();
-
-    // Inner safe door recess + 4-spoke wheel dial
-    roundRectPath(ctx, bx + 3.2, by + 3.2, bw - 6.4, bh - 6.4, 1.4);
-    ctx.strokeStyle = "#101114";
-    ctx.lineWidth = 1.6;
-    ctx.stroke();
-
-    const dialY = by + bh * 0.5;
-    ctx.beginPath();
-    ctx.arc(cx, dialY, 2.8, 0, Math.PI * 2);
-    ctx.stroke();
-    ctx.beginPath();
-    ctx.moveTo(cx - 4.2, dialY);
-    ctx.lineTo(cx + 4.2, dialY);
-    ctx.moveTo(cx, dialY - 4.2);
-    ctx.lineTo(cx, dialY + 4.2);
-    ctx.stroke();
-  } else if (key === "loot_1") {
-    // Official ZZZ 危境秘藏 vermilion-red chest with black lid band & crossed swords
-    const traceChest = () => roundRectPath(ctx, bx, by, bw, bh, 2.8);
+    // Real in-game 电子保险箱: wide dark-navy armored chest, titanium side rails, silver latches,
+    // glowing crimson center electronic lock screen + twin bottom red LED strips
+    const sx = 3.2;
+    const sy = 4.2;
+    const sw = wPx - 6.4;
+    const sh = hPx - 8.4;
+    const traceChest = () => roundRectPath(ctx, sx, sy, sw, sh, 2.2);
     drawSelectedHalo(traceChest);
 
+    // Main dark-navy armored body
     setDropShadow();
-    const g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, "#f54927");
-    g.addColorStop(1, "#d92d16");
+    const bodyGrad = ctx.createLinearGradient(0, sy, 0, sy + sh);
+    bodyGrad.addColorStop(0, "#40475f");
+    bodyGrad.addColorStop(0.24, "#2c3144");
+    bodyGrad.addColorStop(1, "#1c1f2c");
     traceChest();
-    ctx.fillStyle = g;
+    ctx.fillStyle = bodyGrad;
     ctx.fill();
-    ctx.lineWidth = 2.3;
-    ctx.strokeStyle = "#101114";
-    ctx.stroke();
     clearShadow();
 
-    ctx.strokeStyle = "#101114";
-    ctx.lineWidth = 2.0;
+    // Titanium-silver side bumper rails & bottom trim (matching real chest frame)
+    ctx.fillStyle = "#c9c6bd";
+    ctx.fillRect(sx + 0.6, sy + 0.8, 2.3, sh - 1.6);
+    ctx.fillRect(sx + sw - 2.9, sy + 0.8, 2.3, sh - 1.6);
+    ctx.fillStyle = "#a9a69d";
+    ctx.fillRect(sx + 1.0, sy + sh - 1.8, sw - 2.0, 1.3);
+
+    // Top lid bevel highlight & seam
+    ctx.fillStyle = "#535b78";
+    ctx.fillRect(sx + 2.9, sy + 0.8, sw - 5.8, 2.6);
+    ctx.strokeStyle = "#101218";
+    ctx.lineWidth = 1.0;
     ctx.beginPath();
-    ctx.moveTo(bx + 0.5, by + 5.2);
-    ctx.lineTo(bx + bw - 0.5, by + 5.2);
+    ctx.moveTo(sx + 2.8, sy + 3.6);
+    ctx.lineTo(sx + sw - 2.8, sy + 3.6);
     ctx.stroke();
+
+    // Center recessed lock housing
+    ctx.fillStyle = "#161823";
+    ctx.fillRect(cx - 3.6, sy + 3.6, 7.2, sh - 5.2);
+
+    // Two metallic latches on lid seam
+    ctx.fillStyle = "#d4d1c8";
+    roundRectPath(ctx, cx - 7.8, sy + 2.2, 2.5, 3.6, 0.5);
+    ctx.fill();
+    roundRectPath(ctx, cx + 5.3, sy + 2.2, 2.5, 3.6, 0.5);
+    ctx.fill();
+
+    // Glowing crimson-red center lock screen + twin bottom LED strips
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 42, 68, 0.95)";
+    ctx.shadowBlur = 4.2;
+    ctx.fillStyle = "#ff354d";
+    roundRectPath(ctx, cx - 2.5, sy + 5.1, 5.0, 4.4, 0.8);
+    ctx.fill();
+    // Thin red status line under lock screen
+    roundRectPath(ctx, cx - 1.9, sy + 10.4, 3.8, 1.0, 0.4);
+    ctx.fill();
+    // Twin bottom-left & bottom-right glowing red LED bars
+    roundRectPath(ctx, sx + 4.0, sy + sh - 4.0, 5.4, 1.6, 0.6);
+    ctx.fill();
+    roundRectPath(ctx, sx + sw - 9.4, sy + sh - 4.0, 5.4, 1.6, 0.6);
+    ctx.fill();
+
+    // Bright pink-white hot core inside LEDs & screen
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#fff1f3";
+    roundRectPath(ctx, cx - 1.7, sy + 5.8, 3.4, 3.0, 0.5);
+    ctx.fill();
+    roundRectPath(ctx, sx + 4.6, sy + sh - 3.65, 4.2, 0.9, 0.4);
+    ctx.fill();
+    roundRectPath(ctx, sx + sw - 8.8, sy + sh - 3.65, 4.2, 0.9, 0.4);
+    ctx.fill();
+    ctx.restore();
+
+    // Crisp ZZZ dark outer border
+    traceChest();
+    ctx.lineWidth = 2.2;
+    ctx.strokeStyle = "#090a0c";
+    ctx.stroke();
+  } else if (key === "loot_1") {
+    // Real in-game 机械保险箱: bronze-copper square casing with 2 feet, steel-grey door,
+    // upper silver keypad plate + lower-right metallic rotary dial
+    const fx = 3.8;
+    const fy = 3.2;
+    const fw = wPx - 7.6;
+    const fh = hPx - 7.8;
+    const traceSafe = () => roundRectPath(ctx, fx, fy, fw, fh, 1.8);
+    drawSelectedHalo(traceSafe);
+
+    // Bottom feet + warm bronze-copper outer safe casing
+    setDropShadow();
+    ctx.fillStyle = "#090a0c";
+    ctx.fillRect(fx + 1.0, fy + fh - 0.5, 4.0, 2.6);
+    ctx.fillRect(fx + fw - 5.0, fy + fh - 0.5, 4.0, 2.6);
+
+    const caseGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
+    caseGrad.addColorStop(0, "#a86b3b");
+    caseGrad.addColorStop(1, "#784926");
+    traceSafe();
+    ctx.fillStyle = caseGrad;
+    ctx.fill();
+    clearShadow();
+
+    // Recessed brushed steel-grey inner door
+    const dx = fx + 2.5;
+    const dy = fy + 2.4;
+    const dw = fw - 5.0;
+    const dh = fh - 4.8;
+    const doorGrad = ctx.createLinearGradient(0, dy, 0, dy + dh);
+    doorGrad.addColorStop(0, "#9baab8");
+    doorGrad.addColorStop(1, "#748494");
+    ctx.fillStyle = doorGrad;
+    ctx.fillRect(dx, dy, dw, dh);
+    ctx.strokeStyle = "#332215";
+    ctx.lineWidth = 0.9;
+    ctx.strokeRect(dx, dy, dw, dh);
+
+    // Upper horizontal silver lock plate with dark center keypad
+    const px = dx + 1.5;
+    const py = dy + 2.0;
+    const pw = dw - 3.0;
+    const ph = 4.6;
+    ctx.fillStyle = "#cbd4dc";
+    ctx.fillRect(px, py, pw, ph);
+    ctx.fillStyle = "#293545";
+    ctx.fillRect(cx - 2.2, py + 0.6, 4.4, ph - 1.2);
+    // Tiny keypad highlight dots
+    ctx.fillStyle = "#7a8fa6";
+    ctx.fillRect(cx - 1.5, py + 1.1, 3.0, 1.0);
+
+    // Lower-right circular mechanical dial
+    const dialX = dx + dw - 3.2;
+    const dialY = dy + dh - 3.1;
+    ctx.fillStyle = "#293545";
     ctx.beginPath();
-    ctx.moveTo(cx - 3.6, by + 8.4);
-    ctx.lineTo(cx + 3.6, by + 13.8);
-    ctx.moveTo(cx + 3.6, by + 8.4);
-    ctx.lineTo(cx - 3.6, by + 13.8);
+    ctx.arc(dialX, dialY, 2.2, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = "#dce3ea";
+    ctx.lineWidth = 1.2;
     ctx.stroke();
-  } else if (key === "loot_2") {
-    // Official ZZZ 罐材 / 数据硬件风格: Crisp off-white/silver case with black industrial bands
-    const traceCase = () => roundRectPath(ctx, bx + 0.5, by, bw - 1, bh + 0.5, 3.2);
-    drawSelectedHalo(traceCase);
+
+    // Crisp ZZZ dark outer border
+    traceSafe();
+    ctx.lineWidth = 2.1;
+    ctx.strokeStyle = "#090a0c";
+    ctx.stroke();
+  } else if (key === "laser") {
+    // Horizontal crimson laser barrier icon: two dark emitter posts + 3 glowing horizontal red beams
+    const postW = 4.2;
+    const postH = 17.6;
+    const leftX = cx - 9.8;
+    const rightX = cx + 5.6;
+    const topY = cy - postH / 2;
+
+    const tracePosts = () => {
+      roundRectPath(ctx, leftX, topY, postW, postH, 1.5);
+      ctx.moveTo(rightX + 1.5, topY);
+      ctx.arcTo(rightX + postW, topY, rightX + postW, topY + postH, 1.5);
+      ctx.arcTo(rightX + postW, topY + postH, rightX, topY + postH, 1.5);
+      ctx.arcTo(rightX, topY + postH, rightX, topY, 1.5);
+      ctx.arcTo(rightX, topY, rightX + postW, topY, 1.5);
+      ctx.closePath();
+    };
+    drawSelectedHalo(tracePosts);
+
+    const beamYs = [cy - 3.6, cy + 3.6];
+    ctx.save();
+    ctx.shadowColor = "rgba(255, 64, 36, 0.85)";
+    ctx.shadowBlur = 4.2;
+    ctx.strokeStyle = "#ff4428";
+    ctx.lineWidth = 2.6;
+    ctx.lineCap = "round";
+    for (const ly of beamYs) {
+      ctx.beginPath();
+      ctx.moveTo(leftX + postW - 0.4, ly);
+      ctx.lineTo(rightX + 0.4, ly);
+      ctx.stroke();
+    }
+    ctx.shadowBlur = 0;
+    ctx.strokeStyle = "#ffe0d6";
+    ctx.lineWidth = 1.15;
+    for (const ly of beamYs) {
+      ctx.beginPath();
+      ctx.moveTo(leftX + postW - 0.4, ly);
+      ctx.lineTo(rightX + 0.4, ly);
+      ctx.stroke();
+    }
+    ctx.restore();
 
     setDropShadow();
-    const g = ctx.createLinearGradient(0, by, 0, by + bh);
-    g.addColorStop(0, "#f4f5f7");
-    g.addColorStop(1, "#cfd3da");
-    traceCase();
-    ctx.fillStyle = g;
-    ctx.fill();
-    ctx.lineWidth = 2.3;
-    ctx.strokeStyle = "#101114";
-    ctx.stroke();
+    ctx.fillStyle = "#323640";
+    ctx.strokeStyle = "#0b0c0e";
+    ctx.lineWidth = 1.8;
+    for (const px of [leftX, rightX]) {
+      roundRectPath(ctx, px, topY, postW, postH, 1.5);
+      ctx.fill();
+      ctx.stroke();
+    }
     clearShadow();
 
-    ctx.fillStyle = "#101114";
-    ctx.fillRect(cx - 4.5, by + 4.2, 9.0, 2.0);
-    ctx.fillRect(cx - 4.5, by + 8.0, 9.0, 2.0);
-    ctx.fillRect(cx - 4.5, by + 11.8, 5.2, 2.0);
-    ctx.fillStyle = "#28d8ee";
-    ctx.beginPath();
-    ctx.arc(cx + 3.5, by + 12.8, 1.4, 0, Math.PI * 2);
+    ctx.fillStyle = "#ff5436";
+    for (const ly of beamYs) {
+      ctx.beginPath();
+      ctx.arc(leftX + postW / 2, ly, 1.15, 0, Math.PI * 2);
+      ctx.arc(rightX + postW / 2, ly, 1.15, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  } else if (key === "loot_2") {
+    // Real in-game 数据机箱: dark slate-blue steel cabinet with 2 bottom feet,
+    // 2x2 white server drawers with glowing crimson vertical LEDs, right dark vent louver,
+    // and lower white control bay with green/magenta port dots
+    const fx = 3.8;
+    const fy = 3.0;
+    const fw = wPx - 7.6;
+    const fh = hPx - 7.4;
+    const traceCab = () => roundRectPath(ctx, fx, fy, fw, fh, 1.8);
+    drawSelectedHalo(traceCab);
+
+    // Bottom cabinet legs + main dark slate-blue steel frame
+    setDropShadow();
+    ctx.fillStyle = "#090a0c";
+    ctx.fillRect(fx + 0.4, fy + fh - 0.6, 4.2, 2.8);
+    ctx.fillRect(fx + fw - 4.6, fy + fh - 0.6, 4.2, 2.8);
+
+    const frameGrad = ctx.createLinearGradient(0, fy, 0, fy + fh);
+    frameGrad.addColorStop(0, "#465368");
+    frameGrad.addColorStop(1, "#2f394a");
+    traceCab();
+    ctx.fillStyle = frameGrad;
     ctx.fill();
+    clearShadow();
+
+    // Upper-left 2x2 white server modules
+    const modX = fx + 2.0;
+    const modY = fy + 2.0;
+    const modW = 5.4;
+    const modH = 5.2;
+    const gap = 0.7;
+    for (let r = 0; r < 2; r++) {
+      for (let c = 0; c < 2; c++) {
+        const mx = modX + c * (modW + gap);
+        const my = modY + r * (modH + gap);
+        ctx.fillStyle = "#e3e8ee";
+        ctx.fillRect(mx, my, modW, modH);
+        // Glowing vertical red status light on each module
+        ctx.save();
+        ctx.shadowColor = "rgba(255, 45, 76, 0.9)";
+        ctx.shadowBlur = 2.6;
+        ctx.fillStyle = "#ff3252";
+        ctx.fillRect(mx + 1.9, my + 1.5, 1.7, 3.0);
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = "#fff1f3";
+        ctx.fillRect(mx + 2.35, my + 2.0, 0.8, 2.0);
+        ctx.restore();
+      }
+    }
+
+    // Upper-right dark vertical vent louver
+    const ventX = modX + 2 * modW + gap + 0.8;
+    ctx.fillStyle = "#222936";
+    ctx.fillRect(ventX, modY, fx + fw - 2.0 - ventX, modH * 2 + gap);
+
+    // Lower light-grey control panel
+    const botY = modY + 2 * modH + gap + 1.0;
+    const botH = fy + fh - 1.9 - botY;
+    ctx.fillStyle = "#d4dce4";
+    ctx.fillRect(modX, botY, fw - 4.0, botH);
+
+    // Tiny green & magenta ports + dark slots on lower panel
+    ctx.fillStyle = "#2b323d";
+    ctx.fillRect(modX + 1.0, botY + 0.9, 3.2, 1.2);
+    ctx.fillStyle = "#2fd16a";
+    ctx.beginPath();
+    ctx.arc(modX + 6.4, botY + 1.5, 1.05, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = "#d85086";
+    ctx.beginPath();
+    ctx.arc(modX + 8.9, botY + 1.5, 1.05, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Crisp dark outer outline
+    traceCab();
+    ctx.lineWidth = 2.1;
+    ctx.strokeStyle = "#090a0c";
+    ctx.stroke();
   } else {
     // Official ZZZ 零件 / 存盘硬件风格: Crisp titanium-silver dual-bay rack
     const traceRack = () => roundRectPath(ctx, bx, by, bw, bh + 0.5, 2.8);
