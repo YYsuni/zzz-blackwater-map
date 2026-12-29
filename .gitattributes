@@ -1,0 +1,4 @@
+# Map bundle JSON files are verified byte-for-byte via SHA-256 in manifest.json;
+# always check out with LF to avoid Windows CRLF mismatches.
+maps/**/*.json text eol=lf
+apps/*/public/maps/**/*.json text eol=lf

@@ -3,8 +3,11 @@ import type {
   MapBundle,
   MapLabel,
   MapLink,
+  PolishedTrailPayload,
   PoseSessionState,
   RouteResult,
+  RouteStopMarker,
+  SavedRouteDoc,
   SurfaceDef,
   Vec3,
 } from "@blackwater/map-core";
@@ -454,7 +457,36 @@ export class ThreeMapEngine {
   private routeGroup = new THREE.Group();
   private activeRoute: RouteResult | null = null;
   private routeBeads: Array<{ mesh: THREE.Mesh; curve: THREE.CatmullRomCurve3; phase: number; speed: number }> = [];
+  private savedRouteGroup = new THREE.Group();
+  private savedRouteFullRibbonGroup = new THREE.Group();
+  private savedRouteCursorGroup = new THREE.Group();
+  private activeSavedRoute: SavedRouteDoc | null = null;
+  private savedRouteHighlightStopId: string | null = null;
+  private savedRouteShowAllStopLabels = false;
+  private savedRouteTextures: THREE.CanvasTexture[] = [];
+  private savedRouteLabelSprites: THREE.Sprite[] = [];
+  private savedRouteRevealItems: Array<{ obj: THREE.Object3D; revealMs: number }> = [];
+  private savedRouteCalloutSprite: THREE.Sprite | null = null;
+  private savedRouteCalloutTex: THREE.CanvasTexture | null = null;
+  private savedRouteCalloutKey: string | null = null;
+  private savedRouteCursor: {
+    floor: 1 | 2 | 3;
+    sublayerId: string;
+    x: number;
+    y: number;
+    z: number;
+    yawDeg: number | null;
+    drawSegIdx?: number;
+    drawPtIdx?: number;
+    drawFrac?: number;
+    progressMs?: number;
+    calloutText?: string | null;
+  } | null = null;
   private poseGroup = new THREE.Group();
+  private poseStopTextures: THREE.CanvasTexture[] = [];
+  private poseStopLabelSprites: THREE.Sprite[] = [];
+  private lastPolishedTrail: PolishedTrailPayload | null = null;
+  private lastPoseState: PoseSessionState | null = null;
   private posePulseRing: THREE.Mesh | null = null;
   private poseShadowTex: THREE.CanvasTexture | null = null;
   private poseDartGeo: THREE.BufferGeometry | null = null;
@@ -472,6 +504,7 @@ export class ThreeMapEngine {
   private corners: Array<{ floor: number; sublayerId: string; x: number; y: number; z: number }> = [];
   private activeFloor: 0 | 1 | 2 | 3 = 2;
   private activeSublayer: string | null = null;
+  private overviewFloorFilter: Set<number> | null = null;
   private options: ViewOptions = { ...DEFAULT_OPTIONS };
   private visualExploded = 0;
 
@@ -772,6 +805,8 @@ export class ThreeMapEngine {
       this.gateLightGroup,
       this.linkGroup,
       this.routeGroup,
+      this.savedRouteGroup,
+      this.savedRouteCursorGroup,
       this.poseGroup,
       this.selectionGroup,
       this.markerGroup,
@@ -1420,12 +1455,29 @@ export class ThreeMapEngine {
     }
   }
 
+  public setOverviewFloorFilter(floors: number[] | null, autoFit = false): void {
+    const next = floors && floors.length > 0 ? new Set(floors) : null;
+    this.overviewFloorFilter = next;
+    this.applyVisibilityAndTransforms();
+    this.rebuildLinks();
+    this.rebuildRoute();
+    this.rebuildSavedRoute();
+    this.rebuildSavedRouteCursor();
+    if (this.lastPoseState) this.renderPoseState(this.lastPoseState);
+    this.rebuildSelectionVisual();
+    if (autoFit) this.fitActiveView(false);
+    else this.requestRender();
+  }
+
   public setFloorAndSublayer(floor: 0 | 1 | 2 | 3, sublayerId: string | null, autoFit = true): void {
     this.activeFloor = floor;
     this.activeSublayer = floor === 0 ? null : sublayerId;
     this.applyVisibilityAndTransforms();
     this.rebuildLinks();
     this.rebuildRoute();
+    this.rebuildSavedRoute();
+    this.rebuildSavedRouteCursor();
+    if (this.lastPoseState) this.renderPoseState(this.lastPoseState);
     this.rebuildSelectionVisual();
     if (autoFit) this.fitActiveView(false);
     else this.requestRender();
@@ -1437,6 +1489,9 @@ export class ThreeMapEngine {
     this.applyVisibilityAndTransforms();
     this.rebuildLinks();
     this.rebuildRoute();
+    this.rebuildSavedRoute();
+    this.rebuildSavedRouteCursor();
+    if (this.lastPoseState) this.renderPoseState(this.lastPoseState);
     this.rebuildSelectionVisual();
     if (partial.stackOverview !== undefined && partial.stackOverview !== prevStack && this.activeFloor === 0) {
       this.fitActiveView(false);
@@ -1732,6 +1787,439 @@ export class ThreeMapEngine {
     this.requestRender();
   }
 
+  public setPolishedTrail(polished: PolishedTrailPayload | null): void {
+    this.lastPolishedTrail = polished;
+    if (this.lastPoseState) {
+      this.renderPoseState(this.lastPoseState);
+    } else {
+      this.requestRender();
+    }
+  }
+
+  public renderSavedRoute(
+    route: SavedRouteDoc | null,
+    highlightStopId: string | null = null,
+    showAllStopLabels = false
+  ): void {
+    this.activeSavedRoute = route;
+    this.savedRouteHighlightStopId = highlightStopId;
+    this.savedRouteShowAllStopLabels = showAllStopLabels;
+    if (!route) {
+      this.savedRouteCursor = null;
+      this.savedRouteCursorGroup.clear();
+    }
+    this.rebuildSavedRoute();
+  }
+
+  public setSavedRoutePlaybackCursor(
+    cursor: {
+      floor: 1 | 2 | 3;
+      sublayerId: string;
+      x: number;
+      y: number;
+      z: number;
+      yawDeg: number | null;
+      drawSegIdx?: number;
+      drawPtIdx?: number;
+      drawFrac?: number;
+      progressMs?: number;
+      calloutText?: string | null;
+    } | null
+  ): void {
+    this.savedRouteCursor = cursor;
+    this.rebuildSavedRouteCursor();
+  }
+
+  private applySavedRouteRevealVisibility(): void {
+    const progressMs = this.savedRouteCursor?.progressMs;
+    const isProgressive = typeof progressMs === "number" && Number.isFinite(progressMs);
+    this.savedRouteFullRibbonGroup.visible = !isProgressive;
+    for (const item of this.savedRouteRevealItems) {
+      item.obj.visible = !isProgressive || item.revealMs <= progressMs;
+    }
+  }
+
+  private addSavedRibbonMesh(targetGroup: THREE.Group, pts: THREE.Vector3[]): void {
+    if (pts.length < 2) return;
+    const shadowCol = new THREE.Color(0x0b0e14);
+    const tailCol = new THREE.Color(0xf59e0b);
+    const headCol = new THREE.Color(0xffe042);
+    const coreCol = new THREE.Color(0xfff9cc);
+    const xrayCol = new THREE.Color(0x52b6ff);
+
+    const xray = this.buildTaperedTrailRibbon(pts, 0.56, 0.52, 0.72, xrayCol, xrayCol, 0.45, THREE.GreaterDepth, 24);
+    if (xray) targetGroup.add(xray);
+
+    const bed = this.buildTaperedTrailRibbon(pts, 0.96, 0.92, 0.64, shadowCol, shadowCol, 0.45, THREE.LessEqualDepth, 25);
+    if (bed) targetGroup.add(bed);
+
+    const body = this.buildTaperedTrailRibbon(pts, 0.62, 0.58, 0.72, tailCol, headCol, 0.95, THREE.LessEqualDepth, 26);
+    if (body) targetGroup.add(body);
+
+    const core = this.buildTaperedTrailRibbon(pts, 0.24, 0.22, 0.76, coreCol, coreCol, 0.95, THREE.LessEqualDepth, 27);
+    if (core) targetGroup.add(core);
+  }
+
+  private rebuildSavedRouteCursor(): void {
+    this.savedRouteCursorGroup.clear();
+    this.savedRouteCalloutSprite = null;
+    this.applySavedRouteRevealVisibility();
+
+    const c = this.savedRouteCursor;
+    const route = this.activeSavedRoute;
+    if (!c) {
+      if (this.savedRouteCalloutTex) {
+        this.savedRouteCalloutTex.dispose();
+        this.savedRouteCalloutTex = null;
+        this.savedRouteCalloutKey = null;
+      }
+      this.requestRender();
+      return;
+    }
+
+    // Draw the route progressively from segment 0 up to (drawSegIdx, drawPtIdx, drawFrac)
+    if (route && typeof c.drawSegIdx === "number" && typeof c.drawPtIdx === "number") {
+      const segs = route.segments ?? [];
+      const maxSeg = Math.min(segs.length - 1, Math.max(0, c.drawSegIdx));
+      for (let sIdx = 0; sIdx <= maxSeg; sIdx++) {
+        const seg = segs[sIdx];
+        if (!seg || seg.length < 2) continue;
+        const partialPts: THREE.Vector3[] = [];
+        if (sIdx < maxSeg) {
+          for (const p of seg) {
+            if (this.isEndpointVisible(p.floor, p.sublayerId)) {
+              partialPts.push(this.toVisualWorld(p.floor, p.sublayerId, p));
+            }
+          }
+        } else {
+          const endIdx = Math.min(seg.length - 1, Math.max(0, c.drawPtIdx));
+          for (let i = 0; i <= endIdx; i++) {
+            const p = seg[i];
+            if (this.isEndpointVisible(p.floor, p.sublayerId)) {
+              partialPts.push(this.toVisualWorld(p.floor, p.sublayerId, p));
+            }
+          }
+          const frac = c.drawFrac ?? 0;
+          if (frac > 0.001 && endIdx + 1 < seg.length) {
+            const a = seg[endIdx];
+            const b = seg[endIdx + 1];
+            if (this.isEndpointVisible(a.floor, a.sublayerId)) {
+              partialPts.push(
+                this.toVisualWorld(a.floor, a.sublayerId, {
+                  x: a.x + (b.x - a.x) * frac,
+                  y: a.y + (b.y - a.y) * frac,
+                  z: a.z + (b.z - a.z) * frac,
+                })
+              );
+            }
+          }
+        }
+        if (partialPts.length >= 2) {
+          this.addSavedRibbonMesh(this.savedRouteCursorGroup, partialPts);
+        }
+      }
+    }
+
+    if (!this.isEndpointVisible(c.floor, c.sublayerId)) {
+      this.requestRender();
+      return;
+    }
+    const v = this.toVisualWorld(c.floor, c.sublayerId, c);
+
+    const shadowPlane = new THREE.Mesh(
+      new THREE.PlaneGeometry(6.8, 6.8),
+      new THREE.MeshBasicMaterial({
+        map: this.getPoseShadowTexture(),
+        transparent: true,
+        opacity: 0.92,
+        depthWrite: false,
+      })
+    );
+    shadowPlane.rotation.x = -Math.PI / 2;
+    shadowPlane.position.set(v.x + 0.25, v.y + 0.62, v.z + 0.35);
+    shadowPlane.renderOrder = 34;
+    this.savedRouteCursorGroup.add(shadowPlane);
+
+    const beaconRing = new THREE.Mesh(
+      new THREE.RingGeometry(2.2, 3.05, 32),
+      new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.85,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    beaconRing.rotation.x = -Math.PI / 2;
+    beaconRing.position.set(v.x, v.y + 0.72, v.z);
+    beaconRing.renderOrder = 35;
+    this.savedRouteCursorGroup.add(beaconRing);
+
+    const headingDeg = c.yawDeg ?? 0;
+    const dartGeo = this.getPoseDartGeometry();
+    const xrayDart = new THREE.Mesh(
+      dartGeo,
+      new THREE.MeshBasicMaterial({
+        color: 0x58b8ff,
+        transparent: true,
+        opacity: 0.72,
+        depthFunc: THREE.GreaterDepth,
+        depthWrite: false,
+      })
+    );
+    xrayDart.position.set(v.x, v.y + 2.35, v.z);
+    xrayDart.rotation.y = -(headingDeg * Math.PI) / 180;
+    xrayDart.scale.setScalar(1.18);
+    xrayDart.renderOrder = 36;
+    this.savedRouteCursorGroup.add(xrayDart);
+
+    const mainDart = new THREE.Mesh(
+      dartGeo,
+      new THREE.MeshStandardMaterial({
+        color: 0xffd028,
+        emissive: 0x7c4a00,
+        emissiveIntensity: 0.55,
+        roughness: 0.26,
+        metalness: 0.14,
+      })
+    );
+    mainDart.position.set(v.x, v.y + 2.35, v.z);
+    mainDart.rotation.y = -(headingDeg * Math.PI) / 180;
+    mainDart.scale.setScalar(1.18);
+    mainDart.renderOrder = 38;
+    this.savedRouteCursorGroup.add(mainDart);
+
+    // Pop-up 3D text callout while dwelling at a stop / elevator transition
+    if (c.calloutText) {
+      if (this.savedRouteCalloutKey !== c.calloutText || !this.savedRouteCalloutTex) {
+        this.savedRouteCalloutTex?.dispose();
+        const asset = createCalloutPillTexture(c.calloutText);
+        this.savedRouteCalloutTex = asset.tex;
+        this.savedRouteCalloutKey = c.calloutText;
+        this.savedRouteCalloutTex.userData = { pxWidth: asset.pxWidth, pxHeight: asset.pxHeight };
+      }
+      const dims = this.savedRouteCalloutTex.userData as { pxWidth: number; pxHeight: number };
+      const sp = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: this.savedRouteCalloutTex,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+        })
+      );
+      sp.center.set(0.5, 0.0);
+      sp.position.set(v.x, v.y + 4.8, v.z);
+      sp.renderOrder = 990;
+      sp.userData = {
+        pxWidth: dims.pxWidth,
+        pxHeight: dims.pxHeight,
+        scaleBoost: 1.24,
+      };
+      this.savedRouteCalloutSprite = sp;
+      this.savedRouteCursorGroup.add(sp);
+    }
+
+    this.requestRender();
+  }
+
+  private addStopMarkerVisual(
+    targetGroup: THREE.Group,
+    texList: THREE.CanvasTexture[],
+    spriteList: THREE.Sprite[],
+    stop: RouteStopMarker,
+    highlighted = false,
+    showLabel = true,
+    revealOut?: Array<{ obj: THREE.Object3D; revealMs: number }>
+  ): void {
+    if (!this.isEndpointVisible(stop.floor, stop.sublayerId)) return;
+    const v = this.toVisualWorld(stop.floor, stop.sublayerId, stop);
+    const mainCol =
+      stop.kind === "loot"
+        ? 0x22c55e
+        : stop.kind === "interact"
+          ? 0x38bdf8
+          : stop.kind === "combat"
+            ? 0xff4d4f
+            : 0xffc53d;
+    const coreCol =
+      stop.kind === "loot"
+        ? 0x0a2915
+        : stop.kind === "interact"
+          ? 0x082233
+          : stop.kind === "combat"
+            ? 0x2b0a0c
+            : 0x261c06;
+    const outerR = highlighted ? 2.8 : 2.05;
+    const innerR = highlighted ? 1.55 : 1.15;
+
+    const ring = new THREE.Mesh(
+      new THREE.RingGeometry(innerR, outerR, 28),
+      new THREE.MeshBasicMaterial({
+        color: mainCol,
+        transparent: true,
+        opacity: highlighted ? 0.98 : 0.88,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(v.x, v.y + 0.82, v.z);
+    ring.renderOrder = 32;
+    targetGroup.add(ring);
+    if (revealOut) revealOut.push({ obj: ring, revealMs: stop.startMs });
+
+    const core = new THREE.Mesh(
+      new THREE.CircleGeometry(innerR * 0.72, 20),
+      new THREE.MeshBasicMaterial({
+        color: coreCol,
+        transparent: true,
+        opacity: 0.9,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      })
+    );
+    core.rotation.x = -Math.PI / 2;
+    core.position.set(v.x, v.y + 0.8, v.z);
+    core.renderOrder = 31;
+    targetGroup.add(core);
+    if (revealOut) revealOut.push({ obj: core, revealMs: stop.startMs });
+
+    if (showLabel) {
+      const asset = createCalloutPillTexture(stop.label);
+      texList.push(asset.tex);
+      const sp = new THREE.Sprite(
+        new THREE.SpriteMaterial({
+          map: asset.tex,
+          transparent: true,
+          depthTest: false,
+          depthWrite: false,
+        })
+      );
+      sp.center.set(0.5, 0.0);
+      sp.position.set(v.x, v.y + 2.4, v.z);
+      sp.renderOrder = highlighted ? 960 : 420;
+      sp.userData = {
+        pxWidth: asset.pxWidth,
+        pxHeight: asset.pxHeight,
+        scaleBoost: highlighted ? 1.2 : 0.94,
+      };
+      spriteList.push(sp);
+      targetGroup.add(sp);
+      if (revealOut) revealOut.push({ obj: sp, revealMs: stop.startMs });
+    }
+  }
+
+  private rebuildSavedRoute(): void {
+    for (const t of this.savedRouteTextures) t.dispose();
+    this.savedRouteTextures = [];
+    this.savedRouteLabelSprites = [];
+    this.savedRouteRevealItems = [];
+    this.savedRouteFullRibbonGroup.clear();
+    this.savedRouteGroup.clear();
+
+    const route = this.activeSavedRoute;
+    if (!route || !route.segments || route.segments.length === 0) {
+      this.requestRender();
+      return;
+    }
+
+    this.savedRouteGroup.add(this.savedRouteFullRibbonGroup);
+
+    for (const seg of route.segments) {
+      if (seg.length < 2) continue;
+      const pts = seg
+        .filter((p) => this.isEndpointVisible(p.floor, p.sublayerId))
+        .map((p) => this.toVisualWorld(p.floor, p.sublayerId, p));
+      this.addSavedRibbonMesh(this.savedRouteFullRibbonGroup, pts);
+    }
+
+    const firstSeg = route.segments[0];
+    const lastSeg = route.segments[route.segments.length - 1];
+    const startPt = firstSeg?.[0];
+    const endPt = lastSeg?.[lastSeg.length - 1];
+
+    if (startPt && this.isEndpointVisible(startPt.floor, startPt.sublayerId)) {
+      const sv = this.toVisualWorld(startPt.floor, startPt.sublayerId, startPt);
+      const sm = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 1.35, 2.2, 16),
+        new THREE.MeshStandardMaterial({ color: 0x22c55e, emissive: 0x0b3b1e, roughness: 0.3 })
+      );
+      sm.position.set(sv.x, sv.y + 1.5, sv.z);
+      this.savedRouteGroup.add(sm);
+      const asset = createCalloutPillTexture("起点");
+      this.savedRouteTextures.push(asset.tex);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: asset.tex, transparent: true, depthTest: false, depthWrite: false }));
+      sp.center.set(0.5, 0.0);
+      sp.position.set(sv.x, sv.y + 3.2, sv.z);
+      sp.renderOrder = 460;
+      sp.userData = { pxWidth: asset.pxWidth, pxHeight: asset.pxHeight, scaleBoost: 1.08 };
+      this.savedRouteLabelSprites.push(sp);
+      this.savedRouteGroup.add(sp);
+    }
+    if (endPt && this.isEndpointVisible(endPt.floor, endPt.sublayerId)) {
+      const ev = this.toVisualWorld(endPt.floor, endPt.sublayerId, endPt);
+      const em = new THREE.Mesh(
+        new THREE.CylinderGeometry(1.1, 1.35, 2.2, 16),
+        new THREE.MeshStandardMaterial({ color: 0x38bdf8, emissive: 0x0c3452, roughness: 0.3 })
+      );
+      em.position.set(ev.x, ev.y + 1.5, ev.z);
+      this.savedRouteGroup.add(em);
+      this.savedRouteRevealItems.push({ obj: em, revealMs: endPt.tMs });
+      const asset = createCalloutPillTexture("终点");
+      this.savedRouteTextures.push(asset.tex);
+      const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: asset.tex, transparent: true, depthTest: false, depthWrite: false }));
+      sp.center.set(0.5, 0.0);
+      sp.position.set(ev.x, ev.y + 3.2, ev.z);
+      sp.renderOrder = 460;
+      sp.userData = { pxWidth: asset.pxWidth, pxHeight: asset.pxHeight, scaleBoost: 1.08 };
+      this.savedRouteLabelSprites.push(sp);
+      this.savedRouteGroup.add(sp);
+      this.savedRouteRevealItems.push({ obj: sp, revealMs: endPt.tMs });
+    }
+
+    for (const stop of route.stops ?? []) {
+      const isHighlighted = this.savedRouteHighlightStopId === stop.id;
+      this.addStopMarkerVisual(
+        this.savedRouteGroup,
+        this.savedRouteTextures,
+        this.savedRouteLabelSprites,
+        stop,
+        isHighlighted,
+        this.savedRouteShowAllStopLabels || isHighlighted,
+        this.savedRouteRevealItems
+      );
+    }
+
+    for (const tr of route.transitions ?? []) {
+      const ringMat = new THREE.MeshBasicMaterial({
+        color: 0x38bdf8,
+        transparent: true,
+        opacity: 0.9,
+        side: THREE.DoubleSide,
+        depthWrite: false,
+      });
+      if (this.isEndpointVisible(tr.fromFloor, tr.fromSublayerId)) {
+        const fv = this.toVisualWorld(tr.fromFloor, tr.fromSublayerId, tr.fromPos);
+        const r1 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.9, 24), ringMat);
+        r1.rotation.x = -Math.PI / 2;
+        r1.position.set(fv.x, fv.y + 0.9, fv.z);
+        this.savedRouteGroup.add(r1);
+        this.savedRouteRevealItems.push({ obj: r1, revealMs: tr.tMs });
+      }
+      if (this.isEndpointVisible(tr.toFloor, tr.toSublayerId)) {
+        const tv = this.toVisualWorld(tr.toFloor, tr.toSublayerId, tr.toPos);
+        const r2 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.9, 24), ringMat);
+        r2.rotation.x = -Math.PI / 2;
+        r2.position.set(tv.x, tv.y + 0.9, tv.z);
+        this.savedRouteGroup.add(r2);
+        this.savedRouteRevealItems.push({ obj: r2, revealMs: tr.tMs });
+      }
+    }
+
+    this.applySavedRouteRevealVisibility();
+    this.requestRender();
+  }
+
   private rebuildRoute(): void {
     this.routeGroup.clear();
     this.routeBeads = [];
@@ -2002,6 +2490,10 @@ export class ThreeMapEngine {
   }
 
   public renderPoseState(poseState: PoseSessionState | null): void {
+    this.lastPoseState = poseState;
+    for (const t of this.poseStopTextures) t.dispose();
+    this.poseStopTextures = [];
+    this.poseStopLabelSprites = [];
     this.poseGroup.clear();
     this.posePulseRing = null;
     if (!poseState || poseState.status === "idle") {
@@ -2010,28 +2502,34 @@ export class ThreeMapEngine {
     }
 
     // 1. Persistent segmented tactical ribbon trail with two-pass X-Ray occlusion:
-    //    - Visible portion: crisp glowing cyan ribbon (LessEqualDepth)
-    //    - Occluded portion under upper decks: soft holographic sky-blue X-Ray silhouette (GreaterDepth)
+    //    - When rolling optimizer payload matches current session, render:
+    //      (a) settled history (>5s ago / >14u away): crisp bridged & smoothed cyan ribbon + stop markers
+    //      (b) live tail (last 5s / within 14u): untouched raw trail right behind the player
     const shadowCol = new THREE.Color(0x0b0e14);
     const coreTailCol = new THREE.Color(0x28c7e6);
     const coreHeadCol = new THREE.Color(0x6df6ff);
     const innerTailCol = new THREE.Color(0x9beeff);
     const innerHeadCol = new THREE.Color(0xeefdff);
+    const liveTailCol = new THREE.Color(0x7beeff);
     const xrayCol = new THREE.Color(0x52b6ff);
-    const segCount = poseState.trailSegments.length;
 
-    for (let sIdx = 0; sIdx < segCount; sIdx++) {
-      const seg = poseState.trailSegments[sIdx];
-      if (seg.length < 2) continue;
-      const isCurrentSeg = sIdx === segCount - 1;
-      const pts = seg
+    const polished =
+      this.lastPolishedTrail &&
+      (!this.lastPolishedTrail.sessionId || this.lastPolishedTrail.sessionId === poseState.sessionId)
+        ? this.lastPolishedTrail
+        : null;
+
+    const drawRibbonSeg = (
+      rawPts: Array<{ floor: 1 | 2 | 3; sublayerId: string; x: number; y: number; z: number }>,
+      segAlpha: number,
+      isRawLiveTail: boolean
+    ) => {
+      if (rawPts.length < 2) return;
+      const pts = rawPts
         .filter((p) => this.isEndpointVisible(p.floor, p.sublayerId))
         .map((p) => this.toVisualWorld(p.floor, p.sublayerId, p));
-      if (pts.length < 2) continue;
+      if (pts.length < 2) return;
 
-      const segAlpha = isCurrentSeg ? 1.0 : 0.86;
-
-      // Occluded X-Ray pass (shows trail winding underneath upper bridges/sublayers)
       const xrayTrail = this.buildTaperedTrailRibbon(
         pts,
         0.46,
@@ -2045,7 +2543,6 @@ export class ThreeMapEngine {
       );
       if (xrayTrail) this.poseGroup.add(xrayTrail);
 
-      // Visible pass (unoccluded segments)
       const bed = this.buildTaperedTrailRibbon(
         pts,
         0.78,
@@ -2061,12 +2558,12 @@ export class ThreeMapEngine {
 
       const glow = this.buildTaperedTrailRibbon(
         pts,
-        0.48,
-        0.36,
+        isRawLiveTail ? 0.36 : 0.48,
+        isRawLiveTail ? 0.28 : 0.36,
         0.62,
-        coreTailCol,
+        isRawLiveTail ? liveTailCol : coreTailCol,
         coreHeadCol,
-        0.88 * segAlpha,
+        (isRawLiveTail ? 0.72 : 0.90) * segAlpha,
         THREE.LessEqualDepth,
         26
       );
@@ -2074,8 +2571,8 @@ export class ThreeMapEngine {
 
       const core = this.buildTaperedTrailRibbon(
         pts,
-        0.22,
-        0.16,
+        isRawLiveTail ? 0.16 : 0.22,
+        isRawLiveTail ? 0.12 : 0.16,
         0.66,
         innerTailCol,
         innerHeadCol,
@@ -2084,6 +2581,66 @@ export class ThreeMapEngine {
         27
       );
       if (core) this.poseGroup.add(core);
+    };
+
+    if (polished && (polished.settledSegments.length > 0 || polished.liveSegments.length > 0)) {
+      for (const seg of polished.settledSegments) {
+        drawRibbonSeg(seg, 0.95, false);
+      }
+      let latestPolishedMs = -1;
+      for (const seg of polished.liveSegments) {
+        if (seg.length > 0) latestPolishedMs = Math.max(latestPolishedMs, seg[seg.length - 1].tMs);
+      }
+      for (const seg of polished.settledSegments) {
+        if (seg.length > 0) latestPolishedMs = Math.max(latestPolishedMs, seg[seg.length - 1].tMs);
+      }
+      const liveSegs = polished.liveSegments.map((s) => [...s]);
+      for (const rawSeg of poseState.trailSegments) {
+        const newer = rawSeg.filter((pt) => pt.tCaptureMs > latestPolishedMs);
+        if (newer.length === 0) continue;
+        const mapped = newer.map((pt) => ({
+          floor: pt.floor,
+          sublayerId: pt.sublayerId,
+          surfaceId: pt.surfaceId,
+          x: pt.x,
+          y: pt.y,
+          z: pt.z,
+          tMs: pt.tCaptureMs,
+        }));
+        const lastLive = liveSegs[liveSegs.length - 1];
+        if (
+          lastLive &&
+          lastLive.length > 0 &&
+          lastLive[lastLive.length - 1].sublayerId === mapped[0].sublayerId &&
+          Math.hypot(
+            lastLive[lastLive.length - 1].x - mapped[0].x,
+            lastLive[lastLive.length - 1].z - mapped[0].z
+          ) <= 18
+        ) {
+          lastLive.push(...mapped);
+        } else {
+          liveSegs.push(mapped);
+        }
+      }
+      for (const seg of liveSegs) {
+        drawRibbonSeg(seg, 1.0, true);
+      }
+      for (const stop of polished.stops) {
+        this.addStopMarkerVisual(
+          this.poseGroup,
+          this.poseStopTextures,
+          this.poseStopLabelSprites,
+          stop,
+          false,
+          true
+        );
+      }
+    } else {
+      const segCount = poseState.trailSegments.length;
+      for (let sIdx = 0; sIdx < segCount; sIdx++) {
+        const seg = poseState.trailSegments[sIdx];
+        drawRibbonSeg(seg, sIdx === segCount - 1 ? 1.0 : 0.86, true);
+      }
     }
 
     // 2. Active elevator transition highlight
@@ -2280,7 +2837,7 @@ export class ThreeMapEngine {
     for (const f of this.bundle.geometry.floors) {
       const fg = this.floorGroups.get(f.floor);
       if (!fg) continue;
-      fg.visible = this.activeFloor === 0 || this.activeFloor === f.floor;
+      fg.visible = this.isFloorActive(f.floor);
       if (this.activeFloor === 0) {
         if (this.options.stackOverview) {
           fg.position.set(0, (f.floor - 1) * 125, 0);
@@ -2349,14 +2906,14 @@ export class ThreeMapEngine {
 
     for (const w of this.wallMeshes) {
       const { floor, sublayerId } = w.userData as { floor: number; sublayerId: string };
-      const floorOk = this.activeFloor === 0 || this.activeFloor === floor;
+      const floorOk = this.isFloorActive(floor);
       const subOk = !this.activeSublayer || this.activeSublayer === sublayerId;
       w.visible = this.options.showWalls && floorOk && subOk;
     }
 
     for (const rm of this.redRoomMeshes) {
       const { floor, sublayerId } = rm.userData as { floor: number; sublayerId: string };
-      const floorOk = this.activeFloor === 0 || this.activeFloor === floor;
+      const floorOk = this.isFloorActive(floor);
       const subOk = !this.activeSublayer || this.activeSublayer === sublayerId;
       rm.visible = this.options.showRedRooms && floorOk && subOk;
     }
@@ -2448,9 +3005,16 @@ export class ThreeMapEngine {
     }
   }
 
+  private isFloorActive(floor: number): boolean {
+    if (this.activeFloor === 0) {
+      return this.overviewFloorFilter === null || this.overviewFloorFilter.has(floor);
+    }
+    return this.activeFloor === floor;
+  }
+
   private isEndpointVisible(floor: number, sublayerId: string): boolean {
+    if (!this.isFloorActive(floor)) return false;
     if (this.activeFloor === 0) return true;
-    if (this.activeFloor !== floor) return false;
     return !this.activeSublayer || this.activeSublayer === sublayerId;
   }
 
@@ -2465,7 +3029,7 @@ export class ThreeMapEngine {
     this.portalBadgeSprites = [];
     this.linkGroup.clear();
     this.linkPickables = [];
-    if (!this.bundle || !this.options.showLinks) return;
+    if (!this.bundle || (!this.options.showLinks && !this.options.showUnverifiedArcs)) return;
 
     // Exact ZZZ elevator style: animated black/white striped rods + clean white terminal spheres at both ends!
     const terminalBallGeo = new THREE.SphereGeometry(1.42, 18, 14);
@@ -2549,6 +3113,7 @@ export class ThreeMapEngine {
     for (const lk of this.bundle.links.links) {
       const isArc = lk.kind === "unverified_arc";
       if (isArc && !this.options.showUnverifiedArcs) continue;
+      if (!isArc && !this.options.showLinks) continue;
 
       const sVis = this.isEndpointVisible(lk.from.floor, lk.from.sublayerId);
       const eVis = this.isEndpointVisible(lk.to.floor, lk.to.sublayerId);
@@ -2845,6 +3410,9 @@ export class ThreeMapEngine {
     for (const sp of this.zoneLabelSprites) scaleScreenSprite(sp, 1.0);
     for (const sp of this.portalBadgeSprites) scaleScreenSprite(sp, 1.0);
     for (const sp of this.markerSprites) scaleScreenSprite(sp, iconZoomFactor);
+    for (const sp of this.savedRouteLabelSprites) scaleScreenSprite(sp, 1.0);
+    for (const sp of this.poseStopLabelSprites) scaleScreenSprite(sp, 1.0);
+    if (this.savedRouteCalloutSprite) scaleScreenSprite(this.savedRouteCalloutSprite, 1.0);
     if (this.selectedCalloutSprite) scaleScreenSprite(this.selectedCalloutSprite, 1.0);
   }
 
@@ -3151,8 +3719,8 @@ export class ThreeMapEngine {
         }
       }
 
-      // 1. Check links & confirmed curved arcs next
-      if (this.options.showLinks) {
+      // 1. Check links & 2F tunnels next
+      if (this.options.showLinks || this.options.showUnverifiedArcs) {
         const lHits = this.raycaster.intersectObjects(this.linkPickables, false);
         if (lHits.length > 0 && lHits[0].object.userData?.link) {
           this.callbacks.onLinkPick?.({ link: lHits[0].object.userData.link });
@@ -3216,6 +3784,21 @@ export class ThreeMapEngine {
     this.linkGroup.clear();
     this.routeGroup.clear();
     this.routeBeads = [];
+    for (const t of this.savedRouteTextures) t.dispose();
+    this.savedRouteTextures = [];
+    this.savedRouteLabelSprites = [];
+    this.savedRouteGroup.clear();
+    this.savedRouteCursor = null;
+    this.savedRouteCursorGroup.clear();
+    this.savedRouteCalloutSprite = null;
+    if (this.savedRouteCalloutTex) {
+      this.savedRouteCalloutTex.dispose();
+      this.savedRouteCalloutTex = null;
+      this.savedRouteCalloutKey = null;
+    }
+    for (const t of this.poseStopTextures) t.dispose();
+    this.poseStopTextures = [];
+    this.poseStopLabelSprites = [];
     this.poseGroup.clear();
     this.posePulseRing = null;
     this.selectionGroup.clear();

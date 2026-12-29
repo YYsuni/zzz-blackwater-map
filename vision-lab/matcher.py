@@ -332,7 +332,8 @@ def _match_single_slice(
 
     Returns (sym, fwd, rev, inlier_ratio, wx, wz, u0, v0, f_scale) or None if insufficient edges.
     """
-    f_scale = sl.pixels_per_unit / ppu
+    eff_ppu = ppu * max(1e-3, getattr(feats, "scale_factor", 1.0))
+    f_scale = sl.pixels_per_unit / eff_ppu
     tw = max(3, int(round(feats.wall_edges.shape[1] * f_scale)))
     th = max(3, int(round(feats.wall_edges.shape[0] * f_scale)))
     ws = (

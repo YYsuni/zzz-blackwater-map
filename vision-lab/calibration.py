@@ -64,14 +64,58 @@ def estimate_circle_from_client(
     client_height: int,
     anchor: MinimapAnchorConfig = DEFAULT_ANCHOR,
 ) -> CircleGeom:
-    """Project normalized anchor parameters onto a client frame of size W x H."""
+    """Project normalized anchor parameters onto a client frame of size W x H.
+
+    Unity CanvasScaler uses height H for >=16:9 (16:9 / 21:9), and scales by width
+    (ref_h = W * 9/16) for narrower aspect ratios such as 16:10 (e.g. 1920x1200, 1152x720).
+    """
     h = float(client_height)
     w = float(client_width)
+    ref_h = min(h, w * 9.0 / 16.0)
+    # In narrower-than-16:9 layouts, the top-right HUD shifts slightly down proportionally to extra vertical space
+    extra_y = max(0.0, h - ref_h) * 0.10
     return CircleGeom(
-        cx=w - anchor.right_margin_over_h * h,
-        cy=anchor.center_y_over_h * h,
-        r_outer=anchor.outer_radius_over_h * h,
+        cx=w - anchor.right_margin_over_h * ref_h,
+        cy=anchor.center_y_over_h * ref_h + extra_y,
+        r_outer=anchor.outer_radius_over_h * ref_h,
     )
+
+
+def detect_active_content_box(frame_bgr: np.ndarray, luma_thresh: int = 8) -> tuple[int, int, int, int]:
+    """Detect non-black active content rectangle (x0, y0, x1, y1) for pillarboxed/letterboxed videos.
+
+    Ignores isolated bright corner watermarks by requiring >= 15% of a column/row to be non-black.
+    """
+    h, w = frame_bgr.shape[:2]
+    gray = cv2.cvtColor(frame_bgr, cv2.COLOR_BGR2GRAY)
+    col_frac = (gray > luma_thresh).mean(axis=0)
+    row_frac = (gray > luma_thresh).mean(axis=1)
+    xs = np.where(col_frac >= 0.15)[0]
+    ys = np.where(row_frac >= 0.15)[0]
+    if len(xs) < w // 2 or len(ys) < h // 2:
+        return 0, 0, w, h
+    x0, x1 = int(xs[0]), int(xs[-1]) + 1
+    y0, y1 = int(ys[0]), int(ys[-1]) + 1
+    # Snap tiny 1-2px margins back to full frame
+    if x0 <= 2:
+        x0 = 0
+    if w - x1 <= 2:
+        x1 = w
+    if y0 <= 2:
+        y0 = 0
+    if h - y1 <= 2:
+        y1 = h
+    return x0, y0, x1, y1
+
+
+def estimate_circle_from_frame(
+    frame_bgr: np.ndarray,
+    anchor: MinimapAnchorConfig = DEFAULT_ANCHOR,
+) -> CircleGeom:
+    """Estimate minimap circle from a raw video frame, automatically accounting for pillarbox black bars."""
+    x0, y0, x1, y1 = detect_active_content_box(frame_bgr)
+    g = estimate_circle_from_client(x1 - x0, y1 - y0, anchor)
+    return CircleGeom(cx=g.cx + x0, cy=g.cy + y0, r_outer=g.r_outer)
 
 
 def fit_outer_ring(
@@ -162,8 +206,8 @@ def _measure_m_badge(frame_bgr: np.ndarray, geom: CircleGeom, anchor: MinimapAnc
     rr = np.hypot(xx - pw / 2.0, yy - ph / 2.0)
 
     inner = rr <= br * 0.85
-    dark_bg = (hsv[:, :, 2] <= 55) & (hsv[:, :, 1] <= 80) & inner
-    white_glyph = (hsv[:, :, 2] >= 200) & (hsv[:, :, 1] <= 45) & (rr <= br * 0.60)
+    dark_bg = (hsv[:, :, 2] <= 72) & (hsv[:, :, 1] <= 95) & inner
+    white_glyph = (hsv[:, :, 2] >= 185) & (hsv[:, :, 1] <= 60) & (rr <= br * 0.62)
 
     dark_ratio = float(dark_bg.sum()) / max(1.0, float(inner.sum()))
     glyph_ratio = float(white_glyph.sum()) / max(1.0, float((rr <= br * 0.60).sum()))

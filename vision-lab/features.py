@@ -31,6 +31,7 @@ class MinimapFeatures:
     yaw_deg: float | None
     view_yaw_deg: float | None
     view_fov_deg: float | None
+    scale_factor: float = 1.0  # crop_px / original_frame_px when canonicalized to r_outer ~= 100px
 
 
 def _normalize_deg(deg: float) -> float:
@@ -212,6 +213,24 @@ def extract_minimap_features(
 
     lcx = geom.cx - x1
     lcy = geom.cy - y1
+    scale_factor = 1.0
+
+    # Canonicalize crop scale to r_outer ~= 100px so morphological kernels, high-pass ridge sigma,
+    # and Chamfer inlier tolerances behave identically across 720p, 1080p, 1440p, and 4K inputs.
+    if r_outer < 88.0 or r_outer > 112.0:
+        target_scale = 100.0 / max(20.0, r_outer)
+        nw = max(80, int(round(crop.shape[1] * target_scale)))
+        nh = max(80, int(round(crop.shape[0] * target_scale)))
+        sx = nw / float(crop.shape[1])
+        sy = nh / float(crop.shape[0])
+        interp = cv2.INTER_CUBIC if target_scale > 1.0 else cv2.INTER_AREA
+        crop = cv2.resize(crop, (nw, nh), interpolation=interp)
+        scale_factor = 0.5 * (sx + sy)
+        lcx *= sx
+        lcy *= sy
+        r_outer *= scale_factor
+        r_inner = r_outer * 0.94
+
     ch, cw = crop.shape[:2]
     yy, xx = np.ogrid[:ch, :cw]
     rr = np.hypot(xx - lcx, yy - lcy)
@@ -238,23 +257,44 @@ def extract_minimap_features(
     purple_ui = (h_ch >= 126) & (h_ch <= 162) & (s_ch >= 75) & (v_ch >= 90)
     white_ui = (s_ch <= 38) & (v_ch >= 182)
 
-    # Red rooms are real walkable geometry rendered with bright red outlines
-    is_red = (h_ch <= 10) | (h_ch >= 168)
-    red_border = is_red & (s_ch >= 140) & (v_ch >= 140)
+    # Real minimap walls always sit directly adjacent to the dark translucent walkable interior.
+    # Requiring proximity to dark floor rejects 3D scene edges and solid red-alert background walls.
+    dark_floor = (gray <= 88) & interior
+    near_dark = cv2.dilate(dark_floor.astype(np.uint8), np.ones((9, 9), dtype=np.uint8)).astype(bool)
 
-    # Grey walkable wall borders: neutral low-saturation high-pass ridge.
-    # Also tolerate mild cool-blue sky bleed (h 95..125, s <= 98) and translucent warm view-cone tint
-    # (h 14..38, s <= 130, v <= 178) through the minimap.
     sigma = max(1.4, r_outer * 0.020)
     ksize = max(5, int(round(sigma * 4.5)) | 1)
     blur = cv2.GaussianBlur(gray, (ksize, ksize), sigma)
     highpass = gray.astype(np.float32) - blur.astype(np.float32)
+    blur_fine = cv2.GaussianBlur(gray, (5, 5), 1.2)
+    hp_fine = gray.astype(np.float32) - blur_fine.astype(np.float32)
+
+    # Red rooms are real walkable geometry rendered with thin bright-red outlines.
+    # Filter on high-pass redness (R - max(G, B)) + dark-floor adjacency so full-screen red alert
+    # lighting bleeding through the translucent minimap or solid red icons never flood wall_edges.
+    b_f = crop[:, :, 0].astype(np.float32)
+    g_f = crop[:, :, 1].astype(np.float32)
+    r_f = crop[:, :, 2].astype(np.float32)
+    redness = np.maximum(0.0, r_f - np.maximum(g_f, b_f))
+    red_hp = redness - cv2.GaussianBlur(redness, (ksize, ksize), sigma)
+    is_red = (h_ch <= 10) | (h_ch >= 168)
+    red_border = is_red & (s_ch >= 135) & (v_ch >= 120) & (red_hp >= 18.0) & near_dark
+
+    # Grey walkable wall borders: thin bright luminance ridge next to dark walkable floor.
+    # Tolerate warm-brown, red-alert, cool-blue, and translucent yellow-cone bleed through the minimap
+    # (dynamic UI icons are already masked in `excl`).
     neutral_or_tinted_grey = (
-        (s_ch <= 52)
-        | ((h_ch >= 95) & (h_ch <= 125) & (s_ch <= 98))
+        (s_ch <= 115)
+        | (((h_ch <= 14) | (h_ch >= 165)) & (s_ch <= 155))
         | ((h_ch >= 14) & (h_ch <= 38) & (s_ch <= 130) & (v_ch <= 178))
     )
-    grey_border = neutral_or_tinted_grey & (gray >= 82) & (gray <= 205) & (highpass >= 18.0)
+    grey_border = (
+        neutral_or_tinted_grey
+        & near_dark
+        & (gray >= 72)
+        & (gray <= 215)
+        & ((highpass >= 11.5) | ((highpass >= 7.5) & (hp_fine >= 6.5)))
+    )
 
     dil5 = np.ones((5, 5), dtype=np.uint8)
     dil7 = np.ones((7, 7), dtype=np.uint8)
@@ -291,4 +331,5 @@ def extract_minimap_features(
         yaw_deg=yaw_deg,
         view_yaw_deg=view_yaw_deg,
         view_fov_deg=view_fov_deg,
+        scale_factor=float(scale_factor),
     )

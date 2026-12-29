@@ -26,6 +26,7 @@ from calibration import (
     CircleGeom,
     detect_minimap_presence,
     estimate_circle_from_client,
+    estimate_circle_from_frame,
     fit_outer_ring,
 )
 from features import MinimapFeatures, extract_minimap_features
@@ -187,6 +188,11 @@ def main() -> None:
         min_step_ms = 1000.0 / max(0.5, args.sample_fps)
         next_t_ms = 0.0
         base_geom: CircleGeom | None = None
+        manual_geom = args.cx is not None and args.cy is not None and args.r_outer is not None
+        if manual_geom:
+            base_geom = CircleGeom(args.cx, args.cy, args.r_outer)
+        calib_samples: list[tuple[float, float, float]] = []
+        calib_locked = manual_geom
         last_overlay_ms = -1000.0
         decoded = 0
         processed = 0
@@ -204,13 +210,20 @@ def main() -> None:
             top = args.client_top_crop
             side = args.client_side_crop
             frame = raw[top : raw.shape[0] - side if side else raw.shape[0], side : raw.shape[1] - side if side else raw.shape[1]]
-            if base_geom is None:
-                if args.cx is not None and args.cy is not None and args.r_outer is not None:
-                    base_geom = CircleGeom(args.cx, args.cy, args.r_outer)
+            if base_geom is None or not calib_locked:
+                guess = estimate_circle_from_frame(frame, DEFAULT_ANCHOR)
+                refined, err, inliers = fit_outer_ring(frame, guess)
+                pres_try = detect_minimap_presence(frame, refined)
+                if pres_try.present and inliers >= 24 and err <= 1.1:
+                    calib_samples.append((refined.cx, refined.cy, refined.r_outer))
+                    base_geom = refined
+                    if len(calib_samples) >= 3:
+                        med = np.median(np.asarray(calib_samples, dtype=np.float64), axis=0)
+                        base_geom = CircleGeom(float(med[0]), float(med[1]), float(med[2]))
+                        calib_locked = True
+                        print(f"[calib] client={frame.shape[1]}x{frame.shape[0]} locked=({base_geom.cx:.2f},{base_geom.cy:.2f},r={base_geom.r_outer:.2f}) err={err:.2f}px n={inliers}")
                 else:
-                    guess = estimate_circle_from_client(frame.shape[1], frame.shape[0], DEFAULT_ANCHOR)
-                    base_geom, err, inliers = fit_outer_ring(frame, guess)
-                    print(f"[calib] client={frame.shape[1]}x{frame.shape[0]} fitted=({base_geom.cx:.2f},{base_geom.cy:.2f},r={base_geom.r_outer:.2f}) err={err:.2f}px n={inliers}")
+                    base_geom = guess
 
             ev, cand, feats, dt_ms = _process_frame(frame, int(round(t_ms)), base_geom, index, tracker, auto_refine_ring=False)
             events.append(ev)

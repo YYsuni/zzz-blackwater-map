@@ -19,6 +19,7 @@ import asyncio
 import json
 import math
 import os
+import re
 import subprocess
 import tempfile
 import threading
@@ -32,23 +33,26 @@ import cv2
 import numpy as np
 from aiohttp import WSMsgType, web
 
-from calibration import CircleGeom, detect_minimap_presence, fit_outer_ring
+from calibration import DEFAULT_ANCHOR, CircleGeom, detect_minimap_presence, estimate_circle_from_frame, fit_outer_ring
 from features import MinimapFeatures, extract_minimap_features
 from matcher import MapWorldIndex, MatchCandidate
+from route_optimizer import RouteOptimizer
 from tracker import PoseTracker
 from win_capture import MinimapRoiCapturer, ensure_dpi_awareness, list_candidate_windows
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
 WEB_DIST_DIR = REPO_ROOT / "apps" / "web" / "dist"
+ROUTES_PUBLIC_DIR = REPO_ROOT / "apps" / "web" / "public" / "routes"
 
 
 @dataclass
 class LiveConfig:
     target: str = "auto"  # "auto" | "<hwnd>" | "monitor:<idx>"
     fps: float = 12.0
-    running: bool = True
+    running: bool = False  # Explicit user start required by default
     preview_enabled: bool = False
     video_path: Path | None = None
+    video_loop: bool = False  # Single-pass playback by default
     video_cx: float | None = None
     video_cy: float | None = None
     video_r: float | None = None
@@ -58,12 +62,17 @@ class LiveConfig:
 @dataclass
 class LiveRuntimeState:
     session_id: str
-    running: bool = True
+    running: bool = False
+    run_active: bool = False
+    run_finished: bool = False
+    run_point_count: int = 0
+    run_stop_count: int = 0
+    run_elapsed_sec: float = 0.0
     target: str = "auto"
     fps: float = 12.0
     preview_enabled: bool = False
-    capture_state: str = "starting"
-    capture_message: str = "初始化中..."
+    capture_state: str = "idle"
+    capture_message: str = "待机中（点击「开始记录」启动本局定位）"
     window_title: str = ""
     client_size: tuple[int, int] = (0, 0)
     calibrated: bool = False
@@ -133,6 +142,7 @@ class LiveLocalizationEngine:
         self.map_version = map_version
         self.cfg = cfg
         self.index = MapWorldIndex(REPO_ROOT, map_version=map_version)
+        self.optimizer = RouteOptimizer(self.index)
         self._lock = threading.Lock()
         self._stop_event = threading.Event()
         self._thread: threading.Thread | None = None
@@ -146,17 +156,31 @@ class LiveLocalizationEngine:
             session_id=session_id,
             source="replay" if cfg.video_path else "vision",
         )
+        init_msg = (
+            f"视频就绪（{cfg.video_path.name}），点击「开始记录」单次播放并生成路线"
+            if cfg.video_path
+            else "待机中（点击「开始记录」启动本局定位）"
+        )
         self.state = LiveRuntimeState(
             session_id=session_id,
             running=cfg.running,
+            run_active=cfg.running,
             target=cfg.target,
             fps=cfg.fps,
             preview_enabled=cfg.preview_enabled,
+            capture_state="starting" if cfg.running else "idle",
+            capture_message="初始化中..." if cfg.running else init_msg,
+            window_title=cfg.video_path.name if cfg.video_path else "",
         )
         self._last_client_key: tuple[int, int, int] | None = None
+        self._video_locked_geom: CircleGeom | None = None
         self._recalibrate_flag = False
         self._relocalize_flag = False
         self._reset_session_flag = False
+        self._rewind_video_flag = False
+        self._run_events: list[dict[str, Any]] = []
+        self._last_polished: dict[str, Any] | None = None
+        self._last_draft_route: dict[str, Any] | None = None
         self._monitors_cache: list[dict[str, Any]] = []
         self._topmost_callback: Callable[[bool], None] | None = None
         self._mini_mode_callback: Callable[[bool, int, int], None] | None = None
@@ -351,10 +375,16 @@ class LiveLocalizationEngine:
                 "sessionId": st.session_id,
                 "mapVersion": self.map_version,
                 "running": st.running,
+                "runActive": st.run_active,
+                "runFinished": st.run_finished,
+                "runPointCount": st.run_point_count,
+                "runStopCount": st.run_stop_count,
+                "runElapsedSec": round(st.run_elapsed_sec, 1),
                 "target": st.target,
                 "fps": st.fps,
                 "previewEnabled": st.preview_enabled,
                 "videoMode": self.cfg.video_path is not None,
+                "videoName": self.cfg.video_path.name if self.cfg.video_path else "",
                 "captureState": st.capture_state,
                 "captureMessage": st.capture_message,
                 "windowTitle": st.window_title,
@@ -385,15 +415,82 @@ class LiveLocalizationEngine:
             mons = list(self._monitors_cache)
         return {"windows": wins, "monitors": mons}
 
-    def apply_control(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+    def get_last_polished(self) -> dict[str, Any] | None:
         with self._lock:
-            if action == "start":
+            return self._last_polished
+
+    def get_last_draft_route(self) -> dict[str, Any] | None:
+        with self._lock:
+            return self._last_draft_route
+
+    def _build_draft_route(self, title_hint: str = "", desc_hint: str = "") -> dict[str, Any] | None:
+        with self._lock:
+            evs = list(self._run_events)
+            vpath = self.cfg.video_path
+        if not any(e.get("status") == "tracking" for e in evs):
+            return None
+        default_title = (
+            vpath.stem if vpath is not None else time.strftime("黑水基地跑图路线 %m-%d %H:%M", time.localtime())
+        )
+        title = title_hint.strip() or default_title
+        draft = self.optimizer.build_saved_route_doc(
+            evs,
+            title=title,
+            description=desc_hint,
+            source_label=f"video:{vpath.name}" if vpath is not None else "live",
+        )
+        if not draft["description"]:
+            st = draft["stats"]
+            floors_str = " / ".join(f"{f}F" for f in st.get("floors", [])) or "1F"
+            draft["description"] = f"{floors_str} 路线"
+        with self._lock:
+            self._last_draft_route = draft
+        return draft
+
+    def apply_control(self, action: str, payload: dict[str, Any]) -> dict[str, Any]:
+        finish_reason: str | None = None
+        with self._lock:
+            if action in ("start", "start_run"):
+                is_new_run = (action == "start_run") or (not self.state.run_active) or self.state.run_finished
+                if is_new_run:
+                    self._reset_session_flag = True
+                    self._rewind_video_flag = True
+                    self._run_events.clear()
+                    self._last_polished = None
+                    self._last_draft_route = None
+                    self.state.run_point_count = 0
+                    self.state.run_stop_count = 0
+                    self.state.run_elapsed_sec = 0.0
+                    self.state.run_finished = False
                 self.state.running = True
-                self.state.capture_message = "正在等待画面..."
-            elif action == "stop":
+                self.state.run_active = True
+                self.state.capture_state = "starting"
+                self.state.capture_message = "正在记录本局路线..."
+            elif action == "pause":
                 self.state.running = False
                 self.state.capture_state = "paused"
-                self.state.capture_message = "已暂停实时追踪"
+                self.state.capture_message = "已暂停（当前路线进度已保留）"
+            elif action in ("stop", "finish_run"):
+                self.state.running = False
+                self.state.run_active = False
+                self.state.run_finished = True
+                self.state.capture_state = "finished"
+                self.state.capture_message = "本局记录已结束，可保存为可回顾路线"
+                finish_reason = "user_stop"
+            elif action == "discard_run":
+                self.state.running = False
+                self.state.run_active = False
+                self.state.run_finished = False
+                self._run_events.clear()
+                self._last_polished = None
+                self._last_draft_route = None
+                self.state.run_point_count = 0
+                self.state.run_stop_count = 0
+                self.state.run_elapsed_sec = 0.0
+                self._reset_session_flag = True
+                self._rewind_video_flag = True
+                self.state.capture_state = "idle"
+                self.state.capture_message = "已清空本次路线，待机中"
             elif action == "select_window":
                 target = str(payload.get("target", "auto"))
                 self.state.target = target
@@ -434,7 +531,21 @@ class LiveLocalizationEngine:
                         pass
             elif action == "new_session":
                 self._reset_session_flag = True
+                self._run_events.clear()
+                self._last_polished = None
+                self._last_draft_route = None
         status = self.get_status_dict()
+        if finish_reason is not None:
+            draft = self._build_draft_route()
+            self._broadcast_json(
+                {
+                    "type": "run_finished",
+                    "reason": finish_reason,
+                    "draftRoute": draft,
+                    "status": status,
+                }
+            )
+            return {**status, "draftRoute": draft}
         self._broadcast_json({"type": "status", "status": status})
         return status
 
@@ -496,6 +607,7 @@ class LiveLocalizationEngine:
         last_tick = time.perf_counter()
         last_status_push = 0.0
         last_preview_ts = 0.0
+        last_polish_ts = 0.0
         ema_fps = 0.0
         video_next_t_ms = 0.0
 
@@ -510,13 +622,16 @@ class LiveLocalizationEngine:
                     do_recalib = self._recalibrate_flag
                     do_reloc = self._relocalize_flag
                     do_reset = self._reset_session_flag
+                    do_rewind = self._rewind_video_flag
                     self._recalibrate_flag = False
                     self._relocalize_flag = False
                     self._reset_session_flag = False
+                    self._rewind_video_flag = False
 
                     if do_reset:
                         self._reset_tracker_locked()
                         session_start = time.perf_counter()
+                        last_polish_ts = 0.0
                         self.state.calibrated = False
                         self.state.ring_offset = (0.0, 0.0, 0.0)
                         self.state.calib_samples.clear()
@@ -530,6 +645,10 @@ class LiveLocalizationEngine:
                         self.state.calibrated = False
                         self.state.ring_offset = (0.0, 0.0, 0.0)
                         self.state.calib_samples.clear()
+                        self._video_locked_geom = None
+                if do_rewind and video_cap is not None:
+                    video_cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                    video_next_t_ms = 0.0
 
                 period = 1.0 / max(4.0, target_fps)
                 if not running:
@@ -544,32 +663,55 @@ class LiveLocalizationEngine:
                 t_capture_ms = int(round((time.perf_counter() - session_start) * 1000.0))
 
                 if video_cap is not None:
-                    # Replay test mode (loops cleanly with new sessionId)
                     ok_v, raw_v = video_cap.read()
                     if not ok_v:
-                        video_cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
-                        video_next_t_ms = 0.0
+                        if self.cfg.video_loop:
+                            video_cap.set(cv2.CAP_PROP_POS_FRAMES, 0)
+                            video_next_t_ms = 0.0
+                            with self._lock:
+                                self._reset_tracker_locked()
+                                self._run_events.clear()
+                            session_start = time.perf_counter()
+                            self._broadcast_json({"type": "status", "status": self.get_status_dict()})
+                            continue
+                        # Single-pass playback finished: finalize route and prompt user to save
                         with self._lock:
-                            self._reset_tracker_locked()
-                        session_start = time.perf_counter()
-                        self._broadcast_json({"type": "status", "status": self.get_status_dict()})
+                            self.state.running = False
+                            self.state.run_active = False
+                            self.state.run_finished = True
+                            self.state.capture_state = "finished"
+                            self.state.capture_message = "视频播放完成，已生成路线草稿，请确认是否保存"
+                        draft = self._build_draft_route()
+                        self._broadcast_json(
+                            {
+                                "type": "run_finished",
+                                "reason": "video_eof",
+                                "draftRoute": draft,
+                                "status": self.get_status_dict(),
+                            }
+                        )
                         continue
                     v_ms = float(video_cap.get(cv2.CAP_PROP_POS_MSEC))
                     if v_ms + 1e-3 < video_next_t_ms:
                         continue
                     video_next_t_ms = v_ms + period * 1000.0
                     frame_bgr = raw_v
-                    if self.cfg.video_cx and self.cfg.video_cy and self.cfg.video_r:
+                    manual_video_geom = bool(self.cfg.video_cx and self.cfg.video_cy and self.cfg.video_r)
+                    if manual_video_geom:
                         geom = CircleGeom(self.cfg.video_cx, self.cfg.video_cy, self.cfg.video_r)
+                    elif self._video_locked_geom is not None:
+                        geom = self._video_locked_geom
                     else:
-                        geom = CircleGeom(raw_v.shape[1] * 0.5, raw_v.shape[0] * 0.5, raw_v.shape[0] * 0.16)
+                        base_v = estimate_circle_from_frame(raw_v, DEFAULT_ANCHOR)
+                        geom = base_v
                     t_capture_ms = int(round(v_ms))
                     with self._lock:
                         self.state.capture_state = "ok"
                         self.state.capture_message = f"离线录屏演示 ({self.cfg.video_path.name})"
                         self.state.window_title = self.cfg.video_path.name
                         self.state.client_size = (raw_v.shape[1], raw_v.shape[0])
-                        self.state.calibrated = True
+                        if manual_video_geom:
+                            self.state.calibrated = True
                 else:
                     assert capturer is not None
                     cap_res = capturer.grab_minimap_roi(target)
@@ -610,25 +752,34 @@ class LiveLocalizationEngine:
                 feats: MinimapFeatures | None = None
 
                 if presence.present:
-                    # One-time subpixel outer-ring lock per window size (averages 3 clean fits)
+                    # One-time subpixel outer-ring lock per window/video size (averages 3 clean fits)
                     need_cal = False
                     with self._lock:
-                        need_cal = (not self.state.calibrated) and (video_cap is None)
+                        need_cal = not self.state.calibrated
                     if need_cal:
                         refined, fit_err, inliers = fit_outer_ring(frame_bgr, geom)
                         if inliers >= 24 and fit_err <= 1.1:
                             with self._lock:
-                                cur_dx, cur_dy, cur_dr = self.state.ring_offset
-                                ndx = cur_dx + (refined.cx - geom.cx)
-                                ndy = cur_dy + (refined.cy - geom.cy)
-                                ndr = cur_dr + (refined.r_outer - geom.r_outer)
-                                self.state.calib_samples.append((ndx, ndy, ndr))
-                                self.state.ring_err_px = fit_err
-                                if len(self.state.calib_samples) >= 3:
-                                    arr = np.asarray(self.state.calib_samples, dtype=np.float64)
-                                    med = np.median(arr, axis=0)
-                                    self.state.ring_offset = (float(med[0]), float(med[1]), float(med[2]))
-                                    self.state.calibrated = True
+                                if video_cap is not None:
+                                    self.state.calib_samples.append((refined.cx, refined.cy, refined.r_outer))
+                                    self.state.ring_err_px = fit_err
+                                    if len(self.state.calib_samples) >= 3:
+                                        arr = np.asarray(self.state.calib_samples, dtype=np.float64)
+                                        med = np.median(arr, axis=0)
+                                        self._video_locked_geom = CircleGeom(float(med[0]), float(med[1]), float(med[2]))
+                                        self.state.calibrated = True
+                                else:
+                                    cur_dx, cur_dy, cur_dr = self.state.ring_offset
+                                    ndx = cur_dx + (refined.cx - geom.cx)
+                                    ndy = cur_dy + (refined.cy - geom.cy)
+                                    ndr = cur_dr + (refined.r_outer - geom.r_outer)
+                                    self.state.calib_samples.append((ndx, ndy, ndr))
+                                    self.state.ring_err_px = fit_err
+                                    if len(self.state.calib_samples) >= 3:
+                                        arr = np.asarray(self.state.calib_samples, dtype=np.float64)
+                                        med = np.median(arr, axis=0)
+                                        self.state.ring_offset = (float(med[0]), float(med[1]), float(med[2]))
+                                        self.state.calibrated = True
                             geom = refined
 
                     feats = extract_minimap_features(frame_bgr, geom, include_headings=True)
@@ -652,6 +803,10 @@ class LiveLocalizationEngine:
                     self.state.effective_fps = ema_fps
                     self.state.last_sym_chamfer = None if cand is None else cand.sym_chamfer
                     self.state.last_event = ev
+                    self._run_events.append(ev)
+                    if ev["status"] == "tracking":
+                        self.state.run_point_count += 1
+                    self.state.run_elapsed_sec = t_capture_ms / 1000.0
                     if preview_bytes is not None:
                         self.state.last_preview_jpeg = preview_bytes
                     elif not presence.present and preview_on:
@@ -667,6 +822,25 @@ class LiveLocalizationEngine:
                     }
                 )
                 last_status_push = now
+
+                # Periodically polish ONLY the settled history (>5s ago, or >14u away if stationary)
+                if now - last_polish_ts >= 1.5:
+                    with self._lock:
+                        ev_snap = list(self._run_events)
+                        sid_snap = self.state.session_id
+                    if len(ev_snap) >= 8:
+                        polished = self.optimizer.optimize_events(
+                            ev_snap,
+                            mode="rolling",
+                            settle_sec=5.0,
+                            settle_dist=14.0,
+                        )
+                        polished["sessionId"] = sid_snap
+                        with self._lock:
+                            self._last_polished = polished
+                            self.state.run_stop_count = len(polished["stops"])
+                        self._broadcast_json({"type": "trail_polished", "polished": polished})
+                    last_polish_ts = now
 
                 elapsed = time.perf_counter() - loop_t0
                 sleep_s = period - elapsed
@@ -702,6 +876,8 @@ def create_app(engine: LiveLocalizationEngine, dist_dir: Path) -> web.Applicatio
                         "type": "hello",
                         "status": engine.get_status_dict(),
                         "lastEvent": engine.get_last_event(),
+                        "polished": engine.get_last_polished(),
+                        "draftRoute": engine.get_last_draft_route(),
                     },
                     ensure_ascii=False,
                 )
@@ -757,11 +933,101 @@ def create_app(engine: LiveLocalizationEngine, dist_dir: Path) -> web.Applicatio
             )
         return web.FileResponse(index_html, headers={"Cache-Control": "no-cache"})
 
+    def _route_dirs() -> list[Path]:
+        dirs = [ROUTES_PUBLIC_DIR]
+        dist_routes = dist_dir / "routes"
+        if dist_dir.exists() and dist_routes != ROUTES_PUBLIC_DIR:
+            dirs.append(dist_routes)
+        return dirs
+
+    def _safe_route_id(raw_id: str) -> str:
+        clean = re.sub(r"[^a-zA-Z0-9_-]", "", raw_id)[:64]
+        return clean or f"route-{int(time.time())}"
+
+    def _rebuild_routes_index(base_dir: Path) -> list[dict[str, Any]]:
+        base_dir.mkdir(parents=True, exist_ok=True)
+        items: list[dict[str, Any]] = []
+        for f in sorted(base_dir.glob("*.json"), key=lambda p: p.stat().st_mtime, reverse=True):
+            if f.name == "index.json":
+                continue
+            try:
+                doc = json.loads(f.read_text(encoding="utf-8"))
+                items.append(
+                    {
+                        "id": doc.get("id", f.stem),
+                        "title": doc.get("title", f.stem),
+                        "description": doc.get("description", ""),
+                        "source": doc.get("source", "live"),
+                        "createdAt": doc.get("createdAt", ""),
+                        "stats": doc.get("stats", {}),
+                    }
+                )
+            except Exception:
+                continue
+        (base_dir / "index.json").write_text(
+            json.dumps({"schemaVersion": "1.0.0", "routes": items}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
+        )
+        return items
+
+    async def handle_list_routes(_request: web.Request) -> web.Response:
+        items = _rebuild_routes_index(ROUTES_PUBLIC_DIR)
+        return web.json_response({"routes": items})
+
+    async def handle_get_route(request: web.Request) -> web.Response:
+        rid = _safe_route_id(request.match_info["route_id"])
+        p = ROUTES_PUBLIC_DIR / f"{rid}.json"
+        if not p.exists():
+            return web.json_response({"error": "route_not_found"}, status=404)
+        return web.json_response(json.loads(p.read_text(encoding="utf-8")))
+
+    async def handle_save_route(request: web.Request) -> web.Response:
+        try:
+            body = await request.json()
+        except Exception:
+            return web.json_response({"error": "invalid json"}, status=400)
+        route_doc = body.get("route")
+        title = str(body.get("title", "")).strip()
+        description = str(body.get("description", "")).strip()
+        if route_doc is None:
+            route_doc = engine.get_last_draft_route() or engine._build_draft_route(title, description)
+        if not route_doc:
+            return web.json_response({"error": "no_route_data"}, status=400)
+        rid = _safe_route_id(str(body.get("id") or route_doc.get("id") or f"route-{int(time.time())}"))
+        route_doc = dict(route_doc)
+        route_doc["id"] = rid
+        if title:
+            route_doc["title"] = title
+        if description or "description" not in route_doc:
+            route_doc["description"] = description
+        payload_text = json.dumps(route_doc, ensure_ascii=False, indent=2) + "\n"
+        for d in _route_dirs():
+            d.mkdir(parents=True, exist_ok=True)
+            (d / f"{rid}.json").write_text(payload_text, encoding="utf-8")
+            _rebuild_routes_index(d)
+        return web.json_response({"ok": True, "route": route_doc})
+
+    async def handle_delete_route(request: web.Request) -> web.Response:
+        rid = _safe_route_id(request.match_info["route_id"])
+        deleted = False
+        for d in _route_dirs():
+            p = d / f"{rid}.json"
+            if p.exists():
+                p.unlink()
+                deleted = True
+            if d.exists():
+                _rebuild_routes_index(d)
+        return web.json_response({"ok": deleted, "id": rid})
+
     app.router.add_get("/ws", handle_ws)
     app.router.add_get("/api/status", handle_status)
     app.router.add_get("/api/windows", handle_windows)
     app.router.add_post("/api/control", handle_control)
     app.router.add_get("/api/debug-roi.jpg", handle_preview)
+    app.router.add_get("/api/routes", handle_list_routes)
+    app.router.add_get("/api/routes/{route_id}", handle_get_route)
+    app.router.add_post("/api/routes", handle_save_route)
+    app.router.add_delete("/api/routes/{route_id}", handle_delete_route)
     app.router.add_get("/", handle_index)
     if dist_dir.exists():
         app.router.add_static("/", dist_dir, show_index=False)
@@ -838,7 +1104,8 @@ def main() -> None:
     parser.add_argument("--map-version", default="v1.0.0")
     parser.add_argument("--fps", type=float, default=12.0)
     parser.add_argument("--target", default="auto", help="'auto', window hwnd, or 'monitor:1'")
-    parser.add_argument("--paused", action="store_true", help="Start paused until clicked in UI")
+    parser.add_argument("--paused", action="store_true", help="(Default) Start paused until user clicks Start in UI")
+    parser.add_argument("--autostart", action="store_true", help="Start tracking immediately on launch without waiting for Start click")
     parser.add_argument(
         "--window-mode",
         choices=("app", "browser", "none"),
@@ -854,7 +1121,8 @@ def main() -> None:
     parser.add_argument("--dev-url", default=None, help="Optional Vite dev server URL for instant HMR (e.g. http://127.0.0.1:5173/)")
     parser.add_argument("--log-dir", type=Path, default=None, help="Optional local telemetry & minimap-ROI-only snapshot log directory")
     # Optional offline demo video replay over live WebSocket
-    parser.add_argument("--video", type=Path, default=None, help="Loop a local video file over live WebSocket for testing")
+    parser.add_argument("--video", type=Path, default=None, help="Play a local video file once over live WebSocket when started")
+    parser.add_argument("--loop", action="store_true", help="Loop --video playback continuously instead of stopping once at EOF")
     parser.add_argument("--video-cx", type=float, default=None)
     parser.add_argument("--video-cy", type=float, default=None)
     parser.add_argument("--video-r", type=float, default=None)
@@ -867,9 +1135,10 @@ def main() -> None:
     cfg = LiveConfig(
         target=args.target,
         fps=args.fps,
-        running=not args.paused,
+        running=bool(args.autostart and not args.paused),
         preview_enabled=False,
         video_path=args.video,
+        video_loop=bool(args.loop),
         video_cx=args.video_cx,
         video_cy=args.video_cy,
         video_r=args.video_r,

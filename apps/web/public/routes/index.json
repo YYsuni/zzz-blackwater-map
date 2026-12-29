@@ -1,0 +1,23 @@
+{
+  "schemaVersion": "1.0.0",
+  "routes": [
+    {
+      "id": "blackwater-fixed-beginner",
+      "title": "黑水基地固定路线（萌新速通）",
+      "description": "1F 拉闸 → 2F 搜刮 → 1F 全清 → 2F 撤离",
+      "source": "curated",
+      "createdAt": "2026-12-29T08:33:15Z",
+      "stats": {
+        "rawPoints": 1894,
+        "settledPoints": 627,
+        "durationSec": 668.0,
+        "floors": [
+          1,
+          2
+        ],
+        "stopCount": 19,
+        "transitionCount": 12
+      }
+    }
+  ]
+}

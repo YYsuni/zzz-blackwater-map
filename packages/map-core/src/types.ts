@@ -303,3 +303,98 @@ export interface ShareViewState {
   to?: string;
   filters?: string[];
 }
+
+export interface RouteTrackPoint {
+  floor: 1 | 2 | 3;
+  sublayerId: string;
+  surfaceId: string;
+  x: number;
+  y: number;
+  z: number;
+  tMs: number;
+}
+
+export interface RouteStopMarker {
+  id: string;
+  kind: "loot" | "interact" | "stay" | "combat";
+  label: string;
+  detail?: string;
+  floor: 1 | 2 | 3;
+  sublayerId: string;
+  surfaceId: string;
+  x: number;
+  y: number;
+  z: number;
+  startMs: number;
+  endMs: number;
+  durationSec: number;
+  pathLength: number;
+  radius: number;
+}
+
+export interface RouteTransitionStep {
+  linkId: string;
+  name: string;
+  kind: string;
+  fromFloor: 1 | 2 | 3;
+  fromSublayerId: string;
+  fromPos: Vec3;
+  toFloor: 1 | 2 | 3;
+  toSublayerId: string;
+  toPos: Vec3;
+  tMs: number;
+}
+
+export interface RouteTimelineEntry {
+  kind: "start" | "end" | "loot" | "interact" | "stay" | "combat" | "transition";
+  id?: string;
+  linkId?: string;
+  label: string;
+  floor: 1 | 2 | 3;
+  sublayerId: string;
+  toFloor?: 1 | 2 | 3;
+  toSublayerId?: string;
+  x: number;
+  y: number;
+  z: number;
+  tMs: number;
+  durationSec?: number;
+}
+
+export interface RouteStats {
+  rawPoints: number;
+  settledPoints: number;
+  durationSec: number;
+  floors: number[];
+  stopCount: number;
+  transitionCount: number;
+}
+
+export interface PolishedTrailPayload {
+  sessionId?: string;
+  mode: "rolling" | "final";
+  settledSegments: RouteTrackPoint[][];
+  liveSegments: RouteTrackPoint[][];
+  stops: RouteStopMarker[];
+  transitions: RouteTransitionStep[];
+  stats: RouteStats;
+}
+
+export interface SavedRouteSummary {
+  id: string;
+  title: string;
+  description: string;
+  source: string;
+  createdAt: string;
+  stats: RouteStats;
+}
+
+export interface SavedRouteDoc extends SavedRouteSummary {
+  schemaVersion: string;
+  mapId: "blackwater";
+  mapVersion: string;
+  segments: RouteTrackPoint[][];
+  stops: RouteStopMarker[];
+  transitions: RouteTransitionStep[];
+  timeline: RouteTimelineEntry[];
+}

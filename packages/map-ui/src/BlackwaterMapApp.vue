@@ -12,10 +12,22 @@
       </div>
     </transition>
 
+    <!-- Route Playback Dwell Callout Banner (Pops up 1.5s at Stops & Elevators) -->
+    <transition name="zzz-toast">
+      <div v-if="savedRouteBanner" class="route-play-banner" :class="`banner-${savedRouteBanner.kind}`" aria-live="polite">
+        <span class="rpb-tag">{{ savedRouteBanner.tag }}</span>
+        <div class="rpb-copy">
+          <strong>{{ savedRouteBanner.title }}</strong>
+          <small v-if="savedRouteBanner.sub">{{ savedRouteBanner.sub }}</small>
+        </div>
+      </div>
+    </transition>
+
     <!-- TOP HUD BAR (Hidden in Pure Mini Radar Mode) -->
     <header v-if="!isPureMiniView" class="zzz-topbar">
-      <!-- Left: Clean ZZZ Map Title + English Subtitle -->
+      <!-- Left: Clean ZZZ Map Logo + Title + English Subtitle -->
       <div class="zzz-brand-group">
+        <img class="brand-logo" :src="'./favicon.svg'" alt="" aria-hidden="true" draggable="false" />
         <div class="brand-titles">
           <h1 class="map-title">黑水基地</h1>
           <div class="map-subtitle">DARKWATER RESEARCH CENTER</div>
@@ -255,92 +267,91 @@
       </aside>
     </transition>
 
-    <!-- LEGEND & FILTER POPOVER (Official ZZZ 图例详情 Dark Tray + Capsule List Architecture) -->
+    <!-- LEGEND & FILTER POPOVER -->
     <transition name="zzz-pop">
-      <section v-if="legendOpen" class="zzz-popover zzz-legend-shell" @click.stop>
+      <section v-if="legendOpen" class="zzz-popover zzz-legend-shell legend-popover" @click.stop>
         <div class="legend-top-bar">
-          <span>图例详情</span>
-          <button class="zzz-red-x" @click="legendOpen = false" aria-label="关闭图例" title="关闭">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+          <span>图例</span>
+          <button class="panel-close-btn" @click="legendOpen = false" aria-label="关闭图例" title="关闭">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 4 12 12M12 4 4 12" />
             </svg>
           </button>
         </div>
 
         <div class="legend-tray">
-          <div class="pop-sec">
-            <div class="pop-sec-head"><span>快捷显示预设</span></div>
-            <div class="preset-row">
-              <button class="preset-btn" :class="{ active: activeMarkerPreset === 'clean' }" @click="applyMarkerPreset('clean')">
-                清爽默认
-              </button>
-              <button class="preset-btn" :class="{ active: activeMarkerPreset === 'tactical' }" @click="applyMarkerPreset('tactical')">
-                战术 Boss
-              </button>
-              <button class="preset-btn" :class="{ active: activeMarkerPreset === 'loot' }" @click="applyMarkerPreset('loot')">
-                全物资
-              </button>
-            </div>
+          <div class="seg-track three">
+            <button class="seg-item" :class="{ active: activeMarkerPreset === 'clean' }" @click="applyMarkerPreset('clean')">
+              清爽
+            </button>
+            <button class="seg-item" :class="{ active: activeMarkerPreset === 'tactical' }" @click="applyMarkerPreset('tactical')">
+              战术
+            </button>
+            <button class="seg-item" :class="{ active: activeMarkerPreset === 'loot' }" @click="applyMarkerPreset('loot')">
+              全物资
+            </button>
           </div>
 
           <div class="pop-sec">
             <div class="pop-sec-head">
-              <span>战术点位（点击开关）</span>
+              <span>战术点位</span>
               <button class="text-action" @click="toggleAllTactical">全选/隐藏</button>
             </div>
-            <div class="legend-capsule-list">
+            <div class="legend-flat-grid">
               <button
                 v-for="f in tacticalFilterList"
                 :key="f.key"
-                class="legend-capsule"
+                class="legend-flat-item"
                 :class="{ off: !tacticalFilters[f.key] }"
                 @click="toggleTacticalFilter(f.key)"
               >
-                <img :src="iconUrl(f.iconKey)" :alt="f.label" class="leg-cap-img" />
-                <span class="leg-cap-name">{{ f.label }}</span>
-                <span class="leg-cap-cnt">{{ tacticalCounts[f.key] ?? 0 }}</span>
+                <img :src="iconUrl(f.iconKey)" :alt="f.label" class="leg-ico" />
+                <span class="leg-name">{{ f.label }}</span>
+                <span class="leg-cnt">{{ tacticalCounts[f.key] ?? 0 }}</span>
               </button>
             </div>
           </div>
 
-          <div class="pop-sec">
+          <div class="pop-sec sec-divider">
             <div class="pop-sec-head">
-              <span>四类物资（167 独立坐标点）</span>
+              <span>物资点位</span>
               <button class="text-action" @click="toggleAllLoot">{{ anyLootVisible ? '隐藏' : '显示' }}</button>
             </div>
-            <div class="legend-capsule-list">
+            <div class="legend-flat-grid">
               <button
                 v-for="(lt, idx) in lootTypeDefs"
                 :key="lt.key"
-                class="legend-capsule"
+                class="legend-flat-item"
                 :class="{ off: !lootFilters[idx] }"
                 @click="toggleLootFilter(idx)"
               >
-                <img :src="iconUrl(lt.iconKey)" :alt="lt.name" class="leg-cap-img" />
-                <span class="leg-cap-name">{{ lt.name }}</span>
-                <span class="leg-cap-cnt">{{ lootCounts[idx] ?? 0 }}</span>
+                <img :src="iconUrl(lt.iconKey)" :alt="lt.name" class="leg-ico" />
+                <span class="leg-name">{{ lt.name }}</span>
+                <span class="leg-cnt">{{ lootCounts[idx] ?? 0 }}</span>
               </button>
             </div>
           </div>
 
-          <div class="pop-sec">
-            <div class="pop-sec-head"><span>场景建筑与设施</span></div>
-            <div class="toggle-chip-grid">
-              <button class="tgl-chip" :class="{ on: viewOpts.showRedRooms }" @click="toggleViewOpt('showRedRooms')">
-                <i class="sw-box" style="background: #ad3d40"></i>门禁红房
+          <div class="pop-sec sec-divider">
+            <div class="pop-sec-head"><span>场景显示</span></div>
+            <div class="scene-chip-row">
+              <button class="scene-chip" :class="{ on: viewOpts.showZoneLabels }" @click="toggleViewOpt('showZoneLabels')">
+                <i class="sw-dot" style="background: #e4ec00"></i>地区文字
               </button>
-              <button class="tgl-chip" :class="{ on: viewOpts.showGateLights }" @click="toggleViewOpt('showGateLights')">
-                <i class="sw-box" style="background: #35e8ee"></i>闸口指示灯
+              <button class="scene-chip" :class="{ on: viewOpts.showRedRooms }" @click="toggleViewOpt('showRedRooms')">
+                <i class="sw-dot" style="background: #ad3d40"></i>门禁红房
               </button>
-              <button class="tgl-chip" :class="{ on: showElevatorPins }" @click="toggleElevatorPins">
+              <button class="scene-chip" :class="{ on: viewOpts.showGateLights }" @click="toggleViewOpt('showGateLights')">
+                <i class="sw-dot" style="background: #35e8ee"></i>闸口灯
+              </button>
+              <button class="scene-chip" :class="{ on: viewOpts.showLinks }" @click="toggleViewOpt('showLinks')">
+                <i class="sw-dot" style="background: #f4f5f8"></i>电梯连线
+              </button>
+              <button class="scene-chip" :class="{ on: showElevatorPins }" @click="toggleElevatorPins">
                 <img :src="iconUrl('elevator')" alt="电梯" class="mini-inline-ico" />电梯图标
               </button>
-              <button
-                class="tgl-chip"
-                :class="{ on: viewOpts.showUnverifiedArcs }"
-                @click="toggleViewOpt('showUnverifiedArcs')"
-              >
-                <i class="sw-box" style="background: #5c5f66"></i>2F 弧线(待验)
+              <button class="scene-chip" :class="{ on: viewOpts.showUnverifiedArcs }" @click="toggleViewOpt('showUnverifiedArcs')">
+                <i class="sw-dot" style="background: #6c7078"></i>2F 隧道
               </button>
             </div>
           </div>
@@ -401,114 +412,155 @@
       </div>
     </transition>
 
+    <!-- SAVE RECORDED ROUTE MODAL (Prompted on Run Finish or Single-Pass Video EOF) -->
+    <transition name="zzz-modal">
+      <div v-if="saveRouteModalOpen && draftRoute" class="disclaimer-backdrop" @click.stop>
+        <section class="zzz-guide-modal save-route-modal" role="dialog" aria-modal="true" aria-label="保存跑图路线">
+          <div class="guide-topbar">
+            <span class="guide-title">保存本局路线</span>
+            <button class="guide-close-pill" @click="dismissSaveRouteModal" aria-label="取消" title="暂不保存">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
+                <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+              </svg>
+            </button>
+          </div>
+          <div class="save-route-body">
+            <p class="save-route-lead">
+              {{ saveRouteReason === 'video_eof' ? '视频已单次播放完毕，系统已完成断点补齐与战斗/停留区域归并。是否将这段路线保存为可回顾地图？' : '本局记录已结束，已完成轨迹去噪、走廊补齐与战斗/停留点归并。是否保存这段路线？' }}
+            </p>
+            <div class="save-route-chips">
+              <span>楼层：{{ (draftRoute.stats.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
+              <span>时长：{{ formatDurationSec(draftRoute.stats.durationSec) }}</span>
+              <span>电梯/升降：{{ draftRoute.stats.transitionCount }} 次</span>
+              <span>战斗/停留归并：{{ draftRoute.stats.stopCount }} 处</span>
+            </div>
+            <label class="save-field">
+              <span>路线标题</span>
+              <input v-model="saveRouteTitle" type="text" maxlength="64" placeholder="例如：黑水基地固定路线（萌新速通）" />
+            </label>
+            <label class="save-field">
+              <span>路线描述</span>
+              <textarea v-model="saveRouteDesc" rows="3" maxlength="300" placeholder="记录适用版本、重点资源、拉闸/撤离思路..."></textarea>
+            </label>
+            <div class="save-route-actions">
+              <button class="zzz-btn" @click="dismissSaveRouteModal">暂不保存</button>
+              <button class="zzz-btn primary" :disabled="savingRoute" @click="confirmSaveRoute">
+                {{ savingRoute ? '保存中...' : '保存并查看路线' }}
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </transition>
+
     <!-- LIVE REAL-TIME VISION LOCALIZATION POPOVER (Localhost 127.0.0.1 Only) -->
     <transition name="zzz-pop">
       <section v-if="isLocalLiveHost && liveOpen" class="zzz-popover zzz-legend-shell live-popover" @click.stop="closeGlobalDropdown">
         <div class="legend-top-bar">
           <span>实时定位</span>
-          <button class="zzz-red-x" @click="liveOpen = false" aria-label="关闭实时定位" title="关闭">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+          <button class="panel-close-btn" @click="liveOpen = false" aria-label="关闭实时定位" title="关闭">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 4 12 12M12 4 4 12" />
             </svg>
           </button>
         </div>
 
         <div class="legend-tray live-tray">
-          <div class="live-status-card" :class="liveCardTone">
-            <div class="live-status-head">
+          <div class="live-summary">
+            <div class="live-summary-row">
+              <span class="live-status-dot" :class="liveCardTone"></span>
               <strong>{{ liveHeadline }}</strong>
               <code v-if="liveConnected">{{ liveStatus.latencyMs.toFixed(0) }}ms · {{ liveStatus.effectiveFps.toFixed(0) }}fps</code>
-              <code v-else>OFFLINE</code>
+              <code v-else>离线</code>
             </div>
-            <div v-if="!liveConnected || liveStatus.captureState !== 'ok'" class="live-status-sub">
-              {{ liveConnected ? liveStatus.captureMessage : '引擎未连接' }}
-            </div>
-            <div v-else-if="liveStatus.windowTitle" class="live-win-meta">
-              {{ liveStatus.windowTitle }} · {{ liveStatus.clientWidth }}×{{ liveStatus.clientHeight }}
-            </div>
-          </div>
-
-          <div v-if="liveConnected && poseState" class="telemetry-mini">
-            <div>
-              <span>状态</span>
-              <strong :class="`st-${poseState.status}`">{{ livePoseStatusLabel }}</strong>
-            </div>
-            <div>
-              <span>置信度</span>
-              <code>{{ (poseState.confidence * 100).toFixed(0) }}%</code>
-            </div>
-            <div>
-              <span>区域</span>
-              <code>
-                {{
-                  poseState.currentPose
-                    ? `${poseState.currentPose.floor}F · ${sublayerDisplayName(poseState.currentPose.sublayerId)}`
-                    : (poseState.activeLinkId ?? '—')
-                }}
-              </code>
-            </div>
-            <div>
-              <span>坐标</span>
-              <code>
-                {{
-                  poseState.currentPose
-                    ? `${poseState.currentPose.x.toFixed(1)}, ${poseState.currentPose.z.toFixed(1)}`
-                    : '—'
-                }}
-              </code>
+            <div class="live-summary-sub">
+              <template v-if="!liveConnected">本地定位服务未连接</template>
+              <template v-else-if="poseState?.status === 'tracking' && poseState.currentPose">
+                {{ poseState.currentPose.floor }}F {{ sublayerDisplayName(poseState.currentPose.sublayerId) }} · 置信度 {{ (poseState.confidence * 100).toFixed(0) }}%
+              </template>
+              <template v-else-if="liveStatus.captureState !== 'ok'">
+                {{ liveStatus.captureMessage }}
+              </template>
+              <template v-else-if="liveStatus.windowTitle">
+                {{ liveStatus.windowTitle }} · {{ liveStatus.clientWidth }}×{{ liveStatus.clientHeight }}
+              </template>
             </div>
           </div>
 
-          <div class="live-action-row">
+          <div class="ui-btn-row">
+            <template v-if="liveConnected">
+              <button v-if="!liveStatus.runActive" class="ui-btn ui-btn-accent" @click="startLiveRun">
+                {{ liveStatus.videoMode ? '开始播放记录' : '开始记录' }}
+              </button>
+              <button v-else class="ui-btn ui-btn-danger" @click="finishLiveRun">
+                结束并结算
+              </button>
+            </template>
+            <button v-else class="ui-btn ui-btn-accent" @click="connectLiveWs(true)">重新连接</button>
+
             <button
-              v-if="liveConnected"
-              class="zzz-btn"
-              :class="liveStatus.running ? '' : 'primary'"
-              @click="sendLiveControl(liveStatus.running ? 'stop' : 'start')"
+              v-if="liveConnected && liveStatus.runActive"
+              class="ui-btn"
+              @click="sendLiveControl(liveStatus.running ? 'pause' : 'start')"
             >
-              {{ liveStatus.running ? '暂停定位' : '开始定位' }}
+              {{ liveStatus.running ? '暂停' : '继续' }}
             </button>
-            <button v-else class="zzz-btn primary" @click="connectLiveWs(true)">重新连接</button>
-
-            <button class="zzz-btn" @click="setPureMode(true)">纯净模式</button>
+            <button v-else class="ui-btn" @click="setPureMode(true)">纯净模式</button>
           </div>
 
-          <div v-if="liveConnected" class="field-group">
+          <div v-if="liveConnected && (liveStatus.runActive || liveStatus.runPointCount > 0)" class="live-run-line">
+            <span>已录 {{ formatDurationSec(liveStatus.runElapsedSec) }}</span>
+            <span>{{ liveStatus.runStopCount }} 处停留</span>
+          </div>
+
+          <div v-if="liveConnected" class="pop-sec sec-divider">
             <div class="pop-sec-head">
               <span>采集目标</span>
               <button class="text-action" @click="refreshLiveWindows">刷新</button>
             </div>
-            <div class="zzz-dd-wrap full-width">
-              <button
-                class="zzz-dd-trigger full-width"
-                :class="{ open: openDropdownKey === 'liveTarget' }"
-                @click.stop="openLiveTargetDropdown($event)"
-                aria-haspopup="listbox"
-                :aria-expanded="openDropdownKey === 'liveTarget'"
-              >
-                <span class="dd-val-wrap">
-                  <span class="dd-val truncate">{{ liveTargetLabel }}</span>
-                </span>
-                <svg class="dd-caret" :class="{ open: openDropdownKey === 'liveTarget' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
-                </svg>
-              </button>
-            </div>
+            <button
+              class="ui-select-trigger"
+              :class="{ open: openDropdownKey === 'liveTarget' }"
+              @click.stop="openLiveTargetDropdown($event)"
+              aria-haspopup="listbox"
+              :aria-expanded="openDropdownKey === 'liveTarget'"
+            >
+              <span class="ui-select-val">{{ liveTargetLabel }}</span>
+              <svg class="ui-select-caret" :class="{ open: openDropdownKey === 'liveTarget' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 11.2a.8.8 0 0 1-.67-.36l-3.6-5.5A.8.8 0 0 1 4.4 4h7.2a.8.8 0 0 1 .67 1.24l-3.6 5.5a.8.8 0 0 1-.67.46Z" />
+              </svg>
+            </button>
           </div>
 
-          <div class="live-toggle-list">
-            <label class="live-toggle-row">
+          <div class="flat-switch-list sec-divider">
+            <button class="flat-switch-row" @click="liveFollowCamera = !liveFollowCamera">
               <span>镜头跟随</span>
-              <input type="checkbox" v-model="liveFollowCamera" />
-            </label>
-            <label v-if="liveConnected && liveStatus.desktopWindow" class="live-toggle-row">
+              <span class="ui-switch" :class="{ on: liveFollowCamera }"></span>
+            </button>
+            <button
+              v-if="liveConnected && liveStatus.desktopWindow"
+              class="flat-switch-row"
+              @click="toggleLiveTopmost(!liveStatus.alwaysOnTop)"
+            >
               <span>窗口置顶</span>
-              <input type="checkbox" :checked="liveStatus.alwaysOnTop" @change="toggleLiveTopmost(($event.target as HTMLInputElement).checked)" />
-            </label>
-            <label v-if="liveConnected && devMode" class="live-toggle-row">
+              <span class="ui-switch" :class="{ on: liveStatus.alwaysOnTop }"></span>
+            </button>
+            <button
+              v-if="liveConnected && devMode"
+              class="flat-switch-row"
+              @click="toggleLivePreview(!livePreviewOn)"
+            >
               <span>对齐预览</span>
-              <input type="checkbox" :checked="livePreviewOn" @change="toggleLivePreview(($event.target as HTMLInputElement).checked)" />
-            </label>
+              <span class="ui-switch" :class="{ on: livePreviewOn }"></span>
+            </button>
+          </div>
+
+          <div v-if="liveConnected && devMode && poseState" class="telemetry-mini">
+            <div><span>状态</span><strong :class="`st-${poseState.status}`">{{ livePoseStatusLabel }}</strong></div>
+            <div>
+              <span>坐标</span>
+              <code>{{ poseState.currentPose ? `${poseState.currentPose.x.toFixed(1)}, ${poseState.currentPose.z.toFixed(1)}` : '—' }}</code>
+            </div>
           </div>
 
           <div v-if="liveConnected && livePreviewOn" class="live-preview-box">
@@ -519,224 +571,326 @@
       </section>
     </transition>
 
-    <!-- ROUTE PLANNER POPOVER (Unified ZZZ Dark Hardware Shell) -->
+    <!-- ROUTE PLANNER & SAVED ROUTE REVIEW POPOVER -->
     <transition name="zzz-pop">
       <section v-if="routeOpen && bundle" class="zzz-popover zzz-legend-shell route-popover" @click.stop="closeGlobalDropdown">
         <div class="legend-top-bar">
-          <span>战术路线规划</span>
-          <button class="zzz-red-x" @click="routeOpen = false" aria-label="关闭路线规划" title="关闭">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+          <span>路线</span>
+          <button class="panel-close-btn" @click="routeOpen = false" aria-label="关闭路线" title="关闭">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 4 12 12M12 4 4 12" />
             </svg>
           </button>
         </div>
 
         <div class="legend-tray route-tray" @scroll="closeGlobalDropdown">
-          <div class="field-group">
-            <label>起点房间 / 站点</label>
-            <div class="zzz-dd-wrap full-width">
+          <div class="seg-track">
+            <button class="seg-item" :class="{ active: routeTab === 'saved' }" @click="openSavedRoutesTab">
+              路线记录<span v-if="savedRoutes.length" class="tab-count">{{ savedRoutes.length }}</span>
+            </button>
+            <button class="seg-item" :class="{ active: routeTab === 'planner' }" @click="routeTab = 'planner'">
+              点对点
+            </button>
+          </div>
+
+          <template v-if="routeTab === 'saved'">
+            <!-- View B: Active Route Detail -->
+            <template v-if="activeSavedRoute">
+              <div class="saved-detail-nav">
+                <button class="saved-back-btn" @click="clearSavedRouteView">← 全部路线</button>
+                <span class="saved-floor-meta">{{ (activeSavedRoute.stats.floors || []).map((f) => `${f}F`).join(' / ') }}</span>
+              </div>
+
+              <div class="saved-title-block">
+                <strong>{{ activeSavedRoute.title }}</strong>
+                <p v-if="activeSavedRoute.description">{{ activeSavedRoute.description }}</p>
+              </div>
+
+              <div class="route-mode-btns">
+                <button
+                  class="ui-btn ui-btn-play"
+                  :class="{ active: savedRoutePlaying }"
+                  @click="toggleSavedRoutePlay"
+                >
+                  {{ savedRoutePlaying ? '⏸ 暂停' : '▶ 播放' }}
+                </button>
+                <button
+                  class="ui-btn ui-btn-follow"
+                  :class="{ active: routeFollowing }"
+                  @click="toggleSavedRouteFollow"
+                >
+                  {{ routeFollowing ? '■ 结束跟跑' : '◎ 跟跑' }}
+                </button>
+              </div>
+
+              <!-- Playback scrubber: shown during playback or when scrubbed -->
+              <div v-if="savedRoutePlaying || savedRoutePlaySec > 0.01" class="saved-scrubber-row">
+                <input
+                  type="range"
+                  class="saved-scrubber"
+                  min="0"
+                  :max="Math.max(1, savedRouteTotalSec)"
+                  :value="savedRoutePlaySec"
+                  step="0.05"
+                  @input="onSavedRouteScrub"
+                  aria-label="路线回放进度"
+                />
+                <div class="saved-time-row">
+                  <span>{{ savedRoutePlayFloorLabel }}</span>
+                  <div class="saved-play-tools">
+                    <code>{{ formatDurationSec(savedRoutePlaySec) }} / {{ formatDurationSec(savedRouteTotalSec) }}</code>
+                    <button class="mini-text-btn" @click="cycleSavedRouteSpeed" title="切换倍速">{{ savedRoutePlaySpeed }}×</button>
+                    <button class="mini-text-btn" @click="resetSavedRoutePlay" title="重置回总览">↺</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Follow-along status bar: shown while 跟跑 is active -->
+              <div v-if="routeFollowing" class="follow-status-bar">
+                <span class="live-status-dot" :class="liveCardTone"></span>
+                <span class="follow-status-text">{{ routeFollowStatusText }}</span>
+                <button v-if="isLocalLiveHost && !liveConnected" class="text-action" @click="connectLiveWs(true)">重连</button>
+                <button v-else-if="poseState?.currentPose" class="text-action" @click="resumeFollowOnPlayer(false)">居中</button>
+              </div>
+
+              <div class="saved-util-bar">
+                <button class="util-link" :class="{ on: showSavedStopLabels }" @click="toggleSavedStopLabels">
+                  {{ showSavedStopLabels ? '隐藏标签' : '节点标签' }}
+                </button>
+                <span class="util-sep">·</span>
+                <button class="util-link" @click="fitActiveSavedRouteFloors">路线总览</button>
+                <span class="util-sep">·</span>
+                <button class="util-link" @click="exportSavedRouteJson(activeSavedRoute)">导出 JSON</button>
+              </div>
+
+              <div v-if="activeSavedRoute.timeline?.length" class="saved-tl-section">
+                <button class="saved-tl-toggle" @click="savedTimelineOpen = !savedTimelineOpen">
+                  <span>路线节点（{{ activeSavedRoute.timeline.length }}）</span>
+                  <span class="tl-arrow" :class="{ open: savedTimelineOpen }">▾</span>
+                </button>
+                <ol v-if="savedTimelineOpen" class="saved-timeline">
+                  <li
+                    v-for="(item, idx) in activeSavedRoute.timeline"
+                    :key="`${item.kind}-${idx}-${item.tMs}`"
+                    :class="{ active: highlightedStopId && item.id === highlightedStopId }"
+                    @click="focusSavedRouteTimelineItem(item)"
+                  >
+                    <span class="tl-badge" :class="`tl-${item.kind}`">
+                      {{
+                        item.kind === 'start'
+                          ? '起'
+                          : item.kind === 'end'
+                            ? '终'
+                            : item.kind === 'loot'
+                              ? '箱'
+                              : item.kind === 'interact'
+                                ? '机'
+                                : item.kind === 'combat'
+                                  ? '战'
+                                  : item.kind === 'stay'
+                                    ? '停'
+                                    : '梯'
+                      }}
+                    </span>
+                    <span class="tl-label">{{ item.label }}</span>
+                    <code class="tl-time">{{ formatDurationSec(item.tMs / 1000) }}</code>
+                  </li>
+                </ol>
+              </div>
+            </template>
+
+            <!-- View A: Clean Saved Routes List -->
+            <template v-else>
+              <div v-if="savedRoutes.length === 0" class="saved-empty">
+                暂无路线记录，可在「实时定位」中记录后保存。
+              </div>
+              <div v-else class="saved-route-list">
+                <div
+                  v-for="item in savedRoutes"
+                  :key="item.id"
+                  class="saved-route-item"
+                  @click="loadAndShowSavedRoute(item.id)"
+                >
+                  <div class="saved-item-top">
+                    <strong>{{ item.title }}</strong>
+                    <button
+                      v-if="isLocalLiveHost"
+                      class="saved-del-btn"
+                      title="删除路线"
+                      aria-label="删除路线"
+                      @click.stop="deleteSavedRoute(item.id)"
+                    >
+                      <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                        <path d="M4.2 4.2 11.8 11.8M11.8 4.2 4.2 11.8" />
+                      </svg>
+                    </button>
+                  </div>
+                  <p v-if="item.description" class="saved-item-desc">{{ item.description }}</p>
+                  <div class="saved-item-meta">
+                    <span>{{ (item.stats?.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
+                    <span>·</span>
+                    <span>{{ item.stats?.transitionCount ?? 0 }} 换层</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </template>
+
+          <template v-else>
+            <div class="field-group">
+              <label>起点</label>
               <button
-                class="zzz-dd-trigger full-width"
+                class="ui-select-trigger"
                 :class="{ open: openDropdownKey === 'routeFrom' }"
                 @click.stop="openRouteNodeDropdown('from', $event)"
                 aria-haspopup="listbox"
                 :aria-expanded="openDropdownKey === 'routeFrom'"
               >
-                <span class="dd-val-wrap">
-                  <span v-if="routeFromNode" class="dd-floor-tag">{{ routeFromNode.floor }}F</span>
-                  <span class="dd-val truncate">{{ routeFromNode?.label ?? '请选择起点' }}</span>
+                <span class="ui-select-val">
+                  <span v-if="routeFromNode" class="ui-floor-pill">{{ routeFromNode.floor }}F</span>
+                  {{ routeFromNode?.label ?? '请选择起点' }}
                 </span>
-                <svg class="dd-caret" :class="{ open: openDropdownKey === 'routeFrom' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
+                <svg class="ui-select-caret" :class="{ open: openDropdownKey === 'routeFrom' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 11.2a.8.8 0 0 1-.67-.36l-3.6-5.5A.8.8 0 0 1 4.4 4h7.2a.8.8 0 0 1 .67 1.24l-3.6 5.5a.8.8 0 0 1-.67.46Z" />
                 </svg>
               </button>
             </div>
-          </div>
 
-          <div class="field-group">
-            <label>终点房间 / 站点</label>
-            <div class="zzz-dd-wrap full-width">
+            <div class="field-group">
+              <label>终点</label>
               <button
-                class="zzz-dd-trigger full-width"
+                class="ui-select-trigger"
                 :class="{ open: openDropdownKey === 'routeTo' }"
                 @click.stop="openRouteNodeDropdown('to', $event)"
                 aria-haspopup="listbox"
                 :aria-expanded="openDropdownKey === 'routeTo'"
               >
-                <span class="dd-val-wrap">
-                  <span v-if="routeToNode" class="dd-floor-tag">{{ routeToNode.floor }}F</span>
-                  <span class="dd-val truncate">{{ routeToNode?.label ?? '请选择终点' }}</span>
+                <span class="ui-select-val">
+                  <span v-if="routeToNode" class="ui-floor-pill">{{ routeToNode.floor }}F</span>
+                  {{ routeToNode?.label ?? '请选择终点' }}
                 </span>
-                <svg class="dd-caret" :class="{ open: openDropdownKey === 'routeTo' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
+                <svg class="ui-select-caret" :class="{ open: openDropdownKey === 'routeTo' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M8 11.2a.8.8 0 0 1-.67-.36l-3.6-5.5A.8.8 0 0 1 4.4 4h7.2a.8.8 0 0 1 .67 1.24l-3.6 5.5a.8.8 0 0 1-.67.46Z" />
                 </svg>
               </button>
             </div>
-          </div>
 
-          <div class="setting-row">
-            <span class="set-cap-text">
-              <strong>1F 总控电闸</strong>
-              <small>解锁 1F ↔ 2F 跨层电梯</small>
-            </span>
-            <div class="zzz-dd-wrap">
-              <button
-                class="zzz-dd-trigger"
-                :class="{ open: openDropdownKey === 'powerSwitch' }"
-                @click.stop="openBooleanDropdown('powerSwitch', powerSwitchUnlocked, $event, setPowerSwitchUnlocked)"
-                aria-haspopup="listbox"
-                :aria-expanded="openDropdownKey === 'powerSwitch'"
-              >
-                <span class="dd-val">{{ powerSwitchUnlocked ? '开启' : '关闭' }}</span>
-                <svg class="dd-caret" :class="{ open: openDropdownKey === 'powerSwitch' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
-                </svg>
-              </button>
+            <button class="flat-switch-row" @click="setPowerSwitchUnlocked(!powerSwitchUnlocked)">
+              <span class="flat-switch-copy">
+                <strong>1F 总控电闸</strong>
+                <small>解锁跨层电梯</small>
+              </span>
+              <span class="ui-switch" :class="{ on: powerSwitchUnlocked }"></span>
+            </button>
+
+            <div class="ui-btn-row planner-btns">
+              <button class="ui-btn ui-btn-accent" @click="computeRoute">生成路线</button>
+              <button class="ui-btn" @click="clearRoute">清除</button>
             </div>
-          </div>
 
-          <div class="btn-pair">
-            <button class="zzz-btn primary" @click="computeRoute">生成动态路线</button>
-            <button class="zzz-btn" @click="clearRoute">清除</button>
-          </div>
-
-          <div v-if="routeResult" class="route-box">
-            <template v-if="routeResult.reachable">
-              <div class="route-ok">
-                路径可达 · 总距离代价 <strong>{{ routeResult.totalCost }}</strong>
-                <span v-if="routeResult.hasEstimatedCost">（含电梯估算）</span>
-              </div>
-              <ol class="route-list">
-                <li v-for="(seg, i) in routeResult.segments" :key="seg.edgeId + i">
-                  <span v-if="seg.crossFloorStage === 'enter-transfer-exit'" class="step-tag cyan">跨层电梯</span>
-                  <span v-else-if="seg.kind === 'elevator'" class="step-tag yellow">层内升降</span>
-                  <span v-else class="step-tag">步行/阶梯</span>
-                  <span>
-                    <template v-if="seg.crossFloorStage === 'enter-transfer-exit'">
-                      {{ seg.floorFrom }}F → {{ seg.floorTo }}F（进入 → 换层 → 出梯）
-                    </template>
-                    <template v-else-if="seg.kind === 'elevator'">
-                      {{ sublayerDisplayName(seg.sublayerFrom) }} → {{ sublayerDisplayName(seg.sublayerTo) }}
-                    </template>
-                    <template v-else>
-                      {{ seg.floorFrom }}F {{ sublayerDisplayName(seg.sublayerFrom) }}（{{ seg.cost }}）
-                    </template>
-                  </span>
-                </li>
-              </ol>
-            </template>
-            <template v-else>
-              <div class="route-err">
-                {{ routeResult.reason === 'blocked_by_gate' ? '受门禁 / 电闸条件限制，暂不可达' : '当前已核验范围内无连通路径' }}
-              </div>
-              <div v-for="g in routeResult.missingGates" :key="g" class="route-hint">缺少条件：{{ g }}</div>
-            </template>
-          </div>
+            <div v-if="routeResult" class="route-result-flat sec-divider">
+              <template v-if="routeResult.reachable">
+                <div class="route-ok">
+                  路径可达 · 代价 <strong>{{ routeResult.totalCost }}</strong>
+                </div>
+                <ol class="route-list">
+                  <li v-for="(seg, i) in routeResult.segments" :key="seg.edgeId + i">
+                    <span v-if="seg.crossFloorStage === 'enter-transfer-exit'" class="step-tag cyan">跨层</span>
+                    <span v-else-if="seg.kind === 'elevator'" class="step-tag yellow">升降</span>
+                    <span v-else class="step-tag">步行</span>
+                    <span>
+                      <template v-if="seg.crossFloorStage === 'enter-transfer-exit'">
+                        {{ seg.floorFrom }}F → {{ seg.floorTo }}F
+                      </template>
+                      <template v-else-if="seg.kind === 'elevator'">
+                        {{ sublayerDisplayName(seg.sublayerFrom) }} → {{ sublayerDisplayName(seg.sublayerTo) }}
+                      </template>
+                      <template v-else>
+                        {{ seg.floorFrom }}F {{ sublayerDisplayName(seg.sublayerFrom) }}
+                      </template>
+                    </span>
+                  </li>
+                </ol>
+              </template>
+              <template v-else>
+                <div class="route-err">
+                  {{ routeResult.reason === 'blocked_by_gate' ? '受门禁 / 电闸限制，暂不可达' : '当前无连通路径' }}
+                </div>
+                <div v-for="g in routeResult.missingGates" :key="g" class="route-hint">缺少：{{ g }}</div>
+              </template>
+            </div>
+          </template>
         </div>
       </section>
     </transition>
 
-    <!-- SETTINGS & DEVELOPER MODE POPOVER (Unified ZZZ Dark Hardware Shell) -->
+    <!-- SETTINGS & DEVELOPER MODE POPOVER -->
     <transition name="zzz-pop">
       <section v-if="settingsOpen" class="zzz-popover zzz-legend-shell settings-popover" @click.stop="closeGlobalDropdown">
         <div class="legend-top-bar">
-          <span>显示与系统设置</span>
-          <button class="zzz-red-x" @click="settingsOpen = false" aria-label="关闭设置" title="关闭">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round">
-              <path d="M6.5 6.5 17.5 17.5M17.5 6.5 6.5 17.5" />
+          <span>设置</span>
+          <button class="panel-close-btn" @click="settingsOpen = false" aria-label="关闭设置" title="关闭">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 4 12 12M12 4 4 12" />
             </svg>
           </button>
         </div>
 
         <div class="legend-tray settings-tray" @scroll="closeGlobalDropdown">
-          <div class="pop-sec">
-            <div class="pop-sec-head"><span>建筑模型外观</span></div>
-            <div class="setting-capsule-list">
-              <div
-                v-for="row in displaySettingRows"
-                :key="row.key"
-                class="setting-row"
-              >
-                <span class="set-cap-text">
-                  <strong>{{ row.label }}</strong>
-                  <small v-if="row.desc">{{ row.desc }}</small>
-                </span>
-                <div class="zzz-dd-wrap">
-                  <button
-                    class="zzz-dd-trigger"
-                    :class="{ open: openDropdownKey === row.key }"
-                    @click.stop="openBooleanDropdown(row.key, viewOpts[row.key], $event, (v) => setDisplaySetting(row.key, v))"
-                    aria-haspopup="listbox"
-                    :aria-expanded="openDropdownKey === row.key"
-                  >
-                    <span class="dd-val">{{ viewOpts[row.key] ? '开启' : '关闭' }}</span>
-                    <svg class="dd-caret" :class="{ open: openDropdownKey === row.key }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                      <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
-                    </svg>
-                  </button>
-                </div>
-              </div>
-            </div>
+          <div class="flat-switch-list">
+            <button
+              v-for="row in displaySettingRows"
+              :key="row.key"
+              class="flat-switch-row"
+              @click="setDisplaySetting(row.key, !viewOpts[row.key])"
+            >
+              <span class="flat-switch-copy">
+                <strong>{{ row.label }}</strong>
+                <small v-if="row.desc">{{ row.desc }}</small>
+              </span>
+              <span class="ui-switch" :class="{ on: viewOpts[row.key] }"></span>
+            </button>
           </div>
 
-          <div class="pop-sec dev-switch-sec">
-            <div class="setting-row dev-row">
-              <span class="set-cap-text">
+          <div class="sec-divider">
+            <button class="flat-switch-row" @click="setDevMode(!devMode)">
+              <span class="flat-switch-copy">
                 <strong class="dev-label">开发者模式</strong>
-                <small>版本、位姿回放、坐标与性能监控</small>
+                <small>版本、位姿回放与性能监控</small>
               </span>
-              <div class="zzz-dd-wrap">
-                <button
-                  class="zzz-dd-trigger"
-                  :class="{ open: openDropdownKey === 'devMode' }"
-                  @click.stop="openBooleanDropdown('devMode', devMode, $event, setDevMode)"
-                  aria-haspopup="listbox"
-                  :aria-expanded="openDropdownKey === 'devMode'"
-                >
-                  <span class="dd-val">{{ devMode ? '开启' : '关闭' }}</span>
-                  <svg class="dd-caret" :class="{ open: openDropdownKey === 'devMode' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                    <path d="M8 11.8a1 1 0 0 1-.84-.46l-4.6-7.1A1 1 0 0 1 3.4 2.7h9.2a1 1 0 0 1 .84 1.54l-4.6 7.1a1 1 0 0 1-.84.46Z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
+              <span class="ui-switch" :class="{ on: devMode }"></span>
+            </button>
           </div>
 
           <!-- Developer Console Section (hidden from ordinary players unless enabled) -->
           <div v-if="devMode" class="dev-console-body">
             <div class="perf-strip">
               <div><span>FPS</span><strong>{{ perfStats.fps }}</strong></div>
-              <div><span>帧耗时</span><strong>{{ perfStats.frameMs }}ms</strong></div>
-              <div><span>DrawCalls</span><strong>{{ perfStats.drawCalls }}</strong></div>
-              <div><span>三角面</span><strong>{{ Math.round(perfStats.triangles / 1000) }}k</strong></div>
+              <div><span>耗时</span><strong>{{ perfStats.frameMs }}ms</strong></div>
+              <div><span>DC</span><strong>{{ perfStats.drawCalls }}</strong></div>
+              <div><span>面数</span><strong>{{ Math.round(perfStats.triangles / 1000) }}k</strong></div>
             </div>
 
-            <div class="dev-ver-box">
-              <div class="dev-ver-line">
-                <span>当前包版本</span>
-                <code>{{ activeVersion }}</code>
-              </div>
-              <p class="dev-status-text">{{ syncStatusNote }}</p>
-              <div class="dev-btn-grid">
-                <button class="zzz-btn mini" :class="{ accent: activeVersion === 'v1.0.0' }" @click="switchVersion('v1.0.0')">
-                  v1.0.0 基线
-                </button>
-                <button
-                  class="zzz-btn mini"
-                  :class="{ accent: activeVersion === 'v1.0.1-test' }"
-                  @click="switchVersion('v1.0.1-test')"
-                >
-                  v1.0.1-test
-                </button>
-                <button class="zzz-btn mini" :class="{ accent: replayOpen }" @click="toggleReplayPanel">
-                  位姿回放器
-                </button>
-                <button class="zzz-btn mini danger" @click="simulateCorruptUpdate">篡改回退测试</button>
-              </div>
+            <div class="dev-ver-line">
+              <span>地图版本</span>
+              <code>{{ activeVersion }}</code>
+            </div>
+            <p class="dev-status-text">{{ syncStatusNote }}</p>
+            <div class="dev-btn-grid">
+              <button class="ui-btn mini" :class="{ 'ui-btn-accent': activeVersion === 'v1.0.0' }" @click="switchVersion('v1.0.0')">
+                v1.0.0
+              </button>
+              <button class="ui-btn mini" :class="{ 'ui-btn-accent': activeVersion === 'v1.0.1-test' }" @click="switchVersion('v1.0.1-test')">
+                v1.0.1-test
+              </button>
+              <button class="ui-btn mini" :class="{ 'ui-btn-accent': replayOpen }" @click="toggleReplayPanel">
+                位姿回放器
+              </button>
+              <button class="ui-btn mini ui-btn-danger" @click="simulateCorruptUpdate">篡改回退</button>
             </div>
           </div>
 
-          <div v-if="isLocalLiveHost" class="pop-sec">
+          <div v-if="isLocalLiveHost" class="sec-divider">
             <a
               class="settings-github-link"
               href="https://github.com/YYsuni/zzz-blackwater-map"
@@ -1144,8 +1298,12 @@ import {
   type MapBundle,
   type MapLabel,
   type MapLink,
+  type PolishedTrailPayload,
   type PoseSessionState,
   type RouteResult,
+  type RouteTimelineEntry,
+  type SavedRouteDoc,
+  type SavedRouteSummary,
   type TacticalCategory,
   type Vec3,
 } from "@blackwater/map-core";
@@ -1256,10 +1414,16 @@ const liveStatus = reactive({
   sessionId: "",
   mapVersion: "v1.0.0",
   running: false,
+  runActive: false,
+  runFinished: false,
+  runPointCount: 0,
+  runStopCount: 0,
+  runElapsedSec: 0,
   target: "auto",
   fps: 12,
   previewEnabled: false,
   videoMode: false,
+  videoName: "",
   captureState: "offline",
   captureMessage: "未连接本地定位服务",
   windowTitle: "",
@@ -1274,6 +1438,77 @@ const liveStatus = reactive({
   alwaysOnTop: false,
   miniMode: false,
 });
+
+// Route archive & save-confirmation modal state
+const LOCAL_ROUTES_STORAGE_KEY = "blackwater_saved_routes_v1";
+const routeTab = ref<"saved" | "planner">("saved");
+const savedRoutes = ref<SavedRouteSummary[]>([]);
+interface RoutePlayPhase {
+  kind: "move" | "stop" | "transition" | "end";
+  startSec: number;
+  endSec: number;
+  segIdx: number;
+  ptIdx: number;
+  floor: 1 | 2 | 3;
+  sublayerId: string;
+  x0: number;
+  y0: number;
+  z0: number;
+  x1: number;
+  y1: number;
+  z1: number;
+  toFloor?: 1 | 2 | 3;
+  toSublayerId?: string;
+  yawDeg: number | null;
+  progressMs: number;
+  stopId?: string | null;
+  calloutText?: string | null;
+  banner?: { kind: "loot" | "interact" | "stay" | "combat" | "transition" | "end"; tag: string; title: string; sub: string } | null;
+}
+
+const activeSavedRoute = ref<SavedRouteDoc | null>(null);
+const highlightedStopId = ref<string | null>(null);
+const showSavedStopLabels = ref(false);
+const savedTimelineOpen = ref(false);
+const savedRoutePlaying = ref(false);
+const routeFollowing = ref(false);
+let routeFollowStartedLive = false;
+const routeFollowVisitedStops = new Set<string>();
+let routeFollowBannerTimer: number | null = null;
+const savedRoutePlaySpeed = ref<number>(1);
+const savedRouteTotalSec = ref(0);
+const savedRoutePlaySec = ref(0);
+const savedRoutePlayFloorLabel = ref("完整路线总览");
+const savedRouteBanner = ref<{ kind: "loot" | "interact" | "stay" | "combat" | "transition" | "end"; tag: string; title: string; sub: string } | null>(null);
+let savedRoutePhases: RoutePlayPhase[] = [];
+let savedRouteRafId: number | null = null;
+let savedRouteLastTickTs = 0;
+
+const routeFollowStatusText = computed(() => {
+  if (!isLocalLiveHost.value) return "需本地运行实时定位服务";
+  if (!liveConnected.value) return "未连接本地定位服务";
+  const st = poseState.value?.status;
+  if (st === "tracking" && poseState.value?.currentPose) {
+    const p = poseState.value.currentPose;
+    return `跟跑中 · ${p.floor}F ${sublayerDisplayName(p.sublayerId)}`;
+  }
+  if (st === "transition") return "跟跑中 · 电梯过渡";
+  if (liveStatus.captureState !== "ok") return "跟跑中 · 等待游戏画面";
+  return "跟跑中 · 定位中...";
+});
+const draftRoute = ref<SavedRouteDoc | null>(null);
+const saveRouteModalOpen = ref(false);
+const saveRouteReason = ref<"user_stop" | "video_eof">("user_stop");
+const saveRouteTitle = ref("");
+const saveRouteDesc = ref("");
+const savingRoute = ref(false);
+
+function formatDurationSec(sec: number): string {
+  const s = Math.max(0, Math.round(sec));
+  const m = Math.floor(s / 60);
+  const rem = s % 60;
+  return `${m}:${String(rem).padStart(2, "0")}`;
+}
 
 const miniStatusLabel = computed(() => {
   if (!liveConnected.value) return "离线";
@@ -1339,21 +1574,25 @@ const liveBadgeClass = computed(() => {
 
 const livePillLabel = computed(() => {
   if (!liveConnected.value) return "实时定位";
+  if (!liveStatus.runActive) return "待机";
   if (!liveStatus.running) return "已暂停";
   const st = poseState.value?.status;
   if (st === "tracking" && poseState.value?.currentPose) {
-    return `${poseState.value.currentPose.floor}F 追踪中`;
+    return `${poseState.value.currentPose.floor}F 记录中`;
   }
   if (st === "transition") return "电梯过渡";
   if (liveStatus.captureState !== "ok") return "等待游戏";
-  return "定位中";
+  return "记录中";
 });
 
 const liveHeadline = computed(() => {
   if (!liveConnected.value) return "引擎未连接";
-  if (!liveStatus.running) return "实时定位已暂停";
+  if (!liveStatus.runActive) {
+    return liveStatus.runFinished ? "本局记录已结束" : "待机中 · 等待开始";
+  }
+  if (!liveStatus.running) return "记录已暂停";
   const st = poseState.value?.status;
-  if (st === "tracking") return "实时定位已锁定";
+  if (st === "tracking") return "路线记录已锁定";
   if (st === "transition") return "电梯 / 升降台过渡中";
   if (liveStatus.captureState !== "ok") return "等待游戏窗口";
   return "未检测到小地图 / 重定位中";
@@ -1456,24 +1695,6 @@ function chooseGlobalDropdownOption(val: string): void {
   cur.onSelect(val);
 }
 
-function openBooleanDropdown(
-  key: string,
-  current: boolean,
-  ev: MouseEvent,
-  onPick: (value: boolean) => void
-): void {
-  openGlobalDropdown(
-    key,
-    ev,
-    "default",
-    [
-      { value: "false", label: "关闭", active: !current },
-      { value: "true", label: "开启", active: current },
-    ],
-    (v) => onPick(v === "true")
-  );
-}
-
 function openRouteNodeDropdown(side: "from" | "to", ev: MouseEvent): void {
   if (!bundle.value) return;
   const currentId = side === "from" ? routeFromId.value : routeToId.value;
@@ -1540,10 +1761,10 @@ const activeCameraModeLabel = computed(() => {
 // Filters using exact pixel-identical 3D map icon assets
 const tacticalFilterList: Array<{ key: TacticalCategory; label: string; iconKey: MarkerIconKey }> = [
   { key: "power_switch", label: "总控电闸", iconKey: "power_switch" },
-  { key: "keycard", label: "门禁 / 房卡", iconKey: "keycard" },
+  { key: "keycard", label: "门禁房卡", iconKey: "keycard" },
   { key: "extraction", label: "撤离锚点", iconKey: "extraction" },
   { key: "event_pillar", label: "事件信标", iconKey: "event_pillar" },
-  { key: "boss", label: "终结之役 / Boss", iconKey: "boss" },
+  { key: "boss", label: "终结之役", iconKey: "boss" },
 ];
 
 // Default to clean game-like density: only essential landmarks shown; Bosses & 167 loot items toggleable on demand
@@ -1714,7 +1935,7 @@ function updateProjectedPins(): void {
   }
 
   // 2. Optional elevator icon badges
-  if (showElevatorPins.value && viewOpts.showLinks) {
+  if (showElevatorPins.value) {
     for (const lk of bundle.value.links.links) {
       if (lk.kind === "unverified_arc") continue;
       const card = linkToCard(lk);
@@ -1948,7 +2169,7 @@ function linkToCard(link: MapLink): DetailCard {
   return {
     id: link.id,
     badge: isArc
-      ? "实验层弧线（已确认·机制待验）"
+      ? "2F 隧道"
       : link.kind === "cross_floor_elevator"
       ? "跨层电梯"
       : "层内升降 / 电梯",
@@ -2030,6 +2251,7 @@ function toggleViewMenu(): void {
 }
 
 function selectFloorFromMenu(f: 0 | 1 | 2 | 3): void {
+  engine?.setOverviewFloorFilter(null, false);
   selectFloor(f);
   floorMenuOpen.value = false;
 }
@@ -2091,7 +2313,7 @@ function setStackOverview(stack: boolean): void {
   syncOptions();
 }
 
-function toggleViewOpt(key: "showRedRooms" | "showGateLights" | "showLinks" | "showUnverifiedArcs"): void {
+function toggleViewOpt(key: "showRedRooms" | "showGateLights" | "showLinks" | "showUnverifiedArcs" | "showZoneLabels"): void {
   viewOpts[key] = !viewOpts[key];
   syncOptions();
 }
@@ -2408,9 +2630,15 @@ function ingestLivePoseEvent(rawEvent: unknown): void {
 
   if (res.state.status === "tracking" && res.state.currentPose) {
     const p = res.state.currentPose;
-    const floorChanged = liveAutoFloor.value && activeFloor.value !== 0 && activeFloor.value !== p.floor;
+    const floorChanged =
+      liveAutoFloor.value &&
+      (routeFollowing.value ? activeFloor.value !== p.floor : activeFloor.value !== 0 && activeFloor.value !== p.floor);
     if (floorChanged) {
+      if (routeFollowing.value) engine?.setOverviewFloorFilter(null, false);
       selectFloor(p.floor, false);
+    }
+    if (routeFollowing.value && activeSavedRoute.value) {
+      checkRouteFollowNearbyStop(p.sublayerId, p.x, p.z);
     }
     if (liveFollowCamera.value && followYieldedByDrag.value) {
       if (engine?.isUserInteracting()) {
@@ -2507,6 +2735,792 @@ async function refreshLiveWindows(): Promise<void> {
   }
 }
 
+async function startLiveRun(): Promise<void> {
+  if (routeFollowing.value) {
+    stopSavedRouteFollow(false);
+  }
+  clearSavedRouteView();
+  saveRouteModalOpen.value = false;
+  draftRoute.value = null;
+  if (bundle.value) {
+    poseController = new PoseSessionController(bundle.value);
+    poseState.value = poseController.getState();
+    engine?.setPolishedTrail(null);
+    engine?.renderPoseState(poseState.value);
+    fallback2d?.renderPoseState(poseState.value);
+  }
+  hasAutoFramedFollow.value = false;
+  await sendLiveControl("start_run");
+}
+
+async function finishLiveRun(): Promise<void> {
+  await sendLiveControl("finish_run");
+}
+
+function openSaveRoutePrompt(draft: SavedRouteDoc | null, reason: "user_stop" | "video_eof"): void {
+  if (!draft || !draft.segments || draft.segments.length === 0) {
+    return;
+  }
+  draftRoute.value = draft;
+  saveRouteReason.value = reason;
+  saveRouteTitle.value = draft.title || "黑水基地跑图路线";
+  saveRouteDesc.value = draft.description || "";
+  saveRouteModalOpen.value = true;
+  engine?.setPolishedTrail(null);
+  engine?.renderSavedRoute(draft, null);
+}
+
+function dismissSaveRouteModal(): void {
+  saveRouteModalOpen.value = false;
+  if (!activeSavedRoute.value) {
+    engine?.renderSavedRoute(null);
+  }
+}
+
+function loadLocalStoredRoutes(): SavedRouteDoc[] {
+  try {
+    const raw = localStorage.getItem(LOCAL_ROUTES_STORAGE_KEY);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw) as SavedRouteDoc[];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveLocalStoredRoutes(docs: SavedRouteDoc[]): void {
+  try {
+    localStorage.setItem(LOCAL_ROUTES_STORAGE_KEY, JSON.stringify(docs));
+  } catch {
+    // ignore quota errors
+  }
+}
+
+async function refreshSavedRoutes(): Promise<void> {
+  const byId = new Map<string, SavedRouteSummary>();
+  const urls = isLocalLiveHost.value ? ["/api/routes", "./routes/index.json"] : ["./routes/index.json"];
+  for (const url of urls) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const data = (await resp.json()) as { routes?: SavedRouteSummary[] };
+      for (const r of data.routes ?? []) {
+        byId.set(r.id, r);
+      }
+      break;
+    } catch {
+      // try fallback
+    }
+  }
+  for (const doc of loadLocalStoredRoutes()) {
+    if (!byId.has(doc.id)) {
+      byId.set(doc.id, {
+        id: doc.id,
+        title: doc.title,
+        description: doc.description,
+        source: doc.source,
+        createdAt: doc.createdAt,
+        stats: doc.stats,
+      });
+    }
+  }
+  savedRoutes.value = Array.from(byId.values());
+}
+
+async function confirmSaveRoute(): Promise<void> {
+  if (!draftRoute.value || savingRoute.value) return;
+  savingRoute.value = true;
+  const payloadDoc: SavedRouteDoc = {
+    ...draftRoute.value,
+    title: saveRouteTitle.value.trim() || draftRoute.value.title || "黑水基地跑图路线",
+    description: saveRouteDesc.value.trim(),
+  };
+  let savedDoc: SavedRouteDoc = payloadDoc;
+  let persistedRemote = false;
+  if (isLocalLiveHost.value) {
+    try {
+      const resp = await fetch("/api/routes", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          id: payloadDoc.id,
+          title: payloadDoc.title,
+          description: payloadDoc.description,
+          route: payloadDoc,
+        }),
+      });
+      if (resp.ok) {
+        const data = (await resp.json()) as { route?: SavedRouteDoc };
+        if (data.route) savedDoc = data.route;
+        persistedRemote = true;
+      }
+    } catch {
+      // fallback to localStorage
+    }
+  }
+  if (!persistedRemote) {
+    const existing = loadLocalStoredRoutes().filter((d) => d.id !== savedDoc.id);
+    existing.unshift(savedDoc);
+    saveLocalStoredRoutes(existing);
+  }
+  savingRoute.value = false;
+  saveRouteModalOpen.value = false;
+  draftRoute.value = null;
+  await refreshSavedRoutes();
+  showSavedRouteDoc(savedDoc);
+  liveOpen.value = false;
+  routeTab.value = "saved";
+  routeOpen.value = true;
+}
+
+function stopSavedRoutePlay(): void {
+  savedRoutePlaying.value = false;
+  if (savedRouteRafId !== null) {
+    cancelAnimationFrame(savedRouteRafId);
+    savedRouteRafId = null;
+  }
+}
+
+function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
+  const BASE_WALK_SPEED = 28; // map units / sec at 1x (constant steady pace)
+  const STOP_DWELL_SEC = 1.6; // pause 1.6s at each combat / stay point with callout
+  const TRANSITION_DWELL_SEC = 1.3; // pause 1.3s at each elevator / platform transition
+  const segs = doc.segments ?? [];
+  if (segs.length === 0) return [];
+
+  // Map each stop to its closest vertex (segIdx, ptIdx) once so it triggers at the exact spot
+  const stopTriggerMap = new Map<string, typeof doc.stops>();
+  for (const st of doc.stops ?? []) {
+    let bestKey: string | null = null;
+    let bestScore = Infinity;
+    for (let sIdx = 0; sIdx < segs.length; sIdx++) {
+      const seg = segs[sIdx];
+      if (!seg || seg.length === 0 || seg[0].sublayerId !== st.sublayerId) continue;
+      for (let i = 0; i < seg.length; i++) {
+        const p = seg[i];
+        const d = Math.hypot(p.x - st.x, p.z - st.z);
+        const dt = Math.abs(p.tMs - (st.startMs + st.endMs) * 0.5) / 1000;
+        const score = d + dt * 0.4;
+        if (score < bestScore) {
+          bestScore = score;
+          bestKey = `${sIdx}:${i}`;
+        }
+      }
+    }
+    if (bestKey) {
+      const arr = stopTriggerMap.get(bestKey) ?? [];
+      arr.push(st);
+      stopTriggerMap.set(bestKey, arr);
+    }
+  }
+
+  // Match transitions sequentially to segment boundaries
+  const usedTr = new Set<number>();
+  const transitions = doc.transitions ?? [];
+  const phases: RoutePlayPhase[] = [];
+  let cursorSec = 0;
+
+  for (let sIdx = 0; sIdx < segs.length; sIdx++) {
+    const seg = segs[sIdx];
+    if (!seg || seg.length === 0) continue;
+
+    for (let i = 0; i < seg.length; i++) {
+      const p = seg[i];
+      // Trigger any combat/stay stop anchored at this vertex
+      const stopsHere = stopTriggerMap.get(`${sIdx}:${i}`);
+      if (stopsHere) {
+        for (const st of stopsHere) {
+          const tag =
+            st.kind === "loot"
+              ? "开箱"
+              : st.kind === "interact"
+                ? "机关"
+                : st.kind === "combat"
+                  ? "战斗"
+                  : "停留";
+          phases.push({
+            kind: "stop",
+            startSec: cursorSec,
+            endSec: cursorSec + STOP_DWELL_SEC,
+            segIdx: sIdx,
+            ptIdx: i,
+            floor: st.floor,
+            sublayerId: st.sublayerId,
+            x0: st.x,
+            y0: st.y,
+            z0: st.z,
+            x1: st.x,
+            y1: st.y,
+            z1: st.z,
+            yawDeg: phases[phases.length - 1]?.yawDeg ?? null,
+            progressMs: Math.max(p.tMs, st.startMs),
+            stopId: st.id,
+            calloutText: null,
+            banner: {
+              kind: st.kind,
+              tag,
+              title: st.label,
+              sub: st.detail || "",
+            },
+          });
+          cursorSec += STOP_DWELL_SEC;
+        }
+      }
+
+      if (i < seg.length - 1) {
+        const next = seg[i + 1];
+        const dx = next.x - p.x;
+        const dz = next.z - p.z;
+        const dist = Math.hypot(dx, dz);
+        if (dist < 0.05) continue;
+        const dur = Math.max(0.03, dist / BASE_WALK_SPEED);
+        const yaw = ((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
+        phases.push({
+          kind: "move",
+          startSec: cursorSec,
+          endSec: cursorSec + dur,
+          segIdx: sIdx,
+          ptIdx: i,
+          floor: p.floor,
+          sublayerId: p.sublayerId,
+          x0: p.x,
+          y0: p.y,
+          z0: p.z,
+          x1: next.x,
+          y1: next.y,
+          z1: next.z,
+          yawDeg: yaw,
+          progressMs: next.tMs,
+          stopId: null,
+          calloutText: null,
+          banner: null,
+        });
+        cursorSec += dur;
+      }
+    }
+
+    // Check boundary to next segment for elevator / platform transition
+    if (sIdx + 1 < segs.length && segs[sIdx + 1].length > 0) {
+      const lastP = seg[seg.length - 1];
+      const nextP = segs[sIdx + 1][0];
+      let matchedTrIdx = -1;
+      for (let ti = 0; ti < transitions.length; ti++) {
+        if (usedTr.has(ti)) continue;
+        const tr = transitions[ti];
+        if (tr.fromSublayerId === lastP.sublayerId && tr.toSublayerId === nextP.sublayerId) {
+          matchedTrIdx = ti;
+          break;
+        }
+      }
+      if (matchedTrIdx >= 0) {
+        usedTr.add(matchedTrIdx);
+        const tr = transitions[matchedTrIdx];
+        const toLabel = `${tr.toFloor}F ${sublayerDisplayName(tr.toSublayerId)}`;
+        phases.push({
+          kind: "transition",
+          startSec: cursorSec,
+          endSec: cursorSec + TRANSITION_DWELL_SEC,
+          segIdx: sIdx,
+          ptIdx: seg.length - 1,
+          floor: tr.fromFloor,
+          sublayerId: tr.fromSublayerId,
+          toFloor: tr.toFloor,
+          toSublayerId: tr.toSublayerId,
+          x0: tr.fromPos.x,
+          y0: tr.fromPos.y,
+          z0: tr.fromPos.z,
+          x1: tr.toPos.x,
+          y1: tr.toPos.y,
+          z1: tr.toPos.z,
+          yawDeg: null,
+          progressMs: tr.tMs,
+          stopId: null,
+          calloutText: tr.name,
+          banner: {
+            kind: "transition",
+            tag: tr.fromFloor !== tr.toFloor ? "跨层" : "换层",
+            title: `${tr.name} → ${toLabel}`,
+            sub: "",
+          },
+        });
+        cursorSec += TRANSITION_DWELL_SEC;
+      }
+    }
+  }
+
+  // Final arrival marker hold
+  const lastSeg = segs[segs.length - 1];
+  const endPt = lastSeg?.[lastSeg.length - 1];
+  if (endPt) {
+    phases.push({
+      kind: "end",
+      startSec: cursorSec,
+      endSec: cursorSec + 1.2,
+      segIdx: segs.length - 1,
+      ptIdx: lastSeg.length - 1,
+      floor: endPt.floor,
+      sublayerId: endPt.sublayerId,
+      x0: endPt.x,
+      y0: endPt.y,
+      z0: endPt.z,
+      x1: endPt.x,
+      y1: endPt.y,
+      z1: endPt.z,
+      yawDeg: phases[phases.length - 1]?.yawDeg ?? null,
+      progressMs: endPt.tMs,
+      stopId: null,
+      calloutText: null,
+      banner: {
+        kind: "end",
+        tag: "终点",
+        title: `${endPt.floor}F ${sublayerDisplayName(endPt.sublayerId)}`,
+        sub: "",
+      },
+    });
+  }
+
+  return phases;
+}
+
+function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
+  const doc = activeSavedRoute.value;
+  if (!doc || savedRoutePhases.length === 0) return;
+  const clamped = Math.max(0, Math.min(savedRouteTotalSec.value, sec));
+  savedRoutePlaySec.value = clamped;
+
+  // Locate active phase
+  let ph = savedRoutePhases[savedRoutePhases.length - 1];
+  for (let i = 0; i < savedRoutePhases.length; i++) {
+    if (clamped <= savedRoutePhases[i].endSec) {
+      ph = savedRoutePhases[i];
+      break;
+    }
+  }
+
+  const span = Math.max(1e-4, ph.endSec - ph.startSec);
+  const f = Math.max(0, Math.min(1, (clamped - ph.startSec) / span));
+
+  let floor = ph.floor;
+  let sublayerId = ph.sublayerId;
+  let x = ph.x0;
+  let y = ph.y0;
+  let z = ph.z0;
+  let drawFrac = 0;
+
+  if (ph.kind === "move") {
+    x = ph.x0 + (ph.x1 - ph.x0) * f;
+    y = ph.y0 + (ph.y1 - ph.y0) * f;
+    z = ph.z0 + (ph.z1 - ph.z0) * f;
+    drawFrac = f;
+  } else if (ph.kind === "transition" && f >= 0.55 && ph.toFloor && ph.toSublayerId) {
+    // Switch floor midway through the elevator pause so user sees entry -> exit cleanly
+    floor = ph.toFloor;
+    sublayerId = ph.toSublayerId;
+    x = ph.x1;
+    y = ph.y1;
+    z = ph.z1;
+  }
+
+  const nextStopId = ph.stopId ?? null;
+  if (nextStopId !== highlightedStopId.value) {
+    highlightedStopId.value = nextStopId;
+    engine?.renderSavedRoute(doc, nextStopId, showSavedStopLabels.value);
+  }
+  savedRouteBanner.value = ph.banner ?? null;
+  savedRoutePlayFloorLabel.value = ph.banner
+    ? ph.banner.title
+    : `${floor}F · ${sublayerDisplayName(sublayerId)}`;
+
+  const floorChanged = activeFloor.value !== 0 && activeFloor.value !== floor;
+  if (floorChanged) {
+    selectFloor(floor, false);
+  }
+  engine?.setSavedRoutePlaybackCursor({
+    floor,
+    sublayerId,
+    x,
+    y,
+    z,
+    yawDeg: ph.yawDeg,
+    drawSegIdx: ph.segIdx,
+    drawPtIdx: ph.ptIdx,
+    drawFrac,
+    progressMs: ph.progressMs,
+    calloutText: ph.calloutText ?? null,
+  });
+
+  if (followCam && !engine?.isUserInteracting()) {
+    if (floorChanged) {
+      engine?.frameFollowCamera(floor, sublayerId, { x, y, z }, {
+        halfSpanUnits: 44,
+        northUp: false,
+        keepZoom: true,
+      });
+    } else {
+      engine?.setFollowTarget(floor, sublayerId, { x, y, z }, ph.yawDeg);
+    }
+  }
+}
+
+function toggleSavedRoutePlay(): void {
+  if (!activeSavedRoute.value || savedRoutePhases.length === 0) return;
+  if (routeFollowing.value) {
+    stopSavedRouteFollow(false);
+  }
+  if (savedRoutePlaying.value) {
+    stopSavedRoutePlay();
+    return;
+  }
+  if (savedRoutePlaySec.value >= savedRouteTotalSec.value - 0.05) {
+    savedRoutePlaySec.value = 0;
+  }
+  savedRoutePlaying.value = true;
+  savedRouteLastTickTs = performance.now();
+  applySavedRoutePlaybackSec(savedRoutePlaySec.value, false);
+
+  const firstPh = savedRoutePhases.find((p) => savedRoutePlaySec.value <= p.endSec) ?? savedRoutePhases[0];
+  if (firstPh) {
+    if (activeFloor.value !== 0 && activeFloor.value !== firstPh.floor) {
+      selectFloor(firstPh.floor, false);
+    }
+    engine?.frameFollowCamera(
+      firstPh.floor,
+      firstPh.sublayerId,
+      { x: firstPh.x0, y: firstPh.y0, z: firstPh.z0 },
+      { halfSpanUnits: 44, northUp: false, keepZoom: false }
+    );
+  }
+
+  const tick = (nowTs: number) => {
+    if (!savedRoutePlaying.value || !activeSavedRoute.value) return;
+    const dtSec = Math.min(0.1, Math.max(0, (nowTs - savedRouteLastTickTs) / 1000));
+    savedRouteLastTickTs = nowTs;
+    // Keep dwell pauses readable (don't speed through 1.5s text popups at 4x!)
+    const curPh = savedRoutePhases.find((p) => savedRoutePlaySec.value <= p.endSec);
+    const effSpeed =
+      curPh && curPh.kind !== "move"
+        ? Math.min(1.35, Math.max(0.75, Math.sqrt(savedRoutePlaySpeed.value)))
+        : savedRoutePlaySpeed.value;
+    const nextSec = savedRoutePlaySec.value + dtSec * effSpeed;
+    if (nextSec >= savedRouteTotalSec.value) {
+      applySavedRoutePlaybackSec(savedRouteTotalSec.value, true);
+      stopSavedRoutePlay();
+      return;
+    }
+    applySavedRoutePlaybackSec(nextSec, true);
+    savedRouteRafId = requestAnimationFrame(tick);
+  };
+  savedRouteRafId = requestAnimationFrame(tick);
+}
+
+function cycleSavedRouteSpeed(): void {
+  const speeds = [0.5, 1, 2, 4];
+  const idx = speeds.indexOf(savedRoutePlaySpeed.value);
+  savedRoutePlaySpeed.value = speeds[(idx + 1) % speeds.length];
+}
+
+function toggleSavedStopLabels(): void {
+  showSavedStopLabels.value = !showSavedStopLabels.value;
+  if (activeSavedRoute.value) {
+    engine?.renderSavedRoute(activeSavedRoute.value, highlightedStopId.value, showSavedStopLabels.value);
+  }
+}
+
+function resetSavedRoutePlay(): void {
+  stopSavedRoutePlay();
+  savedRoutePlaySec.value = 0;
+  highlightedStopId.value = null;
+  savedRouteBanner.value = null;
+  savedRoutePlayFloorLabel.value = "完整路线总览";
+  if (activeSavedRoute.value) {
+    engine?.renderSavedRoute(activeSavedRoute.value, null, showSavedStopLabels.value);
+  }
+  engine?.setSavedRoutePlaybackCursor(null);
+}
+
+function onSavedRouteScrub(ev: Event): void {
+  const val = Number((ev.target as HTMLInputElement).value);
+  applySavedRoutePlaybackSec(val, true);
+}
+
+function getRouteFloors(doc: SavedRouteDoc): Array<1 | 2 | 3> {
+  const set = new Set<1 | 2 | 3>();
+  for (const seg of doc.segments ?? []) {
+    for (const p of seg) set.add(p.floor);
+  }
+  if (set.size === 0) {
+    for (const f of doc.stats?.floors ?? []) {
+      if (f === 1 || f === 2 || f === 3) set.add(f);
+    }
+  }
+  return Array.from(set).sort((a, b) => a - b);
+}
+
+function fitActiveSavedRouteFloors(): void {
+  const doc = activeSavedRoute.value;
+  if (!doc) return;
+  const floors = getRouteFloors(doc);
+  if (floors.length > 1) {
+    engine?.setOverviewFloorFilter(floors, false);
+    selectFloor(0, true);
+  } else if (floors.length === 1) {
+    engine?.setOverviewFloorFilter(null, false);
+    selectFloor(floors[0], true);
+  } else {
+    engine?.setOverviewFloorFilter(null, false);
+    selectFloor(0, true);
+  }
+}
+
+function checkRouteFollowNearbyStop(sublayerId: string, x: number, z: number): void {
+  const doc = activeSavedRoute.value;
+  if (!doc || !doc.stops?.length) return;
+  let nearest: (typeof doc.stops)[number] | null = null;
+  let bestD = 7.5;
+  for (const st of doc.stops) {
+    if (st.sublayerId !== sublayerId) continue;
+    const d = Math.hypot(st.x - x, st.z - z);
+    if (d < bestD) {
+      bestD = d;
+      nearest = st;
+    }
+  }
+  const nextId = nearest ? nearest.id : null;
+  if (nextId !== highlightedStopId.value) {
+    highlightedStopId.value = nextId;
+    engine?.renderSavedRoute(doc, nextId, showSavedStopLabels.value);
+  }
+  if (nearest && !routeFollowVisitedStops.has(nearest.id)) {
+    routeFollowVisitedStops.add(nearest.id);
+    const tag =
+      nearest.kind === "loot"
+        ? "开箱"
+        : nearest.kind === "interact"
+          ? "机关"
+          : nearest.kind === "combat"
+            ? "战斗"
+            : "停留";
+    savedRouteBanner.value = {
+      kind: nearest.kind,
+      tag,
+      title: nearest.label,
+      sub: nearest.detail || "",
+    };
+    if (routeFollowBannerTimer !== null) clearTimeout(routeFollowBannerTimer);
+    routeFollowBannerTimer = window.setTimeout(() => {
+      savedRouteBanner.value = null;
+      routeFollowBannerTimer = null;
+    }, 2600);
+  }
+}
+
+function stopSavedRouteFollow(restoreOverview = true): void {
+  if (!routeFollowing.value) return;
+  routeFollowing.value = false;
+  routeFollowVisitedStops.clear();
+  if (routeFollowBannerTimer !== null) {
+    clearTimeout(routeFollowBannerTimer);
+    routeFollowBannerTimer = null;
+  }
+  savedRouteBanner.value = null;
+  highlightedStopId.value = null;
+  if (routeFollowStartedLive) {
+    routeFollowStartedLive = false;
+    if (liveConnected.value) {
+      void sendLiveControl("discard_run");
+    }
+    engine?.setPolishedTrail(null);
+    engine?.renderPoseState(null);
+    fallback2d?.renderPoseState(null);
+  }
+  if (activeSavedRoute.value) {
+    engine?.renderSavedRoute(activeSavedRoute.value, null, showSavedStopLabels.value);
+    if (restoreOverview) {
+      fitActiveSavedRouteFloors();
+    }
+  }
+}
+
+async function toggleSavedRouteFollow(): Promise<void> {
+  if (!activeSavedRoute.value) return;
+  if (routeFollowing.value) {
+    stopSavedRouteFollow(true);
+    return;
+  }
+  resetSavedRoutePlay();
+  routeFollowing.value = true;
+  routeFollowVisitedStops.clear();
+  savedRouteBanner.value = null;
+  liveFollowCamera.value = true;
+  liveAutoFloor.value = true;
+  followYieldedByDrag.value = false;
+
+  const startPt = activeSavedRoute.value.segments[0]?.[0];
+  const curPose = poseState.value?.currentPose;
+  const targetFloor = curPose?.floor ?? startPt?.floor ?? 1;
+  engine?.setOverviewFloorFilter(null, false);
+  selectFloor(targetFloor, false);
+  if (curPose) {
+    engine?.frameFollowCamera(curPose.floor, curPose.sublayerId, { x: curPose.x, y: curPose.y, z: curPose.z }, {
+      halfSpanUnits: 36,
+      northUp: false,
+      keepZoom: false,
+    });
+  } else if (startPt) {
+    engine?.frameFollowCamera(startPt.floor, startPt.sublayerId, { x: startPt.x, y: startPt.y, z: startPt.z }, {
+      halfSpanUnits: 40,
+      northUp: false,
+      keepZoom: false,
+    });
+  }
+
+  if (isLocalLiveHost.value) {
+    if (!liveConnected.value) {
+      connectLiveWs(true);
+      return;
+    }
+    engine?.setPolishedTrail(null);
+    if (!liveStatus.running) {
+      routeFollowStartedLive = true;
+      if (bundle.value) {
+        poseController = new PoseSessionController(bundle.value);
+        poseState.value = poseController.getState();
+        engine?.renderPoseState(poseState.value);
+      }
+      hasAutoFramedFollow.value = false;
+      await sendLiveControl("start_run");
+    }
+  }
+}
+
+function showSavedRouteDoc(doc: SavedRouteDoc): void {
+  stopSavedRoutePlay();
+  stopSavedRouteFollow(false);
+  activeSavedRoute.value = doc;
+  highlightedStopId.value = null;
+  savedTimelineOpen.value = false;
+  savedRouteBanner.value = null;
+  savedRoutePhases = buildConstantSpeedRoutePhases(doc);
+  savedRouteTotalSec.value = savedRoutePhases.length > 0 ? savedRoutePhases[savedRoutePhases.length - 1].endSec : 0;
+  savedRoutePlaySec.value = 0;
+  savedRoutePlayFloorLabel.value = "完整路线总览";
+  if (poseState.value && !liveStatus.runActive) {
+    engine?.setPolishedTrail(null);
+    engine?.renderPoseState(null);
+  }
+  // Display ONLY the floors visited by this route together (e.g., 1F + 2F without unused 3F)
+  const floors = getRouteFloors(doc);
+  if (floors.length > 1) {
+    engine?.setOverviewFloorFilter(floors, false);
+    activeFloor.value = 0;
+    activeSublayer.value = null;
+    engine?.setFloorAndSublayer(0, null, true);
+    fallback2d?.setFloorAndSublayer(0, null);
+  } else if (floors.length === 1) {
+    engine?.setOverviewFloorFilter(null, false);
+    selectFloor(floors[0], true);
+  }
+  engine?.renderSavedRoute(doc, null, showSavedStopLabels.value);
+  engine?.setSavedRoutePlaybackCursor(null);
+}
+
+async function loadAndShowSavedRoute(id: string): Promise<void> {
+  const localHit = loadLocalStoredRoutes().find((d) => d.id === id);
+  const urls = isLocalLiveHost.value ? [`/api/routes/${id}`, `./routes/${id}.json`] : [`./routes/${id}.json`];
+  for (const url of urls) {
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const doc = (await resp.json()) as SavedRouteDoc;
+      showSavedRouteDoc(doc);
+      return;
+    } catch {
+      // try next
+    }
+  }
+  if (localHit) {
+    showSavedRouteDoc(localHit);
+  }
+}
+
+function clearSavedRouteView(): void {
+  stopSavedRoutePlay();
+  stopSavedRouteFollow(false);
+  activeSavedRoute.value = null;
+  highlightedStopId.value = null;
+  savedRouteBanner.value = null;
+  savedRoutePhases = [];
+  engine?.setOverviewFloorFilter(null, false);
+  engine?.setSavedRoutePlaybackCursor(null);
+  engine?.renderSavedRoute(null);
+}
+
+async function deleteSavedRoute(id: string): Promise<void> {
+  if (isLocalLiveHost.value) {
+    try {
+      await fetch(`/api/routes/${id}`, { method: "DELETE" });
+    } catch {
+      // ignore
+    }
+  }
+  saveLocalStoredRoutes(loadLocalStoredRoutes().filter((d) => d.id !== id));
+  if (activeSavedRoute.value?.id === id) {
+    clearSavedRouteView();
+  }
+  await refreshSavedRoutes();
+}
+
+function exportSavedRouteJson(doc: SavedRouteDoc): void {
+  const blob = new Blob([JSON.stringify(doc, null, 2)], { type: "application/json;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${doc.id}.json`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function openSavedRoutesTab(): void {
+  routeTab.value = "saved";
+  void refreshSavedRoutes();
+}
+
+function focusSavedRouteTimelineItem(item: RouteTimelineEntry): void {
+  stopSavedRoutePlay();
+  if (activeSavedRoute.value && savedRoutePhases.length > 0) {
+    let targetPhase: RoutePlayPhase | undefined;
+    if (item.id) {
+      targetPhase = savedRoutePhases.find((p) => p.stopId === item.id);
+    } else if (item.kind === "start") {
+      targetPhase = savedRoutePhases[0];
+    } else if (item.kind === "end") {
+      targetPhase = savedRoutePhases[savedRoutePhases.length - 1];
+    } else if (item.kind === "transition") {
+      targetPhase = savedRoutePhases.find(
+        (p) => p.kind === "transition" && Math.abs(p.progressMs - item.tMs) <= 2000
+      );
+    }
+    if (targetPhase) {
+      applySavedRoutePlaybackSec(targetPhase.startSec + 0.05, false);
+      engine?.frameFollowCamera(
+        targetPhase.floor,
+        targetPhase.sublayerId,
+        { x: targetPhase.x0, y: targetPhase.y0, z: targetPhase.z0 },
+        { halfSpanUnits: 36, northUp: false, keepZoom: false }
+      );
+      return;
+    }
+  }
+  if (activeFloor.value !== 0 && activeFloor.value !== item.floor) {
+    selectFloor(item.floor, false);
+  }
+  engine?.frameFollowCamera(item.floor, item.sublayerId, { x: item.x, y: item.y, z: item.z }, {
+    halfSpanUnits: 34,
+    northUp: false,
+    keepZoom: false,
+  });
+}
+
 async function sendLiveControl(action: string, extra: Record<string, unknown> = {}): Promise<void> {
   if (liveWs && liveWs.readyState === WebSocket.OPEN) {
     liveWs.send(JSON.stringify({ action, ...extra }));
@@ -2597,12 +3611,27 @@ function connectLiveWs(manual = false): void {
           status?: Record<string, unknown>;
           event?: unknown;
           lastEvent?: unknown;
+          polished?: PolishedTrailPayload | null;
+          draftRoute?: SavedRouteDoc | null;
+          reason?: "user_stop" | "video_eof";
         };
         if (msg.status) applyLiveStatusPayload(msg.status);
         if (msg.type === "pose" && msg.event) {
           ingestLivePoseEvent(msg.event);
-        } else if (msg.type === "hello" && msg.lastEvent) {
-          ingestLivePoseEvent(msg.lastEvent);
+        } else if (msg.type === "trail_polished" && msg.polished) {
+          if (!routeFollowing.value) {
+            engine?.setPolishedTrail(msg.polished);
+          }
+        } else if (msg.type === "run_finished") {
+          if (routeFollowing.value && routeFollowStartedLive) {
+            routeFollowStartedLive = false;
+            stopSavedRouteFollow(true);
+          } else {
+            openSaveRoutePrompt(msg.draftRoute ?? null, msg.reason ?? "user_stop");
+          }
+        } else if (msg.type === "hello") {
+          if (msg.polished && !routeFollowing.value) engine?.setPolishedTrail(msg.polished);
+          if (msg.lastEvent) ingestLivePoseEvent(msg.lastEvent);
         }
       } catch {
         // ignore malformed message
@@ -2851,6 +3880,7 @@ onMounted(async () => {
     if (shareInit.floor) selectFloor(shareInit.floor, !shareInit.poi);
     if (shareInit.layer) selectSublayer(shareInit.layer, false);
     if (shareInit.poi) locatePoiById(shareInit.poi);
+    void refreshSavedRoutes();
     if (isLocalLiveHost.value) {
       connectLiveWs(false);
       try {
@@ -2886,6 +3916,8 @@ watch(replayOpen, (open) => {
 
 onBeforeUnmount(() => {
   stopReplayPlay();
+  stopSavedRoutePlay();
+  if (routeFollowBannerTimer !== null) clearTimeout(routeFollowBannerTimer);
   disconnectLiveWs();
   if (toastTimer !== null) clearTimeout(toastTimer);
   window.removeEventListener("resize", handleResize);
@@ -3056,7 +4088,17 @@ onBeforeUnmount(() => {
 .zzz-brand-group {
   display: flex;
   align-items: center;
-  padding-left: 4px;
+  gap: 6px;
+  padding-left: 2px;
+}
+.brand-logo {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  display: block;
+  object-fit: contain;
+  transform: translateY(-1px);
+  filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.16));
 }
 .brand-titles {
   display: flex;
@@ -3066,7 +4108,7 @@ onBeforeUnmount(() => {
   margin: 0;
   font-size: 22px;
   font-weight: 900;
-  line-height: 1.15;
+  line-height: 1.08;
   color: #ffffff;
   letter-spacing: 0.8px;
   -webkit-text-stroke: 4.5px #121214;
@@ -3076,9 +4118,10 @@ onBeforeUnmount(() => {
 .map-subtitle {
   font-size: 10px;
   font-weight: 900;
+  line-height: 1;
   letter-spacing: 1px;
   color: #4b4a47;
-  margin-top: 2px;
+  margin-top: 3px;
 }
 
 /* Authentic ZZZ Action Capsule Buttons (thick gray outer rim #4A4C52 + recessed black seam + pitch-black #0F1012 core) */
@@ -3159,13 +4202,13 @@ onBeforeUnmount(() => {
 .live-popover {
   top: 74px;
   right: 18px;
-  width: 344px;
+  width: 312px;
   max-height: calc(100vh - 150px);
 }
 .live-tray {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 11px;
 }
 .disclaimer-backdrop {
   position: fixed;
@@ -3557,29 +4600,29 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   gap: 8px;
-  padding: 8px 11px;
-  border-radius: 9px;
-  border: 1.5px solid #35373d;
-  background: #1c1d21;
-  color: #e4e7ee;
-  font-size: 12.5px;
+  padding: 6px 4px;
+  border-radius: 7px;
+  border: none;
+  background: transparent;
+  color: #aeb5c2;
+  font-size: 13px;
   font-weight: 700;
   text-decoration: none;
-  transition: border-color 0.14s ease, color 0.14s ease;
+  transition: color 0.14s ease, background-color 0.14s ease;
 }
 .settings-github-link svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
   flex: none;
 }
 .settings-github-link .gh-ext {
   margin-left: auto;
-  color: #8b95a5;
+  color: #7d8594;
   font-size: 12px;
 }
 .settings-github-link:hover {
-  border-color: #d8df00;
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.05);
 }
 .pill-text {
   flex: 1;
@@ -4043,13 +5086,13 @@ onBeforeUnmount(() => {
   border-color: #8f3a3f;
   color: #ffc2c4;
 }
-/* === POPOVERS (Unified ZZZ Hardware Shell for Legend / Route / Settings / Share / Replay) === */
+/* === POPOVERS (Clean Single-Surface Minimal Panels for Live / Route / Legend / Settings) === */
 .zzz-popover {
   position: absolute;
   top: 74px;
   right: 18px;
-  width: 356px;
-  max-height: calc(100vh - 166px);
+  width: 320px;
+  max-height: calc(100vh - 150px);
   z-index: 24;
   display: flex;
   flex-direction: column;
@@ -4057,76 +5100,43 @@ onBeforeUnmount(() => {
 .pop-sec {
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
+}
+.sec-divider {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 10px;
 }
 .pop-sec-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
   font-size: 11.5px;
-  font-weight: 900;
-  color: var(--text-muted);
+  font-weight: 700;
+  color: #a9afb9;
 }
 .text-action {
   border: none;
   background: transparent;
-  color: var(--accent-lime);
-  font-weight: 900;
-  font-size: 11.5px;
+  padding: 0;
+  color: #dce230;
+  font-weight: 700;
+  font-size: 12px;
   cursor: pointer;
 }
-
-.preset-row {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 6px;
-}
-.preset-btn {
-  height: 32px;
-  border-radius: 999px;
-  border: 2px solid #0c0c0e;
-  background: var(--ui-card);
-  color: #d4d3ce;
-  font-size: 12.5px;
-  font-weight: 900;
-  line-height: 1;
-  cursor: pointer;
-  transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
-}
-.preset-btn:hover {
-  background: var(--ui-card-hover);
-}
-.preset-btn:active {
-  transform: scale(0.95);
-}
-.preset-btn.active {
-  position: relative;
-  isolation: isolate;
-  background: transparent;
-  color: #0b0c0e;
-  border-color: transparent;
-}
-.preset-btn.active::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  z-index: -1;
-  border-radius: inherit;
-  border: 2px solid #0b0b0d;
-  animation: zzz-accent-breathe 1.52s ease-in-out infinite;
-  will-change: background-color;
+.text-action:hover {
+  color: #eef55c;
 }
 
-/* Official ZZZ Unified Dark Hardware Shell (Top Bar + Mathematically Centered Red SVG X + Recessed Tray) */
+/* Clean Unified Panel Shell (Matches bottom-left #2f3033 matte charcoal tone) */
 .zzz-legend-shell {
   padding: 0;
-  width: 356px;
-  border-radius: 18px;
-  background: #141518;
-  border: 2.8px solid #09090b;
+  width: 320px;
+  border-radius: 16px;
+  background: #2f3033;
+  border: 1.8px solid #141517;
   box-shadow:
-    0 16px 36px rgba(15, 14, 12, 0.48),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 14px 32px rgba(14, 13, 11, 0.42),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   overflow: hidden;
   gap: 0;
 }
@@ -4134,13 +5144,37 @@ onBeforeUnmount(() => {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 12px 16px;
-  background: #090a0c;
-  border-bottom: 2px solid #1e2024;
-  font-size: 16px;
-  font-weight: 900;
+  padding: 11px 14px;
+  background: transparent;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #f6f7f9;
+  letter-spacing: 0.3px;
+}
+.panel-close-btn {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border: none;
+  border-radius: 7px;
+  background: transparent;
+  color: #aeb4be;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.panel-close-btn svg {
+  width: 14px;
+  height: 14px;
+  display: block;
+}
+.panel-close-btn:hover {
   color: #ffffff;
-  letter-spacing: 0.6px;
+  background: rgba(255, 255, 255, 0.1);
 }
 .zzz-red-x {
   width: 36px;
@@ -4158,7 +5192,7 @@ onBeforeUnmount(() => {
   box-shadow:
     0 0 0 1.4px #d4311c,
     inset 0 1px 0 rgba(255, 200, 190, 0.34);
-  transition: transform 0.12s ease, filter 0.12s ease;
+  transition: transform 0.12s ease, background 0.14s ease;
 }
 .zzz-red-x svg {
   width: 14px;
@@ -4166,25 +5200,382 @@ onBeforeUnmount(() => {
   display: block;
 }
 .zzz-red-x:hover {
-  filter: brightness(1.1);
+  background: linear-gradient(180deg, #f34d39 0%, #cf291c 100%);
 }
 .zzz-red-x:active {
   transform: scale(0.92);
 }
 .legend-tray {
-  margin: 10px;
-  padding: 12px;
-  border-radius: 13px;
-  background: #0c0d0f;
-  border: 1.5px solid #26282e;
+  margin: 0;
+  padding: 12px 14px 14px;
+  border-radius: 0;
+  background: transparent;
+  border: none;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 11px;
   overflow-y: auto;
-  max-height: calc(100vh - 230px);
+  max-height: calc(100vh - 196px);
 }
 
-/* Official ZZZ Settings Rows with 开启 / 关闭 Capsule Dropdowns (No Toggle Switches) */
+/* Segmented Control */
+.seg-track {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  padding: 3px;
+  border-radius: 9px;
+  background: rgba(0, 0, 0, 0.24);
+}
+.seg-track.three {
+  grid-template-columns: repeat(3, 1fr);
+}
+.seg-item {
+  border: none;
+  border-radius: 7px;
+  padding: 6px 8px;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b4bac4;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.14s ease, color 0.14s ease;
+}
+.seg-item:hover {
+  color: #f0f2f5;
+}
+.seg-item.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #ffffff;
+}
+
+/* Flat Popover Buttons */
+.ui-btn-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ui-btn-row.planner-btns {
+  grid-template-columns: 1.6fr 1fr;
+}
+.ui-btn {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.22);
+  color: #f2f4f7;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.ui-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.ui-btn.mini {
+  height: 30px;
+  font-size: 12px;
+  padding: 0 8px;
+}
+.ui-btn-accent {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+.ui-btn-accent:hover {
+  background: rgba(255, 255, 255, 0.17);
+  border-color: rgba(220, 226, 48, 0.55);
+  color: #ffffff;
+}
+.ui-btn-danger {
+  background: rgba(239, 68, 68, 0.16);
+  border-color: rgba(239, 68, 68, 0.45);
+  color: #fca5a5;
+}
+.ui-btn-danger:hover {
+  background: rgba(239, 68, 68, 0.26);
+  border-color: rgba(239, 68, 68, 0.65);
+  color: #ffffff;
+}
+
+/* Flat Toggle Switch Rows */
+.flat-switch-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.flat-switch-row {
+  width: 100%;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  padding: 7px 6px;
+  color: #e4e7ee;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.12s ease;
+}
+.flat-switch-row:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.flat-switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+.flat-switch-copy strong {
+  font-size: 13px;
+  font-weight: 700;
+  color: #edf0f5;
+  line-height: 1.25;
+}
+.flat-switch-copy strong.dev-label {
+  color: #c9cf24;
+}
+.flat-switch-copy small {
+  font-size: 11px;
+  font-weight: 500;
+  color: #a1a7b2;
+  line-height: 1.25;
+}
+.ui-switch {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.36);
+  flex: none;
+  transition: background-color 0.16s ease;
+}
+.ui-switch::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #d8dce3;
+  transition: transform 0.16s ease, background-color 0.16s ease;
+}
+.ui-switch.on {
+  background: #c9cf24;
+}
+.ui-switch.on::after {
+  transform: translateX(15px);
+  background: #0e1013;
+}
+
+/* Flat Select Trigger */
+.ui-select-trigger {
+  width: 100%;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.22);
+  color: #f2f4f7;
+  font-size: 13px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease;
+}
+.ui-select-trigger:hover,
+.ui-select-trigger.open {
+  border-color: rgba(201, 207, 36, 0.7);
+  background: rgba(0, 0, 0, 0.3);
+}
+.ui-select-val {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.ui-floor-pill {
+  font-size: 11px;
+  font-weight: 800;
+  color: #c9cf24;
+  flex: none;
+}
+.ui-select-caret {
+  width: 11px;
+  height: 11px;
+  color: #8f96a3;
+  flex: none;
+  transition: transform 0.15s ease;
+}
+.ui-select-caret.open {
+  transform: rotate(180deg);
+}
+
+/* Clean Legend 2-Column Flat Grid */
+.legend-popover {
+  width: 326px;
+}
+.legend-flat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+}
+.legend-flat-item {
+  height: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: none;
+  background: rgba(0, 0, 0, 0.18);
+  color: #f2f4f7;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: opacity 0.14s ease, background-color 0.14s ease;
+}
+.legend-flat-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.legend-flat-item.off {
+  opacity: 0.38;
+  background: transparent;
+}
+.leg-ico {
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+  flex: none;
+}
+.leg-name {
+  flex: 1;
+  text-align: left;
+  font-size: 12.5px;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leg-cnt {
+  font: 700 11.5px Consolas, monospace;
+  color: #b4bac4;
+  flex: none;
+}
+.scene-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.scene-chip {
+  height: 28px;
+  padding: 0 9px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.14);
+  color: #aeb4be;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background-color 0.14s ease, color 0.14s ease;
+}
+.scene-chip:hover {
+  color: #f2f4f7;
+  border-color: rgba(255, 255, 255, 0.24);
+}
+.scene-chip.on {
+  background: rgba(201, 207, 36, 0.18);
+  border-color: rgba(201, 207, 36, 0.55);
+  color: #ffffff;
+}
+.sw-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  flex: none;
+}
+
+/* Clean Live Summary (No outer card frame) */
+.live-summary {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.live-summary-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.live-summary-row strong {
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.live-summary-row code {
+  font-size: 11.5px;
+  color: #8f96a3;
+  flex: none;
+}
+.live-summary-sub {
+  font-size: 12px;
+  color: #9ba2af;
+  padding-left: 16px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.live-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c727f;
+  flex: none;
+}
+.live-status-dot.tone-ok {
+  background: #22e58b;
+  box-shadow: 0 0 8px rgba(34, 229, 139, 0.65);
+}
+.live-status-dot.tone-warn {
+  background: #ffd326;
+}
+.live-status-dot.tone-wait {
+  background: #f59e0b;
+}
+.live-run-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: #9ad7e6;
+}
+
 .setting-capsule-list {
   display: flex;
   flex-direction: column;
@@ -5237,6 +6628,13 @@ onBeforeUnmount(() => {
     left: 14px;
     right: 14px;
   }
+  .zzz-brand-group {
+    gap: 5px;
+  }
+  .brand-logo {
+    width: 30px;
+    height: 30px;
+  }
   .map-title {
     font-size: 17px;
     -webkit-text-stroke: 3.5px #121214;
@@ -5360,6 +6758,13 @@ onBeforeUnmount(() => {
     flex-wrap: wrap;
     gap: 8px;
   }
+  .zzz-brand-group {
+    gap: 5px;
+  }
+  .brand-logo {
+    width: 28px;
+    height: 28px;
+  }
   .map-title {
     font-size: 16px;
   }
@@ -5458,5 +6863,544 @@ onBeforeUnmount(() => {
   .zzz-card-shell {
     max-height: min(56vh, calc(100vh - 122px));
   }
+}
+
+/* === RUN LIFECYCLE, SAVE MODAL & ROUTE ARCHIVE REVIEW === */
+.route-play-banner {
+  position: absolute;
+  top: 76px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  pointer-events: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(15, 16, 20, 0.94);
+  border: 2px solid #e4ec00;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+  max-width: min(460px, calc(100vw - 36px));
+}
+.route-play-banner.banner-loot {
+  border-color: #22c55e;
+}
+.route-play-banner.banner-interact {
+  border-color: #38bdf8;
+}
+.route-play-banner.banner-combat {
+  border-color: #ff4d4f;
+}
+.route-play-banner.banner-stay {
+  border-color: #f59e0b;
+}
+.route-play-banner.banner-transition {
+  border-color: #38bdf8;
+}
+.route-play-banner.banner-end {
+  border-color: #22c55e;
+}
+.rpb-tag {
+  flex: none;
+  padding: 4px 9px;
+  border-radius: 7px;
+  font-size: 12.5px;
+  font-weight: 900;
+  background: #e4ec00;
+  color: #0e1013;
+}
+.banner-loot .rpb-tag { background: #22c55e; color: #071b0e; }
+.banner-interact .rpb-tag { background: #38bdf8; color: #061826; }
+.banner-combat .rpb-tag { background: #ff4d4f; color: #ffffff; }
+.banner-stay .rpb-tag { background: #f59e0b; color: #1a1204; }
+.banner-transition .rpb-tag { background: #38bdf8; color: #061826; }
+.banner-end .rpb-tag { background: #22c55e; color: #071b0e; }
+.rpb-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.rpb-copy strong {
+  font-size: 14.5px;
+  color: #ffffff;
+  line-height: 1.3;
+}
+.rpb-copy small {
+  font-size: 12.5px;
+  color: #c2c8d2;
+  line-height: 1.35;
+}
+.route-popover {
+  width: 344px;
+}
+.route-result-flat {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+}
+.route-ok {
+  font-size: 13px;
+}
+.route-list {
+  font-size: 12.5px;
+  gap: 5px;
+}
+.zzz-btn.danger {
+  background: linear-gradient(180deg, #ff5b57, #d9363e);
+  color: #ffffff;
+  border-color: #ff7875;
+}
+.zzz-btn.danger:hover {
+  filter: brightness(1.08);
+}
+.live-run-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 8px 11px;
+  border-radius: 8px;
+  background: rgba(40, 199, 230, 0.08);
+  border: 1px solid rgba(40, 199, 230, 0.28);
+  font-size: 13px;
+  color: #cfeff7;
+}
+.live-run-meta small {
+  color: #9cb5bf;
+  font-size: 11.5px;
+}
+.save-route-modal {
+  max-width: 500px;
+  width: calc(100vw - 32px);
+}
+.save-route-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 13px;
+  color: #e6e8ec;
+}
+.save-route-lead {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d0d4dc;
+}
+.save-route-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+.save-route-chips span,
+.saved-active-chips span {
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #23252a;
+  border: 1px solid #3c4048;
+  color: #e4ec00;
+}
+.save-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: #dce0e6;
+}
+.save-field input,
+.save-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border-radius: 8px;
+  border: 1.5px solid #3c4048;
+  background: #141518;
+  color: #ffffff;
+  padding: 9px 11px;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  outline: none;
+}
+.save-field input:focus,
+.save-field textarea:focus {
+  border-color: #e4ec00;
+}
+.save-route-actions {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 10px;
+  margin-top: 4px;
+}
+.route-tab-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  padding: 4px;
+  border-radius: 10px;
+  background: #141518;
+  border: 1px solid #30333a;
+}
+.route-tab-btn {
+  border: none;
+  border-radius: 7px;
+  padding: 8px 10px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #a6adb9;
+  background: transparent;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+.route-tab-btn.active {
+  background: #e4ec00;
+  color: #0e1013;
+}
+.tab-count {
+  font-size: 11px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  color: inherit;
+}
+.saved-detail-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-back-btn {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: #b4bac4;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.saved-back-btn:hover {
+  color: #ffffff;
+}
+.saved-floor-meta {
+  font-size: 12px;
+  font-weight: 700;
+  color: #dce230;
+  letter-spacing: 0.3px;
+}
+.saved-title-block {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.saved-title-block strong {
+  font-size: 15.5px;
+  line-height: 1.35;
+  color: #ffffff;
+}
+.saved-title-block p {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #b0b6c0;
+}
+.route-mode-btns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+.ui-btn-play {
+  background: rgba(0, 0, 0, 0.24);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f2f4f7;
+}
+.ui-btn-play:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.ui-btn-play.active {
+  background: rgba(220, 226, 48, 0.12);
+  border-color: rgba(220, 226, 48, 0.55);
+  color: #eef28a;
+}
+.ui-btn-follow {
+  background: rgba(0, 0, 0, 0.24);
+  border-color: rgba(255, 255, 255, 0.15);
+  color: #f2f4f7;
+}
+.ui-btn-follow:hover {
+  background: rgba(34, 229, 139, 0.15);
+  border-color: rgba(34, 229, 139, 0.5);
+  color: #ffffff;
+}
+.ui-btn-follow.active {
+  background: rgba(34, 229, 139, 0.2);
+  border-color: #22e58b;
+  color: #8af8c5;
+}
+.follow-status-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: #c9d1dd;
+}
+.follow-status-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved-scrubber-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.saved-scrubber {
+  width: 100%;
+  accent-color: #c9cf24;
+  cursor: pointer;
+}
+.saved-time-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+  color: #b4bcc9;
+}
+.saved-time-row span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved-play-tools {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex: none;
+}
+.saved-play-tools code {
+  font-size: 12px;
+  font-weight: 700;
+  color: #c9cf24;
+}
+.mini-text-btn {
+  border: none;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #dde1e8;
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  cursor: pointer;
+}
+.mini-text-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+.saved-util-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+}
+.util-link {
+  border: none;
+  background: transparent;
+  padding: 2px 0;
+  color: #b4bac4;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.util-link:hover {
+  color: #ffffff;
+}
+.util-link.on {
+  color: #dce230;
+}
+.util-sep {
+  color: #676c76;
+  user-select: none;
+}
+.saved-tl-section {
+  border-top: 1px solid rgba(255, 255, 255, 0.07);
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.saved-tl-toggle {
+  border: none;
+  background: transparent;
+  padding: 3px 0;
+  color: #aeb5c2;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.saved-tl-toggle:hover {
+  color: #ffffff;
+}
+.tl-arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+.tl-arrow.open {
+  transform: rotate(180deg);
+}
+.saved-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-timeline {
+  list-style: none;
+  margin: 2px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.saved-timeline li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px;
+  border-radius: 7px;
+  background: transparent;
+  border: none;
+  font-size: 13px;
+  color: #dfe3eb;
+  cursor: pointer;
+}
+.saved-timeline li:hover,
+.saved-timeline li.active {
+  background: rgba(201, 207, 36, 0.12);
+  color: #ffffff;
+}
+.tl-badge {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.tl-start { background: #22c55e; color: #081a0e; }
+.tl-end { background: #38bdf8; color: #071926; }
+.tl-loot { background: #22c55e; color: #071b0e; }
+.tl-interact { background: #38bdf8; color: #061826; }
+.tl-combat { background: #ff4d4f; color: #ffffff; }
+.tl-stay { background: #f59e0b; color: #1b1304; }
+.tl-transition { background: #c9cf24; color: #111214; }
+.tl-label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-weight: 600;
+}
+.tl-time {
+  font-size: 12px;
+  color: #8b929f;
+}
+.saved-empty {
+  padding: 18px 8px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: #8b929f;
+  text-align: center;
+}
+.saved-route-list {
+  display: flex;
+  flex-direction: column;
+}
+.saved-route-item {
+  padding: 10px 6px;
+  border-radius: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.12s ease;
+}
+.saved-route-item:last-child {
+  border-bottom: none;
+}
+.saved-route-item:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+.saved-item-top strong {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #f4f5f8;
+}
+.saved-del-btn {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #7c8390;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.14s ease, background-color 0.14s ease;
+}
+.saved-del-btn svg {
+  width: 13px;
+  height: 13px;
+  display: block;
+}
+.saved-del-btn:hover {
+  color: #ff4d4f;
+  background: rgba(255, 77, 79, 0.14);
+}
+.saved-item-desc {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #b4bac4;
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.saved-item-meta {
+  display: flex;
+  gap: 6px;
+  font-size: 12px;
+  color: #9ba1ac;
 }
 </style>
