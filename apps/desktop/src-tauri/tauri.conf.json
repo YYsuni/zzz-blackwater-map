@@ -10,16 +10,18 @@
     "frontendDist": "../dist"
   },
   "app": {
+    "withGlobalTauri": true,
     "windows": [
       {
         "label": "main",
         "title": "黑水基地 · 三层 3D 战术互动地图",
-        "width": 1440,
-        "height": 900,
-        "minWidth": 900,
-        "minHeight": 620,
+        "width": 1280,
+        "height": 820,
+        "minWidth": 280,
+        "minHeight": 280,
         "resizable": true,
-        "fullscreen": false
+        "fullscreen": false,
+        "backgroundColor": "#171717"
       }
     ],
     "security": {
@@ -29,6 +31,13 @@
   "bundle": {
     "active": true,
     "targets": ["nsis"],
+    "resources": {
+      "../../../maps/blackwater/v1.0.0/geometry.json": "data/maps/blackwater/v1.0.0/geometry.json",
+      "../../../maps/blackwater/v1.0.0/links.json": "data/maps/blackwater/v1.0.0/links.json",
+      "../../../maps/blackwater/v1.0.0/features.json": "data/maps/blackwater/v1.0.0/features.json",
+      "../../../generated/blackwater/v1.0.0/slices": "data/generated/blackwater/v1.0.0/slices",
+      "../public/routes/*.json": "data/routes/"
+    },
     "icon": [
       "icons/32x32.png",
       "icons/128x128.png",

@@ -2722,6 +2722,12 @@ function setPureMode(enabled: boolean): void {
 async function refreshLiveWindows(): Promise<void> {
   if (!isLocalLiveHost.value) return;
   try {
+    if (props.adapter.liveBridge) {
+      const data = await props.adapter.liveBridge.listWindows();
+      liveWindows.value = data.windows ?? [];
+      liveMonitors.value = data.monitors ?? [];
+      return;
+    }
     const resp = await fetch("/api/windows", { cache: "no-store" });
     if (!resp.ok) return;
     const data = (await resp.json()) as {
@@ -2798,18 +2804,33 @@ function saveLocalStoredRoutes(docs: SavedRouteDoc[]): void {
 
 async function refreshSavedRoutes(): Promise<void> {
   const byId = new Map<string, SavedRouteSummary>();
-  const urls = isLocalLiveHost.value ? ["/api/routes", "./routes/index.json"] : ["./routes/index.json"];
-  for (const url of urls) {
+  if (props.adapter.liveBridge) {
     try {
-      const resp = await fetch(url, { cache: "no-store" });
-      if (!resp.ok) continue;
-      const data = (await resp.json()) as { routes?: SavedRouteSummary[] };
-      for (const r of data.routes ?? []) {
+      const routes = (await props.adapter.liveBridge.listRoutes()) as SavedRouteSummary[];
+      for (const r of routes ?? []) {
         byId.set(r.id, r);
       }
-      break;
     } catch {
-      // try fallback
+      // fall through to static index
+    }
+  }
+  if (byId.size === 0) {
+    const urls =
+      isLocalLiveHost.value && !props.adapter.liveBridge
+        ? ["/api/routes", "./routes/index.json"]
+        : ["./routes/index.json"];
+    for (const url of urls) {
+      try {
+        const resp = await fetch(url, { cache: "no-store" });
+        if (!resp.ok) continue;
+        const data = (await resp.json()) as { routes?: SavedRouteSummary[] };
+        for (const r of data.routes ?? []) {
+          byId.set(r.id, r);
+        }
+        break;
+      } catch {
+        // try fallback
+      }
     }
   }
   for (const doc of loadLocalStoredRoutes()) {
@@ -2837,7 +2858,22 @@ async function confirmSaveRoute(): Promise<void> {
   };
   let savedDoc: SavedRouteDoc = payloadDoc;
   let persistedRemote = false;
-  if (isLocalLiveHost.value) {
+  if (props.adapter.liveBridge) {
+    try {
+      const res = (await props.adapter.liveBridge.saveRoute({
+        id: payloadDoc.id,
+        title: payloadDoc.title,
+        description: payloadDoc.description,
+        route: payloadDoc,
+      })) as SavedRouteDoc | null;
+      if (res) {
+        savedDoc = res;
+        persistedRemote = true;
+      }
+    } catch {
+      // fallback to localStorage
+    }
+  } else if (isLocalLiveHost.value) {
     try {
       const resp = await fetch("/api/routes", {
         method: "POST",
@@ -3426,7 +3462,21 @@ function showSavedRouteDoc(doc: SavedRouteDoc): void {
 
 async function loadAndShowSavedRoute(id: string): Promise<void> {
   const localHit = loadLocalStoredRoutes().find((d) => d.id === id);
-  const urls = isLocalLiveHost.value ? [`/api/routes/${id}`, `./routes/${id}.json`] : [`./routes/${id}.json`];
+  if (props.adapter.liveBridge) {
+    try {
+      const doc = (await props.adapter.liveBridge.getRoute(id)) as SavedRouteDoc | null;
+      if (doc) {
+        showSavedRouteDoc(doc);
+        return;
+      }
+    } catch {
+      // fall through to static routes
+    }
+  }
+  const urls =
+    isLocalLiveHost.value && !props.adapter.liveBridge
+      ? [`/api/routes/${id}`, `./routes/${id}.json`]
+      : [`./routes/${id}.json`];
   for (const url of urls) {
     try {
       const resp = await fetch(url, { cache: "no-store" });
@@ -3456,7 +3506,13 @@ function clearSavedRouteView(): void {
 }
 
 async function deleteSavedRoute(id: string): Promise<void> {
-  if (isLocalLiveHost.value) {
+  if (props.adapter.liveBridge) {
+    try {
+      await props.adapter.liveBridge.deleteRoute(id);
+    } catch {
+      // ignore
+    }
+  } else if (isLocalLiveHost.value) {
     try {
       await fetch(`/api/routes/${id}`, { method: "DELETE" });
     } catch {
@@ -3521,7 +3577,47 @@ function focusSavedRouteTimelineItem(item: RouteTimelineEntry): void {
   });
 }
 
+let liveBridgeDisconnect: (() => void) | null = null;
+
+function handleLiveBridgeMessage(msg: {
+  type?: string;
+  status?: Record<string, unknown>;
+  event?: unknown;
+  lastEvent?: unknown;
+  polished?: PolishedTrailPayload | null;
+  draftRoute?: SavedRouteDoc | null;
+  reason?: "user_stop" | "video_eof";
+}): void {
+  if (msg.status) applyLiveStatusPayload(msg.status);
+  if (msg.type === "pose" && msg.event) {
+    ingestLivePoseEvent(msg.event);
+  } else if (msg.type === "trail_polished" && msg.polished) {
+    if (!routeFollowing.value) {
+      engine?.setPolishedTrail(msg.polished);
+    }
+  } else if (msg.type === "run_finished") {
+    if (routeFollowing.value && routeFollowStartedLive) {
+      routeFollowStartedLive = false;
+      stopSavedRouteFollow(true);
+    } else {
+      openSaveRoutePrompt(msg.draftRoute ?? null, msg.reason ?? "user_stop");
+    }
+  } else if (msg.type === "hello") {
+    if (msg.polished && !routeFollowing.value) engine?.setPolishedTrail(msg.polished);
+    if (msg.lastEvent) ingestLivePoseEvent(msg.lastEvent);
+  }
+}
+
 async function sendLiveControl(action: string, extra: Record<string, unknown> = {}): Promise<void> {
+  if (props.adapter.liveBridge) {
+    try {
+      const res = await props.adapter.liveBridge.control(action, extra);
+      if (res) applyLiveStatusPayload(res);
+    } catch {
+      // ignore
+    }
+    return;
+  }
   if (liveWs && liveWs.readyState === WebSocket.OPEN) {
     liveWs.send(JSON.stringify({ action, ...extra }));
     return;
@@ -3563,7 +3659,13 @@ function syncLivePreviewTimer(): void {
   }
   if (liveConnected.value && livePreviewOn.value && liveOpen.value) {
     const pull = () => {
-      livePreviewUrl.value = `/api/debug-roi.jpg?t=${Date.now()}`;
+      if (props.adapter.liveBridge) {
+        void props.adapter.liveBridge.getDebugRoiDataUrl().then((url) => {
+          if (livePreviewOn.value) livePreviewUrl.value = url;
+        });
+      } else {
+        livePreviewUrl.value = `/api/debug-roi.jpg?t=${Date.now()}`;
+      }
     };
     pull();
     livePreviewTimer = window.setInterval(pull, 550);
@@ -3579,6 +3681,14 @@ function disconnectLiveWs(): void {
     clearInterval(livePreviewTimer);
     livePreviewTimer = null;
   }
+  if (liveBridgeDisconnect) {
+    try {
+      liveBridgeDisconnect();
+    } catch {
+      // ignore
+    }
+    liveBridgeDisconnect = null;
+  }
   if (liveWs) {
     liveWs.onclose = null;
     liveWs.onerror = null;
@@ -3591,6 +3701,27 @@ function disconnectLiveWs(): void {
 
 function connectLiveWs(manual = false): void {
   if (!isLocalLiveHost.value || typeof window === "undefined") return;
+  if (props.adapter.liveBridge) {
+    if (liveConnected.value && !manual) return;
+    if (liveBridgeDisconnect) {
+      liveBridgeDisconnect();
+      liveBridgeDisconnect = null;
+    }
+    void props.adapter.liveBridge
+      .connect((msg) => {
+        handleLiveBridgeMessage(msg as Parameters<typeof handleLiveBridgeMessage>[0]);
+      })
+      .then((disconnect) => {
+        liveBridgeDisconnect = disconnect;
+        liveConnected.value = true;
+        void refreshLiveWindows();
+        syncLivePreviewTimer();
+      })
+      .catch(() => {
+        liveConnected.value = false;
+      });
+    return;
+  }
   if (liveWs && (liveWs.readyState === WebSocket.OPEN || liveWs.readyState === WebSocket.CONNECTING)) {
     return;
   }
@@ -3606,33 +3737,8 @@ function connectLiveWs(manual = false): void {
     };
     ws.onmessage = (msgEv) => {
       try {
-        const msg = JSON.parse(String(msgEv.data)) as {
-          type?: string;
-          status?: Record<string, unknown>;
-          event?: unknown;
-          lastEvent?: unknown;
-          polished?: PolishedTrailPayload | null;
-          draftRoute?: SavedRouteDoc | null;
-          reason?: "user_stop" | "video_eof";
-        };
-        if (msg.status) applyLiveStatusPayload(msg.status);
-        if (msg.type === "pose" && msg.event) {
-          ingestLivePoseEvent(msg.event);
-        } else if (msg.type === "trail_polished" && msg.polished) {
-          if (!routeFollowing.value) {
-            engine?.setPolishedTrail(msg.polished);
-          }
-        } else if (msg.type === "run_finished") {
-          if (routeFollowing.value && routeFollowStartedLive) {
-            routeFollowStartedLive = false;
-            stopSavedRouteFollow(true);
-          } else {
-            openSaveRoutePrompt(msg.draftRoute ?? null, msg.reason ?? "user_stop");
-          }
-        } else if (msg.type === "hello") {
-          if (msg.polished && !routeFollowing.value) engine?.setPolishedTrail(msg.polished);
-          if (msg.lastEvent) ingestLivePoseEvent(msg.lastEvent);
-        }
+        const msg = JSON.parse(String(msgEv.data)) as Parameters<typeof handleLiveBridgeMessage>[0];
+        handleLiveBridgeMessage(msg);
       } catch {
         // ignore malformed message
       }
