@@ -27,7 +27,7 @@ pub struct DesktopRuntimeInfo {
 fn get_runtime_info() -> DesktopRuntimeInfo {
     DesktopRuntimeInfo {
         platform: "windows-tauri-2",
-        client_version: "1.0.0",
+        client_version: env!("CARGO_PKG_VERSION"),
         capture_enabled: true,
         safety_mode: "external-visual-readonly-minimap-roi-only",
     }

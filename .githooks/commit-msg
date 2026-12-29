@@ -1,0 +1,46 @@
+#!/bin/sh
+# Advisory check: reminds the author when a `feat:` (minor) or breaking (major) commit
+# only received an automatic `patch` bump from pre-commit.
+
+MSG_FILE="$1"
+if [ -z "$MSG_FILE" ] || [ ! -f "$MSG_FILE" ]; then
+  exit 0
+fi
+
+if [ "${SKIP_VERSION_BUMP:-0}" = "1" ]; then
+  exit 0
+fi
+
+node -e '
+const fs = require("node:fs");
+const { execFileSync } = require("node:child_process");
+const msg = fs.readFileSync(process.argv[1], "utf8").trim();
+const firstLine = (msg.split(/\r?\n/)[0] || "").trim();
+if (/^(Merge |Revert |fixup!)/.test(firstLine)) process.exit(0);
+
+const expected =
+  /\bBREAKING CHANGE\b/i.test(msg) || /^[a-z]+(\([^)]*\))?!:/.test(firstLine)
+    ? "major"
+    : /^feat(\([^)]*\))?:/i.test(firstLine)
+      ? "minor"
+      : "patch";
+
+if (expected === "patch") process.exit(0);
+
+let headVer = null;
+try {
+  const headPkg = execFileSync("git", ["show", "HEAD:package.json"], { encoding: "utf8" });
+  headVer = JSON.parse(headPkg).version;
+} catch {
+  process.exit(0);
+}
+const curVer = JSON.parse(fs.readFileSync("package.json", "utf8")).version;
+const [hMaj, hMin] = headVer.split(".").map(Number);
+const [cMaj, cMin] = curVer.split(".").map(Number);
+
+if (expected === "major" && cMaj <= hMaj) {
+  console.warn(`[version-hook] 提示：检测到破坏性提交，当前版本号为 ${headVer} -> ${curVer}；如需升主版本，提交前请运行: pnpm version:bump major --stage`);
+} else if (expected === "minor" && cMaj === hMaj && cMin <= hMin) {
+  console.warn(`[version-hook] 提示：检测到 feat 提交，当前版本号为 ${headVer} -> ${curVer}；建议提交前运行: pnpm version:bump minor --stage`);
+}
+' "$MSG_FILE"

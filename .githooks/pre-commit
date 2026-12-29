@@ -1,0 +1,25 @@
+#!/bin/sh
+# Auto-bump software SemVer version on every commit if not already bumped in the staged diff.
+# - If the author / Agent already ran `pnpm version:bump <patch|minor|major> --stage`,
+#   this hook only verifies all 9 version files are in sync (no double-bump).
+# - If plain `git commit` was run directly without pre-bumping, it auto-bumps `patch`
+#   and stages all version files into THIS commit.
+# - Set SKIP_VERSION_BUMP=1 to bypass for exceptional commits.
+
+set -e
+
+if [ "${SKIP_VERSION_BUMP:-0}" = "1" ]; then
+  exit 0
+fi
+
+GIT_DIR="$(git rev-parse --git-dir)"
+if [ -f "$GIT_DIR/MERGE_HEAD" ] || [ -f "$GIT_DIR/REVERT_HEAD" ]; then
+  exit 0
+fi
+
+if git diff --cached -U0 -- package.json | grep -q '^\+[[:space:]]*"version":'; then
+  node tools/release/bump-version.mjs --check
+  exit 0
+fi
+
+node tools/release/bump-version.mjs patch --stage

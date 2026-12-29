@@ -1,6 +1,6 @@
 {
   "name": "blackwater-base-map",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "description": "《绝区零》黑水基地三层 3D 战术地图（Web + Windows Tauri 2 同源双端）",
   "scripts": {
@@ -9,6 +9,10 @@
     "build:web": "pnpm --filter @blackwater/web build",
     "dev:desktop": "pnpm --filter @blackwater/desktop dev",
     "build:desktop": "pnpm --filter @blackwater/desktop build",
+    "package:exe": "node tools/release/package-exe.mjs",
+    "version:bump": "node tools/release/bump-version.mjs",
+    "version:check": "node tools/release/bump-version.mjs --check",
+    "hooks:install": "git config core.hooksPath .githooks",
     "test": "pnpm --filter @blackwater/map-core test",
     "typecheck": "pnpm -r typecheck"
   },
