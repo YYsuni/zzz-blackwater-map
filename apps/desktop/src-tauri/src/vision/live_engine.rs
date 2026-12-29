@@ -25,7 +25,7 @@ use super::route_optimizer::{PolishedTrail, RouteOptimizer, SavedRouteDoc};
 use super::tracker::{PlayerPoseEvent, PoseTracker};
 use super::win_capture::{
     ensure_dpi_awareness, find_game_window, grab_minimap_roi_default, list_candidate_windows,
-    list_monitors, MonitorInfo, WindowInfo,
+    list_monitors, release_capture_session, MonitorInfo, WindowInfo,
 };
 
 #[derive(Clone, Debug, Serialize)]
@@ -835,6 +835,7 @@ impl LiveLocalizationEngine {
 
             let period = Duration::from_secs_f64(1.0 / target_fps.max(4.0));
             if !running {
+                release_capture_session();
                 if loop_t0.duration_since(last_status_push) >= Duration::from_millis(800) {
                     self.send_channel(json!({
                         "type": "status",
@@ -883,7 +884,7 @@ impl LiveLocalizationEngine {
             let (dx, dy, dr, need_cal) = {
                 let mut st = self.state.lock().unwrap();
                 st.capture_state = "ok".to_string();
-                st.capture_message = "画面采集正常".to_string();
+                st.capture_message = format!("画面采集正常 ({})", cap_res.backend.to_uppercase());
                 st.window_title = win.title.clone();
                 st.client_size = (win.client_width, win.client_height);
                 (st.ring_offset.0, st.ring_offset.1, st.ring_offset.2, !st.calibrated)
@@ -1012,6 +1013,7 @@ impl LiveLocalizationEngine {
                 let line = json!({
                     "seq": ev.seq,
                     "tMs": ev.t_capture_ms,
+                    "backend": cap_res.backend,
                     "status": ev.status,
                     "confidence": ev.confidence,
                     "linkId": ev.link_id,
@@ -1097,5 +1099,6 @@ impl LiveLocalizationEngine {
                 thread::sleep(period - elapsed);
             }
         }
+        release_capture_session();
     }
 }
