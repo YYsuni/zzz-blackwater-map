@@ -1,0 +1,21 @@
+{
+  "schemaVersion": "1.0.0",
+  "siteUrl": "https://zzz-blackwater.yysuni.com",
+  "updatedAt": "2026-12-30T10:10:06.826Z",
+  "desktopExe": {
+    "version": "1.2.0",
+    "fileName": "黑水基地-v1.2.0.exe",
+    "path": "./downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.0.exe",
+    "url": "https://zzz-blackwater.yysuni.com/downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.0.exe",
+    "available": false,
+    "sizeBytes": null
+  },
+  "browserExtension": {
+    "version": "1.2.0",
+    "fileName": "blackwater-video-sync-v1.2.0.zip",
+    "path": "./downloads/blackwater-video-sync-v1.2.0.zip",
+    "url": "https://zzz-blackwater.yysuni.com/downloads/blackwater-video-sync-v1.2.0.zip",
+    "available": true,
+    "sizeBytes": 4701
+  }
+}

@@ -29,6 +29,7 @@ const JSON_VERSION_FILES = [
   "packages/map-three/package.json",
   "packages/map-ui/package.json",
   "apps/desktop/src-tauri/tauri.conf.json",
+  "extensions/blackwater-video-sync/manifest.json",
 ];
 
 const CARGO_TOML_FILE = "apps/desktop/src-tauri/Cargo.toml";

@@ -3,6 +3,7 @@ import type {
   LiveBridgeMessage,
   LiveMonitorEntry,
   LiveWindowEntry,
+  VideoSyncEvent,
 } from "@blackwater/map-ui";
 
 interface TauriChannelLike<T> {
@@ -83,6 +84,48 @@ export function createTauriLiveBridge(): DesktopLiveBridge | undefined {
     async deleteRoute(id: string): Promise<boolean> {
       const res = await core.invoke<{ ok?: boolean }>("delete_route", { id });
       return Boolean(res?.ok);
+    },
+
+    async connectVideoSync(onEvent: (ev: VideoSyncEvent) => void): Promise<() => void> {
+      const channel = new core.Channel<VideoSyncEvent>();
+      let active = true;
+      channel.onmessage = (ev) => {
+        if (active) onEvent(ev);
+      };
+      await core.invoke("register_video_sync_channel", { onEvent: channel });
+      return () => {
+        active = false;
+      };
+    },
+
+    async openVideoGuideWindow(payload: {
+      videoId: string;
+      bvid: string;
+      url: string;
+      title: string;
+    }): Promise<void> {
+      await core.invoke("open_video_guide_window", {
+        videoId: payload.videoId,
+        bvid: payload.bvid,
+        url: payload.url,
+        title: payload.title,
+      });
+    },
+
+    async seekVideoGuideWindow(sec: number): Promise<void> {
+      await core.invoke("seek_video_guide_window", { sec });
+    },
+
+    async toggleVideoGuidePlay(): Promise<void> {
+      await core.invoke("toggle_video_guide_play");
+    },
+
+    async closeVideoGuideWindow(): Promise<void> {
+      await core.invoke("close_video_guide_window");
+    },
+
+    async openExternalBilibiliUrl(url: string): Promise<void> {
+      await core.invoke("open_external_bilibili_url", { url });
     },
   };
 }

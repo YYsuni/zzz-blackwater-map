@@ -1,0 +1,12 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "video-guide",
+  "description": "Strict read-only video progress sync capability for whitelisted Bilibili guide window.",
+  "windows": ["video-guide"],
+  "remote": {
+    "urls": [
+      "https://www.bilibili.com/video/*"
+    ]
+  },
+  "permissions": []
+}

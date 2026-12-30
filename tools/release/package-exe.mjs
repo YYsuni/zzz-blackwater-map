@@ -20,8 +20,10 @@ import { fileURLToPath } from "node:url";
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..", "..");
 const BUMP_SCRIPT = path.join(__dirname, "bump-version.mjs");
+const PACK_DOWNLOADS_SCRIPT = path.join(__dirname, "pack-downloads.mjs");
 const NSIS_DIR = path.join(ROOT, "apps", "desktop", "src-tauri", "target", "release", "bundle", "nsis");
 const RELEASE_DIR = path.join(ROOT, "release");
+const WEB_DOWNLOADS_DIR = path.join(ROOT, "apps", "web", "public", "downloads");
 
 function runOrFail(cmd, args, opts = {}) {
   const res = spawnSync(cmd, args, {
@@ -92,8 +94,20 @@ function main() {
   const targetPath = path.join(RELEASE_DIR, targetName);
   fs.copyFileSync(exes[0].full, targetPath);
 
+  // Also sync latest installer into Web public/downloads/ (removing older .exe copies) and refresh latest.json + extension zip
+  fs.mkdirSync(WEB_DOWNLOADS_DIR, { recursive: true });
+  for (const existing of fs.readdirSync(WEB_DOWNLOADS_DIR)) {
+    if (existing.toLowerCase().endsWith(".exe")) {
+      fs.unlinkSync(path.join(WEB_DOWNLOADS_DIR, existing));
+    }
+  }
+  const webExePath = path.join(WEB_DOWNLOADS_DIR, targetName);
+  fs.copyFileSync(exes[0].full, webExePath);
+  runOrFail(process.execPath, [PACK_DOWNLOADS_SCRIPT]);
+
   const sizeMb = (fs.statSync(targetPath).size / (1024 * 1024)).toFixed(2);
   console.log(`\nPACKAGED OK: ${targetPath} (${sizeMb} MB)`);
+  console.log(`WEB PUBLIC SYNCED: ${webExePath}`);
 }
 
 main();

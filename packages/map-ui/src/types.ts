@@ -25,6 +25,16 @@ export interface LiveBridgeMessage {
   reason?: "user_stop" | "video_eof";
 }
 
+export interface VideoSyncEvent {
+  type: "sync" | "closed";
+  videoId: string;
+  bvid?: string;
+  currentTimeMs?: number;
+  durationMs?: number;
+  paused?: boolean;
+  playbackRate?: number;
+}
+
 export interface DesktopLiveBridge {
   connect(onMessage: (msg: LiveBridgeMessage) => void): Promise<() => void>;
   listWindows(): Promise<{ windows: LiveWindowEntry[]; monitors: LiveMonitorEntry[] }>;
@@ -39,6 +49,17 @@ export interface DesktopLiveBridge {
     route: unknown;
   }): Promise<unknown | null>;
   deleteRoute(id: string): Promise<boolean>;
+  connectVideoSync?(onEvent: (ev: VideoSyncEvent) => void): Promise<() => void>;
+  openVideoGuideWindow?(payload: {
+    videoId: string;
+    bvid: string;
+    url: string;
+    title: string;
+  }): Promise<void>;
+  seekVideoGuideWindow?(sec: number): Promise<void>;
+  toggleVideoGuidePlay?(): Promise<void>;
+  closeVideoGuideWindow?(): Promise<void>;
+  openExternalBilibiliUrl?(url: string): Promise<void>;
 }
 
 export interface RuntimePlatformAdapter {

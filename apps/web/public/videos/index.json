@@ -1,0 +1,20 @@
+{
+  "schemaVersion": "1.0.0",
+  "videos": [
+    {
+      "id": "bili-BV1xdk9zXEwd-p1",
+      "platform": "bilibili",
+      "bvid": "BV1xdk9zXEwd",
+      "page": 1,
+      "url": "https://www.bilibili.com/video/BV1xdk9zXEwd/",
+      "title": "《黑水基地固定路线》萌新一把会，不需要思考",
+      "author": "国服第一刃",
+      "authorUrl": "https://space.bilibili.com/220279837",
+      "badge": "B站",
+      "durationSec": 686,
+      "floors": [1, 2],
+      "routeId": "blackwater-fixed-beginner",
+      "timeOffsetMs": 0
+    }
+  ]
+}

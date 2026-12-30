@@ -79,6 +79,21 @@
           <span class="pill-text is-italic">图例</span>
         </button>
         <button
+          v-if="!isPureMiniView"
+          class="zzz-icon-pill dl-icon-btn"
+          :class="{ active: downloadsOpen }"
+          @click="togglePanel('downloads')"
+          :title="isLocalLiveHost ? '检查更新与下载扩展' : '下载桌面端与浏览器扩展'"
+          aria-label="下载"
+        >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 4v11" />
+            <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
+            <path d="M5 19h14" />
+          </svg>
+          <span v-if="isLocalLiveHost && hasNewDesktopExeVersion" class="dl-update-dot" aria-hidden="true"></span>
+        </button>
+        <button
           class="zzz-icon-pill"
           :class="{ active: settingsOpen }"
           @click="togglePanel('settings')"
@@ -629,9 +644,12 @@
         </div>
 
         <div class="legend-tray route-tray" @scroll="closeGlobalDropdown">
-          <div class="seg-track">
+          <div class="seg-track three">
             <button class="seg-item" :class="{ active: routeTab === 'saved' }" @click="openSavedRoutesTab">
               路线记录<span v-if="savedRoutes.length" class="tab-count">{{ savedRoutes.length }}</span>
+            </button>
+            <button class="seg-item" :class="{ active: routeTab === 'videos' }" @click="openTutorialVideosTab">
+              学习视频<span v-if="tutorialVideos.length" class="tab-count">{{ tutorialVideos.length }}</span>
             </button>
             <button class="seg-item" :class="{ active: routeTab === 'planner' }" @click="routeTab = 'planner'">
               点对点
@@ -779,6 +797,189 @@
             </template>
           </template>
 
+          <template v-else-if="routeTab === 'videos'">
+            <!-- View B: Active Whitelisted Bilibili Video Detail -->
+            <template v-if="activeTutorialVideo">
+              <div class="saved-detail-nav">
+                <button class="saved-back-btn" @click="closeTutorialVideo">← 全部视频</button>
+                <span class="saved-floor-meta">{{ (activeTutorialVideo.floors || []).map((f) => `${f}F`).join(' / ') }}</span>
+              </div>
+
+              <div class="saved-title-block">
+                <strong class="video-title-ellipsis" :title="activeTutorialVideo.title">{{ activeTutorialVideo.title }}</strong>
+                <div class="video-author-row">
+                  <span v-if="activeTutorialVideo.author">UP主：{{ activeTutorialVideo.author }}</span>
+                  <span v-if="activeTutorialVideo.bvid" class="video-bvid-tag">{{ activeTutorialVideo.bvid }}</span>
+                  <button
+                    v-if="activeTutorialVideo.authorUrl"
+                    class="util-link"
+                    @click="openBilibiliLink(activeTutorialVideo.authorUrl)"
+                  >
+                    主页 ↗
+                  </button>
+                </div>
+              </div>
+
+              <!-- Dual-Track Launch Controls -->
+              <div class="route-mode-btns">
+                <button
+                  v-if="hasEmbeddedVideoBridge"
+                  class="ui-btn ui-btn-play"
+                  :class="{ active: tutorialVideoSyncSource === 'embedded' }"
+                  @click="openEmbeddedBilibiliWindow"
+                >
+                  {{ tutorialVideoSyncSource === 'embedded' ? '↻ 重开内置窗' : '📺 内置 B 站看' }}
+                </button>
+                <button
+                  class="ui-btn ui-btn-follow"
+                  :class="{ active: tutorialVideoSyncSource === 'extension' }"
+                  @click="openBilibiliLink(activeTutorialVideo.url)"
+                >
+                  {{ hasEmbeddedVideoBridge ? '↗ 浏览器打开' : '↗ 去 B 站观看' }}
+                </button>
+                <button
+                  v-if="!hasEmbeddedVideoBridge"
+                  class="ui-btn ui-btn-play"
+                  :class="{ active: videoFollowCamera }"
+                  @click="videoFollowCamera = !videoFollowCamera"
+                >
+                  {{ videoFollowCamera ? '◎ 视角跟随中' : '○ 开启跟随' }}
+                </button>
+              </div>
+
+              <div class="video-sync-bar">
+                <span class="video-sync-dot" :class="{ live: tutorialVideoPlaying, ready: tutorialVideoSyncSource !== 'none' }"></span>
+                <span class="video-sync-bar-text">{{ tutorialVideoStatusLabel }}</span>
+                <span class="video-source-pill" :class="`src-${tutorialVideoSyncSource}`">
+                  {{
+                    tutorialVideoSyncSource === 'embedded'
+                      ? '内置同步'
+                      : tutorialVideoSyncSource === 'extension'
+                        ? '扩展同步'
+                        : '待同步'
+                  }}
+                </span>
+              </div>
+
+              <div class="saved-scrubber-row">
+                <input
+                  type="range"
+                  class="saved-scrubber"
+                  min="0"
+                  :max="Math.max(1, activeTutorialVideo.durationSec)"
+                  :value="tutorialVideoTimeSec"
+                  step="0.2"
+                  @input="onTutorialVideoScrub"
+                  aria-label="视频同步进度"
+                />
+                <div class="saved-time-row">
+                  <span>{{ formatDurationSec(tutorialVideoTimeSec) }} / {{ formatDurationSec(activeTutorialVideo.durationSec) }}</span>
+                  <div class="saved-play-tools">
+                    <button
+                      v-if="tutorialVideoSyncSource !== 'none'"
+                      class="mini-text-btn"
+                      @click="toggleTutorialVideoPlay"
+                      title="暂停/继续 B 站播放"
+                    >
+                      {{ tutorialVideoPlaying ? '⏸' : '▶' }}
+                    </button>
+                    <button
+                      v-if="hasEmbeddedVideoBridge"
+                      class="mini-text-btn"
+                      :class="{ on: videoFollowCamera }"
+                      @click="videoFollowCamera = !videoFollowCamera"
+                      title="切换视角跟随"
+                    >
+                      {{ videoFollowCamera ? '跟随开' : '跟随关' }}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div v-if="tutorialVideoLoadError" class="video-dock-error">
+                {{ tutorialVideoLoadError }}
+              </div>
+
+              <div class="saved-util-bar">
+                <button class="util-link" :class="{ on: showSavedStopLabels }" @click="toggleTutorialStopLabels">
+                  {{ showSavedStopLabels ? '隐藏标签' : '节点标签' }}
+                </button>
+                <span class="util-sep">·</span>
+                <button class="util-link" @click="fitActiveTutorialRouteFloors">路线总览</button>
+                <template v-if="tutorialVideoSyncSource === 'embedded'">
+                  <span class="util-sep">·</span>
+                  <button class="util-link" @click="closeEmbeddedBilibiliWindow">关闭内置窗</button>
+                </template>
+              </div>
+
+              <div v-if="activeTutorialRoute?.timeline?.length" class="saved-tl-section">
+                <button class="saved-tl-toggle" @click="videoTimelineOpen = !videoTimelineOpen">
+                  <span>视频节点跳转（{{ activeTutorialRoute.timeline.length }}）</span>
+                  <span class="tl-arrow" :class="{ open: videoTimelineOpen }">▾</span>
+                </button>
+                <ol v-if="videoTimelineOpen" class="saved-timeline">
+                  <li
+                    v-for="(item, idx) in activeTutorialRoute.timeline"
+                    :key="`vid-${item.kind}-${idx}-${item.tMs}`"
+                    :class="{ active: activeTutorialTimelineIdx === idx }"
+                    @click="seekTutorialVideoToItem(item)"
+                  >
+                    <span class="tl-badge" :class="`tl-${item.kind}`">
+                      {{
+                        item.kind === 'start'
+                          ? '起'
+                          : item.kind === 'end'
+                            ? '终'
+                            : item.kind === 'loot'
+                              ? '箱'
+                              : item.kind === 'interact'
+                                ? '机'
+                                : item.kind === 'combat'
+                                  ? '战'
+                                  : item.kind === 'stay'
+                                    ? '停'
+                                    : '梯'
+                      }}
+                    </span>
+                    <span class="tl-label">{{ item.label }}</span>
+                    <code class="tl-time">{{ formatDurationSec(item.tMs / 1000) }}</code>
+                  </li>
+                </ol>
+              </div>
+
+              <p class="video-legal-note">
+                仅同步白名单视频播放进度，不托管视频、不读取账号或 Cookie；视频版权归原 UP 主所有。
+              </p>
+            </template>
+
+            <!-- View A: Whitelisted Tutorial Video List -->
+            <template v-else>
+              <div v-if="tutorialVideos.length === 0" class="saved-empty">
+                暂无白名单学习视频。
+              </div>
+              <div v-else class="saved-route-list">
+                <div
+                  v-for="vid in tutorialVideos"
+                  :key="vid.id"
+                  class="saved-route-item video-list-item"
+                  @click="openTutorialVideo(vid)"
+                >
+                  <div class="saved-item-top">
+                    <strong :title="vid.title">{{ vid.title }}</strong>
+                    <span v-if="vid.badge" class="video-badge">{{ vid.badge }}</span>
+                  </div>
+                  <div class="saved-item-meta">
+                    <span v-if="vid.author">{{ vid.author }}</span>
+                    <span v-if="vid.author">·</span>
+                    <span>{{ (vid.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
+                    <span>·</span>
+                    <span>{{ formatDurationSec(vid.durationSec) }}</span>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </template>
+
           <template v-else>
             <div class="field-group">
               <label>起点</label>
@@ -863,6 +1064,108 @@
               </template>
             </div>
           </template>
+        </div>
+      </section>
+    </transition>
+
+    <!-- DOWNLOADS & UPDATE POPOVER -->
+    <transition name="zzz-pop">
+      <section v-if="downloadsOpen" class="zzz-popover zzz-legend-shell downloads-popover" @click.stop="closeGlobalDropdown">
+        <div class="legend-top-bar">
+          <span>下载</span>
+          <button class="panel-close-btn" @click="downloadsOpen = false" aria-label="关闭下载" title="关闭">
+            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+              <path d="M4 4 12 12M12 4 4 12" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="legend-tray downloads-tray">
+          <!-- Card 1: Windows Desktop .exe -->
+          <div class="dl-card">
+            <div class="dl-card-head">
+              <strong>Windows 桌面端 (.exe)</strong>
+              <span class="dl-ver-pill">v{{ latestDesktopVersion }}</span>
+            </div>
+            <p class="dl-card-desc">
+              <template v-if="isLocalLiveHost">
+                当前版本 <code>v{{ CLIENT_VERSION }}</code>
+                <span v-if="downloadsChecking" class="dl-status-tag checking">检查更新中...</span>
+                <span v-else-if="hasNewDesktopExeVersion" class="dl-status-tag newer">发现新版 v{{ latestDesktopVersion }}</span>
+                <span v-else-if="downloadsRemoteChecked" class="dl-status-tag latest">已是最新</span>
+                <span v-else class="dl-status-tag muted">未连上更新源</span>
+              </template>
+              <template v-else>
+                离线 3D 地图、游戏实时小地图定位与内置 B 站同步。
+              </template>
+            </p>
+            <div class="dl-card-actions">
+              <template v-if="isLocalLiveHost">
+                <button
+                  class="ui-btn dl-primary-btn"
+                  :class="{ highlight: hasNewDesktopExeVersion }"
+                  @click="openDownloadUrl(desktopExeRemoteUrl)"
+                >
+                  {{ hasNewDesktopExeVersion ? `⬇ 下载最新版 v${latestDesktopVersion}` : `↗ 下载链接 (v${latestDesktopVersion})` }}
+                </button>
+                <button
+                  class="dl-recheck-btn"
+                  :disabled="downloadsChecking"
+                  @click="refreshDownloadsManifest(true)"
+                  title="重新检查最新版本"
+                >
+                  ↻
+                </button>
+              </template>
+              <template v-else>
+                <a
+                  class="ui-btn dl-primary-btn highlight"
+                  :href="desktopExeLocalUrl"
+                  :download="desktopExeFileName"
+                >
+                  ⬇ 下载桌面端{{ desktopExeSizeLabel ? ` (${desktopExeSizeLabel})` : '' }}
+                </a>
+              </template>
+            </div>
+          </div>
+
+          <!-- Card 2: Browser Sync Extension (.zip) -->
+          <div class="dl-card">
+            <div class="dl-card-head">
+              <strong>浏览器同步扩展</strong>
+              <span class="dl-ver-pill">v{{ latestExtensionVersion }}</span>
+            </div>
+            <p class="dl-card-desc">
+              Chrome / Edge 零权限扩展，在自己浏览器看 B 站白名单视频同步角色位置。
+              <template v-if="!isLocalLiveHost && extensionVersion">
+                <span class="dl-status-tag" :class="hasNewExtensionVersion ? 'newer' : 'latest'">
+                  {{ hasNewExtensionVersion ? `当前 v${extensionVersion} · 可更新` : `已安装 v${extensionVersion}` }}
+                </span>
+              </template>
+            </p>
+            <div class="dl-card-actions">
+              <template v-if="isLocalLiveHost">
+                <button
+                  class="ui-btn dl-secondary-btn"
+                  @click="openDownloadUrl(extensionRemoteUrl)"
+                >
+                  ↗ 下载浏览器插件 (.zip)
+                </button>
+              </template>
+              <template v-else>
+                <a
+                  class="ui-btn dl-secondary-btn"
+                  :href="extensionLocalUrl"
+                  :download="extensionFileName"
+                >
+                  ⬇ 下载浏览器插件 (.zip)
+                </a>
+              </template>
+            </div>
+            <p class="dl-install-tip">
+              解压后打开扩展页 → 开启「开发者模式」→ 加载已解压的扩展程序
+            </p>
+          </div>
         </div>
       </section>
     </transition>
@@ -1337,6 +1640,7 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import {
+  CLIENT_VERSION,
   PoseSessionController,
   decodeShareUrl,
   findRoute,
@@ -1430,6 +1734,7 @@ const floorToast = ref<{ code: string; name: string; en: string } | null>(null);
 const legendOpen = ref(false);
 const routeOpen = ref(false);
 const settingsOpen = ref(false);
+const downloadsOpen = ref(false);
 const liveOpen = ref(false);
 const floorMenuOpen = ref(false);
 const viewMenuOpen = ref(false);
@@ -1440,6 +1745,135 @@ const detailCollapsed = ref(false);
 const isLocalLiveHost = computed(() => {
   return Boolean(props.adapter.liveBridge) || props.adapter.platform === "desktop-tauri";
 });
+
+// Unified download & update check manifest (Web serves `./downloads/*`, Desktop checks official site URL)
+const OFFICIAL_SITE_BASE = "https://zzz-blackwater.yysuni.com";
+
+interface DownloadArtifactInfo {
+  version: string;
+  fileName: string;
+  path: string;
+  url: string;
+  available?: boolean;
+  sizeBytes?: number | null;
+}
+
+interface DownloadsManifestDoc {
+  schemaVersion?: string;
+  siteUrl?: string;
+  updatedAt?: string;
+  desktopExe: DownloadArtifactInfo;
+  browserExtension: DownloadArtifactInfo;
+}
+
+function compareSemver(a: string, b: string): number {
+  const pa = a.split(".").map((n) => Number.parseInt(n, 10) || 0);
+  const pb = b.split(".").map((n) => Number.parseInt(n, 10) || 0);
+  const len = Math.max(pa.length, pb.length, 3);
+  for (let i = 0; i < len; i++) {
+    const va = pa[i] ?? 0;
+    const vb = pb[i] ?? 0;
+    if (va !== vb) return va > vb ? 1 : -1;
+  }
+  return 0;
+}
+
+const defaultDownloadsManifest: DownloadsManifestDoc = {
+  siteUrl: OFFICIAL_SITE_BASE,
+  desktopExe: {
+    version: CLIENT_VERSION,
+    fileName: `黑水基地-v${CLIENT_VERSION}.exe`,
+    path: `./downloads/${encodeURIComponent(`黑水基地-v${CLIENT_VERSION}.exe`)}`,
+    url: `${OFFICIAL_SITE_BASE}/downloads/${encodeURIComponent(`黑水基地-v${CLIENT_VERSION}.exe`)}`,
+    available: true,
+    sizeBytes: null,
+  },
+  browserExtension: {
+    version: CLIENT_VERSION,
+    fileName: `blackwater-video-sync-v${CLIENT_VERSION}.zip`,
+    path: `./downloads/${encodeURIComponent(`blackwater-video-sync-v${CLIENT_VERSION}.zip`)}`,
+    url: `${OFFICIAL_SITE_BASE}/downloads/${encodeURIComponent(`blackwater-video-sync-v${CLIENT_VERSION}.zip`)}`,
+    available: true,
+    sizeBytes: null,
+  },
+};
+
+const downloadsManifest = ref<DownloadsManifestDoc>(defaultDownloadsManifest);
+const downloadsChecking = ref(false);
+const downloadsRemoteChecked = ref(false);
+const extensionVersion = ref<string | null>(null);
+
+const latestDesktopVersion = computed(() => downloadsManifest.value.desktopExe?.version || CLIENT_VERSION);
+const latestExtensionVersion = computed(() => downloadsManifest.value.browserExtension?.version || CLIENT_VERSION);
+const hasNewDesktopExeVersion = computed(() => compareSemver(latestDesktopVersion.value, CLIENT_VERSION) > 0);
+const hasNewExtensionVersion = computed(() =>
+  Boolean(extensionVersion.value && compareSemver(latestExtensionVersion.value, extensionVersion.value) > 0)
+);
+const desktopExeFileName = computed(
+  () => downloadsManifest.value.desktopExe?.fileName || `黑水基地-v${latestDesktopVersion.value}.exe`
+);
+const desktopExeLocalUrl = computed(
+  () => downloadsManifest.value.desktopExe?.path || `./downloads/${encodeURIComponent(desktopExeFileName.value)}`
+);
+const desktopExeRemoteUrl = computed(
+  () =>
+    downloadsManifest.value.desktopExe?.url ||
+    `${OFFICIAL_SITE_BASE}/downloads/${encodeURIComponent(desktopExeFileName.value)}`
+);
+const desktopExeSizeLabel = computed(() => {
+  const bytes = downloadsManifest.value.desktopExe?.sizeBytes;
+  if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return "";
+  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+});
+const extensionFileName = computed(
+  () => downloadsManifest.value.browserExtension?.fileName || `blackwater-video-sync-v${latestExtensionVersion.value}.zip`
+);
+const extensionLocalUrl = computed(
+  () => downloadsManifest.value.browserExtension?.path || `./downloads/${encodeURIComponent(extensionFileName.value)}`
+);
+const extensionRemoteUrl = computed(
+  () =>
+    downloadsManifest.value.browserExtension?.url ||
+    `${OFFICIAL_SITE_BASE}/downloads/${encodeURIComponent(extensionFileName.value)}`
+);
+
+async function refreshDownloadsManifest(forceRemote = false): Promise<void> {
+  if (downloadsChecking.value && !forceRemote) return;
+  downloadsChecking.value = true;
+  const targets = isLocalLiveHost.value
+    ? [`${OFFICIAL_SITE_BASE}/downloads/latest.json`, "./downloads/latest.json"]
+    : ["./downloads/latest.json"];
+
+  let remoteOk = false;
+  for (let i = 0; i < targets.length; i++) {
+    const url = targets[i];
+    try {
+      const resp = await fetch(url, { cache: "no-store" });
+      if (!resp.ok) continue;
+      const doc = (await resp.json()) as Partial<DownloadsManifestDoc>;
+      if (doc && doc.desktopExe && doc.browserExtension) {
+        downloadsManifest.value = {
+          siteUrl: doc.siteUrl || OFFICIAL_SITE_BASE,
+          updatedAt: doc.updatedAt,
+          desktopExe: doc.desktopExe,
+          browserExtension: doc.browserExtension,
+        };
+        if (i === 0 && isLocalLiveHost.value) {
+          remoteOk = true;
+        }
+        break;
+      }
+    } catch {
+      // try next source
+    }
+  }
+  downloadsRemoteChecked.value = remoteOk;
+  downloadsChecking.value = false;
+}
+
+function openDownloadUrl(url: string): void {
+  openBilibiliLink(url);
+}
 const DISCLAIMER_ACK_KEY = "blackwater_desktop_disclaimer_ack_v2";
 const showDesktopDisclaimer = ref(false);
 const liveConnected = ref(false);
@@ -1484,8 +1918,45 @@ const liveStatus = reactive({
 
 // Route archive & save-confirmation modal state
 const LOCAL_ROUTES_STORAGE_KEY = "blackwater_saved_routes_v1";
-const routeTab = ref<"saved" | "planner">("saved");
+const routeTab = ref<"saved" | "videos" | "planner">("saved");
 const savedRoutes = ref<SavedRouteSummary[]>([]);
+
+// Whitelisted tutorial video sync state (Dual-track: Tauri embedded Bilibili window + Browser MV3 extension)
+interface TutorialVideoEntry {
+  id: string;
+  platform: "bilibili" | string;
+  bvid: string;
+  page?: number;
+  url: string;
+  title: string;
+  subtitle?: string;
+  author?: string;
+  authorUrl?: string;
+  badge?: string;
+  durationSec: number;
+  floors: Array<1 | 2 | 3>;
+  routeId: string;
+  timeOffsetMs?: number;
+}
+
+const tutorialVideos = ref<TutorialVideoEntry[]>([]);
+const activeTutorialVideo = ref<TutorialVideoEntry | null>(null);
+const activeTutorialRoute = ref<SavedRouteDoc | null>(null);
+const tutorialVideoPlaying = ref(false);
+const tutorialVideoTimeSec = ref(0);
+const tutorialVideoStatusLabel = ref("就绪 · 打开 B 站视频开始同步");
+const tutorialVideoLoadError = ref<string | null>(null);
+const tutorialVideoSyncSource = ref<"none" | "embedded" | "extension">("none");
+const extensionDetected = ref(false);
+const videoFollowCamera = ref(true);
+const videoTimelineOpen = ref(true);
+const activeTutorialTimelineIdx = ref<number>(-1);
+let lastTutorialYawDeg: number | null = null;
+let disconnectDesktopVideoSync: (() => void) | null = null;
+
+const hasEmbeddedVideoBridge = computed(() =>
+  Boolean(props.adapter.liveBridge?.openVideoGuideWindow)
+);
 interface RoutePlayPhase {
   kind: "move" | "stop" | "transition" | "end";
   startSec: number;
@@ -2366,6 +2837,7 @@ function clearSelection(): void {
 function closeTransientPopovers(): void {
   legendOpen.value = false;
   settingsOpen.value = false;
+  downloadsOpen.value = false;
   liveOpen.value = false;
   floorMenuOpen.value = false;
   viewMenuOpen.value = false;
@@ -2377,6 +2849,7 @@ function toggleFloorMenu(): void {
   viewMenuOpen.value = false;
   legendOpen.value = false;
   settingsOpen.value = false;
+  downloadsOpen.value = false;
   liveOpen.value = false;
   closeGlobalDropdown();
 }
@@ -2386,6 +2859,7 @@ function toggleViewMenu(): void {
   floorMenuOpen.value = false;
   legendOpen.value = false;
   settingsOpen.value = false;
+  downloadsOpen.value = false;
   liveOpen.value = false;
   closeGlobalDropdown();
 }
@@ -2401,14 +2875,16 @@ function selectCameraModeFromMenu(mode: CameraMode): void {
   viewMenuOpen.value = false;
 }
 
-function togglePanel(which: "route" | "legend" | "settings" | "live"): void {
+function togglePanel(which: "route" | "legend" | "settings" | "downloads" | "live"): void {
   const nextRoute = which === "route" ? !routeOpen.value : false;
   const nextLegend = which === "legend" ? !legendOpen.value : false;
   const nextSettings = which === "settings" ? !settingsOpen.value : false;
+  const nextDownloads = which === "downloads" ? !downloadsOpen.value : false;
   const nextLive = which === "live" ? !liveOpen.value : false;
   routeOpen.value = nextRoute;
   legendOpen.value = nextLegend;
   settingsOpen.value = nextSettings;
+  downloadsOpen.value = nextDownloads;
   liveOpen.value = nextLive;
   floorMenuOpen.value = false;
   viewMenuOpen.value = false;
@@ -2416,7 +2892,11 @@ function togglePanel(which: "route" | "legend" | "settings" | "live"): void {
   if (nextLive && liveConnected.value) {
     void refreshLiveWindows();
   }
-  if ((nextRoute || nextLegend || nextSettings || nextLive) && detailCard.value) {
+  if (nextDownloads) {
+    void refreshDownloadsManifest(true);
+    window.postMessage({ type: "blackwater-extension-ping" }, "*");
+  }
+  if ((nextRoute || nextLegend || nextSettings || nextDownloads || nextLive) && detailCard.value) {
     detailCollapsed.value = true;
   }
 }
@@ -2556,6 +3036,7 @@ function setAsRouteEndpoint(side: "from" | "to"): void {
   routeOpen.value = true;
   legendOpen.value = false;
   settingsOpen.value = false;
+  downloadsOpen.value = false;
   if (routeFromId.value && routeToId.value && routeFromId.value !== routeToId.value) {
     computeRoute();
   }
@@ -3556,6 +4037,9 @@ async function toggleSavedRouteFollow(): Promise<void> {
 }
 
 function showSavedRouteDoc(doc: SavedRouteDoc): void {
+  if (activeTutorialVideo.value) {
+    closeTutorialVideo();
+  }
   stopSavedRoutePlay();
   stopSavedRouteFollow(false);
   activeSavedRoute.value = doc;
@@ -3654,6 +4138,493 @@ function exportSavedRouteJson(doc: SavedRouteDoc): void {
 function openSavedRoutesTab(): void {
   routeTab.value = "saved";
   void refreshSavedRoutes();
+}
+
+async function refreshTutorialVideos(): Promise<void> {
+  try {
+    const resp = await fetch("./videos/index.json", { cache: "no-store" });
+    if (!resp.ok) return;
+    const data = (await resp.json()) as { videos?: TutorialVideoEntry[] };
+    if (Array.isArray(data.videos)) {
+      tutorialVideos.value = data.videos;
+    }
+  } catch {
+    // ignore missing videos index
+  }
+}
+
+function openTutorialVideosTab(): void {
+  routeTab.value = "videos";
+  void refreshTutorialVideos();
+  window.postMessage({ type: "blackwater-extension-ping" }, "*");
+}
+
+function fitActiveTutorialRouteFloors(): void {
+  const doc = activeTutorialRoute.value;
+  if (!doc) return;
+  const floors = getRouteFloors(doc);
+  if (floors.length > 1) {
+    engine?.setOverviewFloorFilter(floors, false);
+    activeFloor.value = 0;
+    activeSublayer.value = null;
+    engine?.setFloorAndSublayer(0, null, true);
+    fallback2d?.setFloorAndSublayer(0, null);
+  } else if (floors.length === 1) {
+    engine?.setOverviewFloorFilter(null, false);
+    selectFloor(floors[0], true);
+  }
+}
+
+function toggleTutorialStopLabels(): void {
+  showSavedStopLabels.value = !showSavedStopLabels.value;
+  if (activeTutorialRoute.value) {
+    engine?.renderSavedRoute(activeTutorialRoute.value, highlightedStopId.value, showSavedStopLabels.value);
+  }
+}
+
+function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void {
+  const vid = activeTutorialVideo.value;
+  const doc = activeTutorialRoute.value;
+  if (!vid || !doc) return;
+  const segs = (doc.segments ?? []).filter((s) => s.length > 0);
+  if (segs.length === 0) return;
+
+  const tMs = Math.max(0, rawVideoMs + (vid.timeOffsetMs ?? 0));
+  tutorialVideoTimeSec.value = Math.max(0, rawVideoMs / 1000);
+
+  // Highlight nearest timeline entry <= tMs
+  const timeline = doc.timeline ?? [];
+  let tlIdx = -1;
+  for (let i = 0; i < timeline.length; i++) {
+    if (timeline[i].tMs <= tMs + 400) {
+      tlIdx = i;
+    } else {
+      break;
+    }
+  }
+  activeTutorialTimelineIdx.value = tlIdx;
+
+  const firstPt = segs[0][0];
+  const lastSeg = segs[segs.length - 1];
+  const lastPt = lastSeg[lastSeg.length - 1];
+
+  // Before player enters map in video
+  if (tMs < firstPt.tMs) {
+    tutorialVideoStatusLabel.value = `进图准备中 · ${formatDurationSec(firstPt.tMs / 1000)} 开始定位`;
+    savedRouteBanner.value = null;
+    if (highlightedStopId.value !== null) {
+      highlightedStopId.value = null;
+      engine?.renderSavedRoute(doc, null, showSavedStopLabels.value);
+    }
+    engine?.setSavedRoutePlaybackCursor({
+      floor: firstPt.floor,
+      sublayerId: firstPt.sublayerId,
+      x: firstPt.x,
+      y: firstPt.y,
+      z: firstPt.z,
+      yawDeg: null,
+      drawSegIdx: 0,
+      drawPtIdx: 0,
+      drawFrac: 0,
+      progressMs: firstPt.tMs,
+      calloutText: "准备进图",
+    });
+    return;
+  }
+
+  let floor: 1 | 2 | 3 = lastPt.floor;
+  let sublayerId = lastPt.sublayerId;
+  let x = lastPt.x;
+  let y = lastPt.y;
+  let z = lastPt.z;
+  let yawDeg: number | null = lastTutorialYawDeg;
+  let drawSegIdx = segs.length - 1;
+  let drawPtIdx = lastSeg.length - 1;
+  let drawFrac = 1;
+  let calloutText: string | null = null;
+  let activeStopId: string | null = null;
+  let banner: { kind: "loot" | "interact" | "stay" | "combat" | "transition" | "end"; tag: string; title: string; sub: string } | null = null;
+
+  if (tMs >= lastPt.tMs) {
+    tutorialVideoStatusLabel.value = `已抵达终点 · ${lastPt.floor}F ${sublayerDisplayName(lastPt.sublayerId)}`;
+    banner = {
+      kind: "end",
+      tag: "终点",
+      title: `${lastPt.floor}F ${sublayerDisplayName(lastPt.sublayerId)}`,
+      sub: "",
+    };
+  } else {
+    let matched = false;
+    for (let sIdx = 0; sIdx < segs.length; sIdx++) {
+      const seg = segs[sIdx];
+      const segStart = seg[0].tMs;
+      const segEnd = seg[seg.length - 1].tMs;
+
+      if (tMs >= segStart && tMs <= segEnd) {
+        // Inside segment sIdx
+        let ptIdx = seg.length - 1;
+        for (let i = 0; i < seg.length - 1; i++) {
+          if (tMs <= seg[i + 1].tMs) {
+            ptIdx = i;
+            break;
+          }
+        }
+        const p0 = seg[ptIdx];
+        const p1 = seg[Math.min(seg.length - 1, ptIdx + 1)];
+        const span = Math.max(1, p1.tMs - p0.tMs);
+        const f = Math.max(0, Math.min(1, (tMs - p0.tMs) / span));
+        floor = p0.floor;
+        sublayerId = p0.sublayerId;
+        x = p0.x + (p1.x - p0.x) * f;
+        y = p0.y + (p1.y - p0.y) * f;
+        z = p0.z + (p1.z - p0.z) * f;
+        const dx = p1.x - p0.x;
+        const dz = p1.z - p0.z;
+        if (Math.hypot(dx, dz) > 0.05) {
+          yawDeg = ((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
+          lastTutorialYawDeg = yawDeg;
+        }
+        drawSegIdx = sIdx;
+        drawPtIdx = ptIdx;
+        drawFrac = f;
+
+        // Check active stop dwell
+        for (const st of doc.stops ?? []) {
+          if (tMs >= st.startMs && tMs <= st.endMs) {
+            activeStopId = st.id;
+            const tag =
+              st.kind === "loot"
+                ? "物资"
+                : st.kind === "interact"
+                  ? "机关"
+                  : st.kind === "combat"
+                    ? "战斗"
+                    : "停留";
+            banner = {
+              kind: st.kind,
+              tag,
+              title: st.label,
+              sub: st.detail || "",
+            };
+            break;
+          }
+        }
+        tutorialVideoStatusLabel.value = banner
+          ? `${floor}F · ${banner.title}`
+          : `${floor}F · ${sublayerDisplayName(sublayerId)}`;
+        matched = true;
+        break;
+      }
+
+      // Check transition gap between seg[sIdx] and seg[sIdx + 1]
+      if (sIdx + 1 < segs.length) {
+        const nextSeg = segs[sIdx + 1];
+        const nextStart = nextSeg[0].tMs;
+        if (tMs > segEnd && tMs < nextStart) {
+          const lastP = seg[seg.length - 1];
+          const nextP = nextSeg[0];
+          const f = Math.max(0, Math.min(1, (tMs - segEnd) / Math.max(1, nextStart - segEnd)));
+          const tr = (doc.transitions ?? []).find(
+            (t) =>
+              t.fromSublayerId === lastP.sublayerId &&
+              t.toSublayerId === nextP.sublayerId &&
+              t.tMs >= segEnd - 4000 &&
+              t.tMs <= nextStart + 4000
+          );
+          if (f < 0.55) {
+            floor = lastP.floor;
+            sublayerId = lastP.sublayerId;
+            x = tr ? tr.fromPos.x : lastP.x;
+            y = tr ? tr.fromPos.y : lastP.y;
+            z = tr ? tr.fromPos.z : lastP.z;
+            drawSegIdx = sIdx;
+            drawPtIdx = seg.length - 1;
+            drawFrac = 1;
+          } else {
+            floor = nextP.floor;
+            sublayerId = nextP.sublayerId;
+            x = tr ? tr.toPos.x : nextP.x;
+            y = tr ? tr.toPos.y : nextP.y;
+            z = tr ? tr.toPos.z : nextP.z;
+            drawSegIdx = sIdx + 1;
+            drawPtIdx = 0;
+            drawFrac = 0;
+          }
+          const toLabel = `${nextP.floor}F ${sublayerDisplayName(nextP.sublayerId)}`;
+          const trName = tr?.name ?? "电梯/换层";
+          calloutText = trName;
+          banner = {
+            kind: "transition",
+            tag: lastP.floor !== nextP.floor ? "跨层" : "换层",
+            title: `${trName} → ${toLabel}`,
+            sub: "",
+          };
+          tutorialVideoStatusLabel.value = `${trName} → ${toLabel}`;
+          matched = true;
+          break;
+        }
+      }
+    }
+    if (!matched) {
+      tutorialVideoStatusLabel.value = `${floor}F · ${sublayerDisplayName(sublayerId)}`;
+    }
+  }
+
+  if (activeStopId !== highlightedStopId.value) {
+    highlightedStopId.value = activeStopId;
+    engine?.renderSavedRoute(doc, activeStopId, showSavedStopLabels.value);
+  }
+  savedRouteBanner.value = banner;
+
+  const floorChanged = activeFloor.value !== 0 && activeFloor.value !== floor;
+  if (floorChanged) {
+    selectFloor(floor, false);
+  }
+  engine?.setSavedRoutePlaybackCursor({
+    floor,
+    sublayerId,
+    x,
+    y,
+    z,
+    yawDeg,
+    drawSegIdx,
+    drawPtIdx,
+    drawFrac,
+    progressMs: tMs,
+    calloutText,
+  });
+
+  if (followCam && videoFollowCamera.value && !engine?.isUserInteracting()) {
+    if (floorChanged) {
+      engine?.frameFollowCamera(floor, sublayerId, { x, y, z }, {
+        halfSpanUnits: 44,
+        northUp: false,
+        keepZoom: true,
+      });
+    } else {
+      engine?.setFollowTarget(floor, sublayerId, { x, y, z }, yawDeg);
+    }
+  }
+}
+
+async function openTutorialVideo(entry: TutorialVideoEntry): Promise<void> {
+  stopSavedRoutePlay();
+  stopSavedRouteFollow(false);
+  activeSavedRoute.value = null;
+  highlightedStopId.value = null;
+  savedRouteBanner.value = null;
+  tutorialVideoLoadError.value = null;
+  tutorialVideoPlaying.value = false;
+  tutorialVideoTimeSec.value = 0;
+  activeTutorialTimelineIdx.value = -1;
+  lastTutorialYawDeg = null;
+  if (tutorialVideoSyncSource.value === "embedded") {
+    void props.adapter.liveBridge?.closeVideoGuideWindow?.();
+    tutorialVideoSyncSource.value = "none";
+  }
+
+  let doc: SavedRouteDoc | null = null;
+  try {
+    const resp = await fetch(`./routes/${entry.routeId}.json`, { cache: "no-store" });
+    if (resp.ok) {
+      doc = (await resp.json()) as SavedRouteDoc;
+    }
+  } catch {
+    doc = null;
+  }
+  if (!doc) {
+    tutorialVideoLoadError.value = "未能加载该视频的预解析轨迹数据";
+    return;
+  }
+
+  activeTutorialVideo.value = entry;
+  activeTutorialRoute.value = doc;
+  tutorialVideoStatusLabel.value = hasEmbeddedVideoBridge.value
+    ? "就绪 · 点击「内置 B 站看」或浏览器打开"
+    : extensionDetected.value
+      ? "扩展已就绪 · 去 B 站观看即可自动同步"
+      : "就绪 · 可先拖动进度条预览或去 B 站观看";
+
+  if (poseState.value && !liveStatus.runActive && !liveStatus.locateOnly) {
+    engine?.setPolishedTrail(null);
+    engine?.renderPoseState(null);
+  }
+  fitActiveTutorialRouteFloors();
+  engine?.renderSavedRoute(doc, null, showSavedStopLabels.value);
+  applyTutorialVideoTimeMs(0, false);
+}
+
+function closeTutorialVideo(): void {
+  if (tutorialVideoSyncSource.value === "embedded") {
+    void props.adapter.liveBridge?.closeVideoGuideWindow?.();
+  }
+  tutorialVideoSyncSource.value = "none";
+  tutorialVideoPlaying.value = false;
+  activeTutorialVideo.value = null;
+  activeTutorialRoute.value = null;
+  tutorialVideoLoadError.value = null;
+  activeTutorialTimelineIdx.value = -1;
+  highlightedStopId.value = null;
+  savedRouteBanner.value = null;
+  engine?.setOverviewFloorFilter(null, false);
+  engine?.setSavedRoutePlaybackCursor(null);
+  engine?.renderSavedRoute(null);
+}
+
+async function openEmbeddedBilibiliWindow(): Promise<void> {
+  const vid = activeTutorialVideo.value;
+  if (!vid || !props.adapter.liveBridge?.openVideoGuideWindow) return;
+  tutorialVideoLoadError.value = null;
+  try {
+    await props.adapter.liveBridge.openVideoGuideWindow({
+      videoId: vid.id,
+      bvid: vid.bvid,
+      url: vid.url,
+      title: vid.title,
+    });
+    tutorialVideoSyncSource.value = "embedded";
+    tutorialVideoStatusLabel.value = "已打开内置 B 站窗口 · 等待播放...";
+  } catch (err) {
+    tutorialVideoLoadError.value = `打开内置 B 站窗口失败：${String(err)}`;
+  }
+}
+
+function closeEmbeddedBilibiliWindow(): void {
+  void props.adapter.liveBridge?.closeVideoGuideWindow?.();
+  if (tutorialVideoSyncSource.value === "embedded") {
+    tutorialVideoSyncSource.value = "none";
+    tutorialVideoPlaying.value = false;
+    tutorialVideoStatusLabel.value = "内置 B 站窗口已关闭";
+  }
+}
+
+function openBilibiliLink(url: string): void {
+  if (props.adapter.liveBridge?.openExternalBilibiliUrl) {
+    void props.adapter.liveBridge.openExternalBilibiliUrl(url).catch(() => {
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+  } else {
+    window.open(url, "_blank", "noopener,noreferrer");
+  }
+}
+
+function toggleTutorialVideoPlay(): void {
+  const vid = activeTutorialVideo.value;
+  if (!vid) return;
+  if (tutorialVideoSyncSource.value === "embedded") {
+    void props.adapter.liveBridge?.toggleVideoGuidePlay?.();
+  } else if (tutorialVideoSyncSource.value === "extension") {
+    window.postMessage(
+      {
+        type: "blackwater-video-command",
+        action: "toggle-play",
+        bvid: vid.bvid,
+      },
+      "*"
+    );
+  }
+}
+
+function dispatchTutorialVideoSeek(sec: number): void {
+  const vid = activeTutorialVideo.value;
+  if (!vid || !Number.isFinite(sec)) return;
+  const clamped = Math.max(0, sec);
+  if (tutorialVideoSyncSource.value === "embedded") {
+    void props.adapter.liveBridge?.seekVideoGuideWindow?.(clamped);
+  } else if (tutorialVideoSyncSource.value === "extension") {
+    window.postMessage(
+      {
+        type: "blackwater-video-command",
+        action: "seek",
+        bvid: vid.bvid,
+        sec: clamped,
+      },
+      "*"
+    );
+  }
+}
+
+function onTutorialVideoScrub(ev: Event): void {
+  const sec = Number((ev.target as HTMLInputElement).value);
+  if (!Number.isFinite(sec)) return;
+  dispatchTutorialVideoSeek(sec);
+  applyTutorialVideoTimeMs(sec * 1000, true);
+}
+
+function seekTutorialVideoToItem(item: RouteTimelineEntry): void {
+  const targetSec = Math.max(0, (item.tMs - (activeTutorialVideo.value?.timeOffsetMs ?? 0)) / 1000);
+  dispatchTutorialVideoSeek(targetSec);
+  applyTutorialVideoTimeMs(targetSec * 1000, true);
+  if (activeFloor.value !== item.floor) {
+    selectFloor(item.floor, false);
+  }
+  engine?.frameFollowCamera(
+    item.floor,
+    item.sublayerId,
+    { x: item.x, y: item.y, z: item.z },
+    { halfSpanUnits: 44, northUp: false, keepZoom: false }
+  );
+}
+
+async function ingestIncomingVideoSync(payload: {
+  source: "embedded" | "extension";
+  videoId?: string;
+  bvid?: string;
+  currentTimeMs: number;
+  paused?: boolean;
+}): Promise<void> {
+  if (!Number.isFinite(payload.currentTimeMs)) return;
+  if (tutorialVideos.value.length === 0) {
+    await refreshTutorialVideos();
+  }
+  const match = tutorialVideos.value.find(
+    (v) =>
+      (payload.videoId && v.id === payload.videoId) ||
+      (payload.bvid && v.bvid.toLowerCase() === payload.bvid.toLowerCase())
+  );
+  if (match && activeTutorialVideo.value?.id !== match.id) {
+    routeOpen.value = true;
+    routeTab.value = "videos";
+    await openTutorialVideo(match);
+  }
+  if (!activeTutorialVideo.value) return;
+  tutorialVideoSyncSource.value = payload.source;
+  tutorialVideoPlaying.value = payload.paused === undefined ? true : !payload.paused;
+  applyTutorialVideoTimeMs(payload.currentTimeMs, true);
+}
+
+function handleExternalVideoSyncMessage(ev: MessageEvent): void {
+  const data = ev.data as Record<string, unknown> | null;
+  if (!data || typeof data !== "object") return;
+  if (data.type === "blackwater-extension-hello") {
+    extensionDetected.value = true;
+    if (typeof data.version === "string" && data.version.trim()) {
+      extensionVersion.value = data.version.trim();
+    }
+    return;
+  }
+  if (data.type === "blackwater-video-sync-disconnected") {
+    if (tutorialVideoSyncSource.value === "extension") {
+      tutorialVideoSyncSource.value = "none";
+      tutorialVideoPlaying.value = false;
+      tutorialVideoStatusLabel.value = "B 站页面已关闭 · 同步已断开";
+    }
+    return;
+  }
+  if (data.type !== "blackwater-video-sync") return;
+  extensionDetected.value = true;
+  const videoId = typeof data.videoId === "string" ? data.videoId : undefined;
+  const bvid = typeof data.bvid === "string" ? data.bvid : undefined;
+  const timeMs = typeof data.currentTimeMs === "number" ? data.currentTimeMs : Number.NaN;
+  const paused = typeof data.paused === "boolean" ? data.paused : undefined;
+  if (!Number.isFinite(timeMs)) return;
+  void ingestIncomingVideoSync({
+    source: "extension",
+    videoId,
+    bvid,
+    currentTimeMs: timeMs,
+    paused,
+  });
 }
 
 function focusSavedRouteTimelineItem(item: RouteTimelineEntry): void {
@@ -4026,6 +4997,38 @@ onMounted(async () => {
     if (shareInit.poi) locatePoiById(shareInit.poi);
     engine?.playIntroAnimation();
     void refreshSavedRoutes();
+    void refreshTutorialVideos();
+    void refreshDownloadsManifest(false);
+    window.addEventListener("message", handleExternalVideoSyncMessage);
+    window.postMessage({ type: "blackwater-extension-ping" }, "*");
+    if (props.adapter.liveBridge?.connectVideoSync) {
+      void props.adapter.liveBridge
+        .connectVideoSync((ev) => {
+          if (ev.type === "closed") {
+            if (tutorialVideoSyncSource.value === "embedded") {
+              tutorialVideoSyncSource.value = "none";
+              tutorialVideoPlaying.value = false;
+              tutorialVideoStatusLabel.value = "内置 B 站窗口已关闭";
+            }
+            return;
+          }
+          if (ev.type === "sync" && typeof ev.currentTimeMs === "number") {
+            void ingestIncomingVideoSync({
+              source: "embedded",
+              videoId: ev.videoId,
+              bvid: ev.bvid,
+              currentTimeMs: ev.currentTimeMs,
+              paused: ev.paused,
+            });
+          }
+        })
+        .then((unsub) => {
+          disconnectDesktopVideoSync = unsub;
+        })
+        .catch(() => {
+          // ignore
+        });
+    }
     if (isLocalLiveHost.value) {
       connectLiveWs(false);
       try {
@@ -4041,7 +5044,7 @@ onMounted(async () => {
   }
 });
 
-watch([routeOpen, settingsOpen, replayOpen, liveOpen], () => {
+watch([routeOpen, settingsOpen, downloadsOpen, replayOpen, liveOpen], () => {
   closeGlobalDropdown();
   syncLivePreviewTimer();
 });
@@ -4062,12 +5065,15 @@ watch(replayOpen, (open) => {
 onBeforeUnmount(() => {
   stopReplayPlay();
   stopSavedRoutePlay();
+  disconnectDesktopVideoSync?.();
+  disconnectDesktopVideoSync = null;
   if (routeFollowBannerTimer !== null) clearTimeout(routeFollowBannerTimer);
   disconnectLiveWs();
   if (toastTimer !== null) clearTimeout(toastTimer);
   window.removeEventListener("resize", handleResize);
   window.removeEventListener("keydown", handleKeyDown);
   window.removeEventListener("hashchange", handleHashChange);
+  window.removeEventListener("message", handleExternalVideoSyncMessage);
   engine?.dispose();
   fallback2d?.dispose();
 });
@@ -5377,15 +6383,18 @@ onBeforeUnmount(() => {
   background: transparent;
 }
 .seg-track.three {
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
 }
 .seg-item {
   height: 30px;
+  min-width: 0;
   border: 1.5px solid #3f434b;
   border-radius: 999px;
   padding: 0 10px;
   font-size: 12.5px;
   font-weight: 800;
+  white-space: nowrap;
   color: #e4e7ee;
   background: #1d1f23;
   cursor: pointer;
@@ -5394,6 +6403,16 @@ onBeforeUnmount(() => {
   justify-content: center;
   gap: 5px;
   transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+.seg-track.three .seg-item {
+  padding: 0 7px;
+  font-size: 12px;
+  gap: 4px;
+}
+.seg-track.three .tab-count {
+  font-size: 10.5px;
+  padding: 0 4px;
+  line-height: 15px;
 }
 .seg-item:hover {
   background: #272a30;
@@ -6957,7 +7976,7 @@ onBeforeUnmount(() => {
   line-height: 1.35;
 }
 .route-popover {
-  width: min(312px, calc(100vw - 24px));
+  width: min(336px, calc(100vw - 24px));
 }
 .route-result-flat {
   display: flex;
@@ -7426,5 +8445,273 @@ onBeforeUnmount(() => {
   gap: 6px;
   font-size: 12px;
   color: #9ba1ac;
+}
+
+/* === TUTORIAL VIDEO WHITELIST & DUAL-TRACK SYNC === */
+.video-whitelist-hint {
+  font-size: 12px;
+  line-height: 1.45;
+  color: #9ba1ac;
+  background: rgba(0, 140, 255, 0.08);
+  border: 1px solid rgba(0, 140, 255, 0.22);
+  border-radius: 10px;
+  padding: 8px 10px;
+}
+.video-whitelist-hint code {
+  color: #e4ec00;
+  font-size: 11px;
+}
+.video-badge {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  color: #0b0b0b;
+  background: #e4ec00;
+  border-radius: 999px;
+  padding: 2px 7px;
+  letter-spacing: 0.02em;
+}
+.video-title-ellipsis {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.video-author-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 12px;
+  color: #b4bac4;
+}
+.video-bvid-tag {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  color: #8b929f;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+.video-sub-desc {
+  margin: 4px 0 0;
+  font-size: 12px;
+  color: #9ba1ac;
+}
+.video-sync-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  background: #1b1d22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 12px;
+}
+.video-sync-bar-text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  color: #e4e7ee;
+  font-weight: 700;
+}
+.video-source-pill {
+  flex: none;
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ba1ac;
+}
+.video-source-pill.src-embedded {
+  background: rgba(0, 140, 255, 0.2);
+  color: #7cc4ff;
+}
+.video-source-pill.src-extension {
+  background: rgba(34, 197, 94, 0.2);
+  color: #86efac;
+}
+.video-sync-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #6c7380;
+  flex: none;
+  transition: background-color 0.16s ease, box-shadow 0.16s ease;
+}
+.video-sync-dot.ready {
+  background: #f59e0b;
+}
+.video-sync-dot.live {
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.75);
+}
+.video-dock-error {
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 11.5px;
+  color: #ffb84d;
+  background: rgba(255, 184, 77, 0.1);
+}
+.video-legal-note {
+  margin: 2px 0 0;
+  font-size: 11px;
+  line-height: 1.45;
+  color: #7c8390;
+}
+
+/* === DOWNLOADS & UPDATE POPOVER === */
+.dl-icon-btn {
+  position: relative;
+}
+.dl-update-dot {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e4ec00;
+  box-shadow: 0 0 8px rgba(228, 236, 0, 0.9);
+  pointer-events: none;
+}
+.downloads-popover {
+  width: min(326px, calc(100vw - 24px));
+}
+.downloads-tray {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.dl-card {
+  padding: 11px 12px;
+  border-radius: 12px;
+  background: #1b1d22;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.dl-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.dl-card-head strong {
+  font-size: 13.5px;
+  color: #f4f5f8;
+}
+.dl-ver-pill {
+  flex: none;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 800;
+  color: #e4ec00;
+  background: rgba(228, 236, 0, 0.12);
+  border: 1px solid rgba(228, 236, 0, 0.3);
+  border-radius: 999px;
+  padding: 1px 7px;
+}
+.dl-card-desc {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.5;
+  color: #a4acb8;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+.dl-card-desc code {
+  color: #e4e7ee;
+  font-size: 11.5px;
+}
+.dl-status-tag {
+  font-size: 11px;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+}
+.dl-status-tag.newer {
+  background: rgba(228, 236, 0, 0.18);
+  color: #e4ec00;
+}
+.dl-status-tag.latest {
+  background: rgba(34, 197, 94, 0.16);
+  color: #86efac;
+}
+.dl-status-tag.checking,
+.dl-status-tag.muted {
+  background: rgba(255, 255, 255, 0.08);
+  color: #9ba1ac;
+}
+.dl-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.dl-primary-btn,
+.dl-secondary-btn {
+  flex: 1;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  border-radius: 8px;
+  font-size: 12.5px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.dl-primary-btn {
+  background: #272b34;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #f4f5f8;
+}
+.dl-primary-btn.highlight {
+  background: #008cff;
+  border-color: #008cff;
+  color: #ffffff;
+}
+.dl-primary-btn.highlight:hover {
+  background: #1a98ff;
+}
+.dl-secondary-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4e7ee;
+}
+.dl-secondary-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.dl-recheck-btn {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d2d7e0;
+  font-size: 14px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.dl-recheck-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+.dl-install-tip {
+  margin: 0;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #7c8390;
 }
 </style>
