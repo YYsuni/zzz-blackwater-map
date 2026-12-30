@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "黑水基地 · B站学习视频同步",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "description": "仅在白名单 B 站黑水基地教学视频页只读播放进度，与 3D 战术地图实时同步角色位置。不读取 Cookie/账号，不修改页面内容。",
   "permissions": [],
   "background": {
