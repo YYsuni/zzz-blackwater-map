@@ -40,7 +40,7 @@
   - 含新功能打包（自动 `+minor`）：`pnpm.cmd package:exe -- --minor`
   - 大版本打包（自动 `+major`）：`pnpm.cmd package:exe -- --major`
   - 若刚刚已经在本次提交里升过版本且不希望连跳两个版本，可显式传 `--no-bump`：`pnpm.cmd package:exe -- --no-bump`（但默认每次独立打包都自动递增版本号）。
-- 产物统一输出到 `release/黑水基地-v<MAJOR.MINOR.PATCH>.exe`（`release/` 已加入 `.gitignore`，禁止把 `.exe` 提交到 Git）。
+- 产物统一输出到 `release/黑水基地-v<MAJOR.MINOR.PATCH>.exe`（`release/` 已加入 `.gitignore`，禁止提交 `release/` 目录），并同步最新一版到 `apps/web/public/downloads/` 供 Vercel + Cloudflare 静态托管（每次打包自动清理旧版 `.exe`，仅保留当前最新版本）。
 
 ---
 

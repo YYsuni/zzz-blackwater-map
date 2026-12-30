@@ -1,20 +1,20 @@
 {
   "schemaVersion": "1.0.0",
   "siteUrl": "https://zzz-blackwater.yysuni.com",
-  "updatedAt": "2026-12-30T12:03:18.075Z",
+  "updatedAt": "2026-12-30T12:10:19.813Z",
   "desktopExe": {
-    "version": "1.2.2",
-    "fileName": "黑水基地-v1.2.2.exe",
-    "path": "./downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.2.exe",
-    "url": "https://zzz-blackwater.yysuni.com/downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.2.exe",
-    "available": false,
-    "sizeBytes": null
+    "version": "1.2.3",
+    "fileName": "黑水基地-v1.2.3.exe",
+    "path": "./downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.3.exe",
+    "url": "https://zzz-blackwater.yysuni.com/downloads/%E9%BB%91%E6%B0%B4%E5%9F%BA%E5%9C%B0-v1.2.3.exe",
+    "available": true,
+    "sizeBytes": 2954317
   },
   "browserExtension": {
-    "version": "1.2.2",
-    "fileName": "blackwater-video-sync-v1.2.2.zip",
-    "path": "./downloads/blackwater-video-sync-v1.2.2.zip",
-    "url": "https://zzz-blackwater.yysuni.com/downloads/blackwater-video-sync-v1.2.2.zip",
+    "version": "1.2.3",
+    "fileName": "blackwater-video-sync-v1.2.3.zip",
+    "path": "./downloads/blackwater-video-sync-v1.2.3.zip",
+    "url": "https://zzz-blackwater.yysuni.com/downloads/blackwater-video-sync-v1.2.3.zip",
     "available": true,
     "sizeBytes": 4584
   }
