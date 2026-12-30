@@ -112,14 +112,6 @@ export function createTauriLiveBridge(): DesktopLiveBridge | undefined {
       });
     },
 
-    async seekVideoGuideWindow(sec: number): Promise<void> {
-      await core.invoke("seek_video_guide_window", { sec });
-    },
-
-    async toggleVideoGuidePlay(): Promise<void> {
-      await core.invoke("toggle_video_guide_play");
-    },
-
     async closeVideoGuideWindow(): Promise<void> {
       await core.invoke("close_video_guide_window");
     },

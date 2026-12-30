@@ -777,18 +777,16 @@ impl LiveLocalizationEngine {
         let mut ema_fps = 0.0f64;
         let mut last_client_key: Option<(i64, usize, usize)> = None;
 
-        // Dev-mode diagnostic flight recorder (writes strictly to %TEMP%\blackwater-live-logs\)
-        let diag_dir: Option<PathBuf> = std::env::var("BW_DIAG_LOG_DIR")
-            .ok()
-            .filter(|s| !s.trim().is_empty())
-            .map(PathBuf::from)
-            .or_else(|| {
-                if cfg!(debug_assertions) {
-                    Some(std::env::temp_dir().join("blackwater-live-logs"))
-                } else {
-                    None
-                }
-            });
+        // Dev-mode diagnostic flight recorder (writes strictly to %TEMP%\blackwater-live-logs\, disabled in release builds)
+        let diag_dir: Option<PathBuf> = if cfg!(debug_assertions) {
+            std::env::var("BW_DIAG_LOG_DIR")
+                .ok()
+                .filter(|s| !s.trim().is_empty())
+                .map(PathBuf::from)
+                .or_else(|| Some(std::env::temp_dir().join("blackwater-live-logs")))
+        } else {
+            None
+        };
         let (mut diag_file, diag_snap_dir) = if let Some(ref dir) = diag_dir {
             let snap_dir = dir.join("snapshots");
             let _ = fs::create_dir_all(&snap_dir);

@@ -1,7 +1,8 @@
-// Bridge script injected on Blackwater 3D Map tabs to relay local extension video sync events.
+// One-way read-only bridge script injected on Blackwater 3D Map tabs to relay local extension video progress.
 
 (() => {
   const EXT_VERSION = chrome.runtime.getManifest().version;
+  const TARGET_ORIGIN = window.location.origin;
   let port = null;
 
   function connect() {
@@ -11,7 +12,10 @@
       port.onMessage.addListener((msg) => {
         if (!msg || typeof msg !== "object") return;
         if (msg.type === "hello") {
-          window.postMessage({ type: "blackwater-extension-hello", version: msg.version || EXT_VERSION }, "*");
+          window.postMessage(
+            { type: "blackwater-extension-hello", version: msg.version || EXT_VERSION },
+            TARGET_ORIGIN
+          );
         } else if (msg.type === "sync") {
           window.postMessage(
             {
@@ -24,7 +28,7 @@
               paused: msg.paused,
               playbackRate: msg.playbackRate,
             },
-            "*"
+            TARGET_ORIGIN
           );
         } else if (msg.type === "disconnected") {
           window.postMessage(
@@ -32,7 +36,7 @@
               type: "blackwater-video-sync-disconnected",
               bvid: msg.bvid,
             },
-            "*"
+            TARGET_ORIGIN
           );
         }
       });
@@ -45,23 +49,13 @@
   }
 
   window.addEventListener("message", (ev) => {
-    if (ev.source !== window || !ev.data || typeof ev.data !== "object") return;
-    if (ev.data.type === "blackwater-video-command") {
+    if (ev.source !== window || ev.origin !== TARGET_ORIGIN || !ev.data || typeof ev.data !== "object") return;
+    if (ev.data.type === "blackwater-extension-ping") {
       connect();
-      if (!port) return;
-      try {
-        port.postMessage({
-          type: "command",
-          action: ev.data.action,
-          bvid: ev.data.bvid,
-          sec: ev.data.sec,
-        });
-      } catch {
-        port = null;
-      }
-    } else if (ev.data.type === "blackwater-extension-ping") {
-      connect();
-      window.postMessage({ type: "blackwater-extension-hello", version: EXT_VERSION }, "*");
+      window.postMessage(
+        { type: "blackwater-extension-hello", version: EXT_VERSION },
+        TARGET_ORIGIN
+      );
     }
   });
 

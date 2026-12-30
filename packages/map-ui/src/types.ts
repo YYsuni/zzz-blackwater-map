@@ -56,8 +56,6 @@ export interface DesktopLiveBridge {
     url: string;
     title: string;
   }): Promise<void>;
-  seekVideoGuideWindow?(sec: number): Promise<void>;
-  toggleVideoGuidePlay?(): Promise<void>;
   closeVideoGuideWindow?(): Promise<void>;
   openExternalBilibiliUrl?(url: string): Promise<void>;
 }

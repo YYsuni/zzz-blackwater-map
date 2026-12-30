@@ -30,7 +30,7 @@
   }
 
   function pickVideo() {
-    const list = Array.from(document.querySelectorAll("video"));
+    const list = Array.from(document.querySelectorAll("bwp-video, video"));
     if (list.length === 0) return null;
     return list.find((el) => Number.isFinite(el.duration) && el.duration > 5) || list[0];
   }
@@ -58,22 +58,6 @@
     activeVideoId = match.videoId;
     try {
       port = chrome.runtime.connect({ name: "blackwater-bili" });
-      port.onMessage.addListener((msg) => {
-        if (!msg || msg.type !== "command") return;
-        if (msg.bvid && msg.bvid.toLowerCase() !== activeBvid.toLowerCase()) return;
-        const v = pickVideo();
-        if (!v) return;
-        if (msg.action === "seek" && typeof msg.sec === "number" && Number.isFinite(msg.sec)) {
-          v.currentTime = Math.max(0, msg.sec);
-          sendState(v, true);
-        } else if (msg.action === "toggle-play") {
-          if (v.paused) {
-            v.play().catch(() => {});
-          } else {
-            v.pause();
-          }
-        }
-      });
       port.onDisconnect.addListener(() => {
         port = null;
       });

@@ -1,8 +1,7 @@
-// Minimal local relay between whitelisted Bilibili video tabs and Blackwater 3D Map tabs.
-// Zero network requests, zero storage of viewing history or cookies.
+// Minimal one-way read-only local relay from whitelisted Bilibili video tabs to Blackwater 3D Map tabs.
+// Zero network requests, zero playback control, zero storage of viewing history or cookies.
 
 const EXT_VERSION = chrome.runtime.getManifest().version;
-const biliPorts = new Set();
 const mapPorts = new Set();
 let lastSyncPayload = null;
 
@@ -18,7 +17,6 @@ function broadcastToMaps(msg) {
 
 chrome.runtime.onConnect.addListener((port) => {
   if (port.name === "blackwater-bili") {
-    biliPorts.add(port);
     let activeBvid = null;
 
     port.onMessage.addListener((msg) => {
@@ -31,7 +29,6 @@ chrome.runtime.onConnect.addListener((port) => {
     });
 
     port.onDisconnect.addListener(() => {
-      biliPorts.delete(port);
       if (activeBvid) {
         if (lastSyncPayload && lastSyncPayload.bvid === activeBvid) {
           lastSyncPayload = null;
@@ -49,19 +46,6 @@ chrome.runtime.onConnect.addListener((port) => {
     } catch {
       // ignore
     }
-
-    port.onMessage.addListener((msg) => {
-      if (!msg || typeof msg !== "object") return;
-      if (msg.type === "command") {
-        for (const bp of biliPorts) {
-          try {
-            bp.postMessage(msg);
-          } catch {
-            biliPorts.delete(bp);
-          }
-        }
-      }
-    });
 
     port.onDisconnect.addListener(() => {
       mapPorts.delete(port);

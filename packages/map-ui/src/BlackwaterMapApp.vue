@@ -208,14 +208,8 @@
                 </button>
               </div>
 
-              <!-- Quick Route & Manual Camera Focus Controls -->
+              <!-- Manual Camera Focus & Share Controls -->
               <div class="card-mini-grid">
-                <button v-if="bundle && bundle.navgraph.nodes.length >= 2" class="card-mini-btn" @click="setAsRouteEndpoint('from')">
-                  设为起点
-                </button>
-                <button v-if="bundle && bundle.navgraph.nodes.length >= 2" class="card-mini-btn" @click="setAsRouteEndpoint('to')">
-                  设为终点
-                </button>
                 <button class="card-mini-btn" @click="focusCurrentDetail">聚焦镜头</button>
                 <button class="card-mini-btn" @click="copyDetailShareLink">复制链接</button>
               </div>
@@ -644,15 +638,12 @@
         </div>
 
         <div class="legend-tray route-tray" @scroll="closeGlobalDropdown">
-          <div class="seg-track three">
+          <div class="seg-track">
             <button class="seg-item" :class="{ active: routeTab === 'saved' }" @click="openSavedRoutesTab">
               路线记录<span v-if="savedRoutes.length" class="tab-count">{{ savedRoutes.length }}</span>
             </button>
             <button class="seg-item" :class="{ active: routeTab === 'videos' }" @click="openTutorialVideosTab">
-              学习视频<span v-if="tutorialVideos.length" class="tab-count">{{ tutorialVideos.length }}</span>
-            </button>
-            <button class="seg-item" :class="{ active: routeTab === 'planner' }" @click="routeTab = 'planner'">
-              点对点
+              学习视频
             </button>
           </div>
 
@@ -801,26 +792,14 @@
             <!-- View B: Active Whitelisted Bilibili Video Detail -->
             <template v-if="activeTutorialVideo">
               <div class="saved-detail-nav">
-                <button class="saved-back-btn" @click="closeTutorialVideo">← 全部视频</button>
-                <span class="saved-floor-meta">{{ (activeTutorialVideo.floors || []).map((f) => `${f}F`).join(' / ') }}</span>
+                <button class="saved-back-btn" @click="closeTutorialVideo">← 返回</button>
               </div>
 
               <div class="saved-title-block">
                 <strong class="video-title-ellipsis" :title="activeTutorialVideo.title">{{ activeTutorialVideo.title }}</strong>
-                <div class="video-author-row">
-                  <span v-if="activeTutorialVideo.author">UP主：{{ activeTutorialVideo.author }}</span>
-                  <span v-if="activeTutorialVideo.bvid" class="video-bvid-tag">{{ activeTutorialVideo.bvid }}</span>
-                  <button
-                    v-if="activeTutorialVideo.authorUrl"
-                    class="util-link"
-                    @click="openBilibiliLink(activeTutorialVideo.authorUrl)"
-                  >
-                    主页 ↗
-                  </button>
-                </div>
               </div>
 
-              <!-- Dual-Track Launch Controls -->
+              <!-- Launch Controls (Desktop: embedded window; Web: external Bilibili + extension) -->
               <div class="route-mode-btns">
                 <button
                   v-if="hasEmbeddedVideoBridge"
@@ -831,20 +810,29 @@
                   {{ tutorialVideoSyncSource === 'embedded' ? '↻ 重开内置窗' : '📺 内置 B 站看' }}
                 </button>
                 <button
+                  v-else
                   class="ui-btn ui-btn-follow"
                   :class="{ active: tutorialVideoSyncSource === 'extension' }"
                   @click="openBilibiliLink(activeTutorialVideo.url)"
                 >
-                  {{ hasEmbeddedVideoBridge ? '↗ 浏览器打开' : '↗ 去 B 站观看' }}
+                  ↗ 去 B 站观看
                 </button>
                 <button
-                  v-if="!hasEmbeddedVideoBridge"
-                  class="ui-btn ui-btn-play"
-                  :class="{ active: videoFollowCamera }"
-                  @click="videoFollowCamera = !videoFollowCamera"
+                  v-if="hasEmbeddedVideoBridge"
+                  class="ui-btn ui-btn-follow"
+                  @click="openDownloadUrl(extensionRemoteUrl)"
                 >
-                  {{ videoFollowCamera ? '◎ 视角跟随中' : '○ 开启跟随' }}
+                  ⬇ 下载浏览器插件
                 </button>
+                <a
+                  v-else
+                  class="ui-btn ui-btn-follow"
+                  style="text-decoration: none;"
+                  :href="extensionLocalUrl"
+                  :download="extensionFileName"
+                >
+                  ⬇ 下载浏览器插件
+                </a>
               </div>
 
               <div class="video-sync-bar">
@@ -864,35 +852,17 @@
               <div class="saved-scrubber-row">
                 <input
                   type="range"
-                  class="saved-scrubber"
+                  class="saved-scrubber saved-scrubber-readonly"
                   min="0"
                   :max="Math.max(1, activeTutorialVideo.durationSec)"
                   :value="tutorialVideoTimeSec"
                   step="0.2"
-                  @input="onTutorialVideoScrub"
-                  aria-label="视频同步进度"
+                  disabled
+                  aria-label="视频同步进度（只读）"
+                  title="单向只读同步，请在 B 站播放器内控制播放与进度"
                 />
                 <div class="saved-time-row">
                   <span>{{ formatDurationSec(tutorialVideoTimeSec) }} / {{ formatDurationSec(activeTutorialVideo.durationSec) }}</span>
-                  <div class="saved-play-tools">
-                    <button
-                      v-if="tutorialVideoSyncSource !== 'none'"
-                      class="mini-text-btn"
-                      @click="toggleTutorialVideoPlay"
-                      title="暂停/继续 B 站播放"
-                    >
-                      {{ tutorialVideoPlaying ? '⏸' : '▶' }}
-                    </button>
-                    <button
-                      v-if="hasEmbeddedVideoBridge"
-                      class="mini-text-btn"
-                      :class="{ on: videoFollowCamera }"
-                      @click="videoFollowCamera = !videoFollowCamera"
-                      title="切换视角跟随"
-                    >
-                      {{ videoFollowCamera ? '跟随开' : '跟随关' }}
-                    </button>
-                  </div>
                 </div>
               </div>
 
@@ -900,56 +870,7 @@
                 {{ tutorialVideoLoadError }}
               </div>
 
-              <div class="saved-util-bar">
-                <button class="util-link" :class="{ on: showSavedStopLabels }" @click="toggleTutorialStopLabels">
-                  {{ showSavedStopLabels ? '隐藏标签' : '节点标签' }}
-                </button>
-                <span class="util-sep">·</span>
-                <button class="util-link" @click="fitActiveTutorialRouteFloors">路线总览</button>
-                <template v-if="tutorialVideoSyncSource === 'embedded'">
-                  <span class="util-sep">·</span>
-                  <button class="util-link" @click="closeEmbeddedBilibiliWindow">关闭内置窗</button>
-                </template>
-              </div>
-
-              <div v-if="activeTutorialRoute?.timeline?.length" class="saved-tl-section">
-                <button class="saved-tl-toggle" @click="videoTimelineOpen = !videoTimelineOpen">
-                  <span>视频节点跳转（{{ activeTutorialRoute.timeline.length }}）</span>
-                  <span class="tl-arrow" :class="{ open: videoTimelineOpen }">▾</span>
-                </button>
-                <ol v-if="videoTimelineOpen" class="saved-timeline">
-                  <li
-                    v-for="(item, idx) in activeTutorialRoute.timeline"
-                    :key="`vid-${item.kind}-${idx}-${item.tMs}`"
-                    :class="{ active: activeTutorialTimelineIdx === idx }"
-                    @click="seekTutorialVideoToItem(item)"
-                  >
-                    <span class="tl-badge" :class="`tl-${item.kind}`">
-                      {{
-                        item.kind === 'start'
-                          ? '起'
-                          : item.kind === 'end'
-                            ? '终'
-                            : item.kind === 'loot'
-                              ? '箱'
-                              : item.kind === 'interact'
-                                ? '机'
-                                : item.kind === 'combat'
-                                  ? '战'
-                                  : item.kind === 'stay'
-                                    ? '停'
-                                    : '梯'
-                      }}
-                    </span>
-                    <span class="tl-label">{{ item.label }}</span>
-                    <code class="tl-time">{{ formatDurationSec(item.tMs / 1000) }}</code>
-                  </li>
-                </ol>
-              </div>
-
-              <p class="video-legal-note">
-                仅同步白名单视频播放进度，不托管视频、不读取账号或 Cookie；视频版权归原 UP 主所有。
-              </p>
+              <!-- 仅单向只读同步白名单视频播放进度，不控制 B 站播放器、不托管视频、不读取账号或 Cookie；视频版权归原 UP 主所有。 -->
             </template>
 
             <!-- View A: Whitelisted Tutorial Video List -->
@@ -969,8 +890,6 @@
                     <span v-if="vid.badge" class="video-badge">{{ vid.badge }}</span>
                   </div>
                   <div class="saved-item-meta">
-                    <span v-if="vid.author">{{ vid.author }}</span>
-                    <span v-if="vid.author">·</span>
                     <span>{{ (vid.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
                     <span>·</span>
                     <span>{{ formatDurationSec(vid.durationSec) }}</span>
@@ -978,91 +897,6 @@
                 </div>
               </div>
             </template>
-          </template>
-
-          <template v-else>
-            <div class="field-group">
-              <label>起点</label>
-              <button
-                class="ui-select-trigger"
-                :class="{ open: openDropdownKey === 'routeFrom' }"
-                @click.stop="openRouteNodeDropdown('from', $event)"
-                aria-haspopup="listbox"
-                :aria-expanded="openDropdownKey === 'routeFrom'"
-              >
-                <span class="ui-select-val">
-                  <span v-if="routeFromNode" class="ui-floor-pill">{{ routeFromNode.floor }}F</span>
-                  {{ routeFromNode?.label ?? '请选择起点' }}
-                </span>
-                <svg class="ui-select-caret" :class="{ open: openDropdownKey === 'routeFrom' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.2a.8.8 0 0 1-.67-.36l-3.6-5.5A.8.8 0 0 1 4.4 4h7.2a.8.8 0 0 1 .67 1.24l-3.6 5.5a.8.8 0 0 1-.67.46Z" />
-                </svg>
-              </button>
-            </div>
-
-            <div class="field-group">
-              <label>终点</label>
-              <button
-                class="ui-select-trigger"
-                :class="{ open: openDropdownKey === 'routeTo' }"
-                @click.stop="openRouteNodeDropdown('to', $event)"
-                aria-haspopup="listbox"
-                :aria-expanded="openDropdownKey === 'routeTo'"
-              >
-                <span class="ui-select-val">
-                  <span v-if="routeToNode" class="ui-floor-pill">{{ routeToNode.floor }}F</span>
-                  {{ routeToNode?.label ?? '请选择终点' }}
-                </span>
-                <svg class="ui-select-caret" :class="{ open: openDropdownKey === 'routeTo' }" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
-                  <path d="M8 11.2a.8.8 0 0 1-.67-.36l-3.6-5.5A.8.8 0 0 1 4.4 4h7.2a.8.8 0 0 1 .67 1.24l-3.6 5.5a.8.8 0 0 1-.67.46Z" />
-                </svg>
-              </button>
-            </div>
-
-            <button class="flat-switch-row" @click="setPowerSwitchUnlocked(!powerSwitchUnlocked)">
-              <span class="flat-switch-copy">
-                <strong>1F 总控电闸</strong>
-                <small>解锁跨层电梯</small>
-              </span>
-              <span class="ui-switch" :class="{ on: powerSwitchUnlocked }"></span>
-            </button>
-
-            <div class="ui-btn-row planner-btns">
-              <button class="ui-btn ui-btn-accent" @click="computeRoute">生成路线</button>
-              <button class="ui-btn" @click="clearRoute">清除</button>
-            </div>
-
-            <div v-if="routeResult" class="route-result-flat sec-divider">
-              <template v-if="routeResult.reachable">
-                <div class="route-ok">
-                  路径可达 · 代价 <strong>{{ routeResult.totalCost }}</strong>
-                </div>
-                <ol class="route-list">
-                  <li v-for="(seg, i) in routeResult.segments" :key="seg.edgeId + i">
-                    <span v-if="seg.crossFloorStage === 'enter-transfer-exit'" class="step-tag cyan">跨层</span>
-                    <span v-else-if="seg.kind === 'elevator'" class="step-tag yellow">升降</span>
-                    <span v-else class="step-tag">步行</span>
-                    <span>
-                      <template v-if="seg.crossFloorStage === 'enter-transfer-exit'">
-                        {{ seg.floorFrom }}F → {{ seg.floorTo }}F
-                      </template>
-                      <template v-else-if="seg.kind === 'elevator'">
-                        {{ sublayerDisplayName(seg.sublayerFrom) }} → {{ sublayerDisplayName(seg.sublayerTo) }}
-                      </template>
-                      <template v-else>
-                        {{ seg.floorFrom }}F {{ sublayerDisplayName(seg.sublayerFrom) }}
-                      </template>
-                    </span>
-                  </li>
-                </ol>
-              </template>
-              <template v-else>
-                <div class="route-err">
-                  {{ routeResult.reason === 'blocked_by_gate' ? '受门禁 / 电闸限制，暂不可达' : '当前无连通路径' }}
-                </div>
-                <div v-for="g in routeResult.missingGates" :key="g" class="route-hint">缺少：{{ g }}</div>
-              </template>
-            </div>
           </template>
         </div>
       </section>
@@ -1643,7 +1477,6 @@ import {
   CLIENT_VERSION,
   PoseSessionController,
   decodeShareUrl,
-  findRoute,
   loadVerifiedBundle,
   parsePoseJsonl,
   trySwitchBundleVersion,
@@ -1653,7 +1486,6 @@ import {
   type MapLink,
   type PolishedTrailPayload,
   type PoseSessionState,
-  type RouteResult,
   type RouteTimelineEntry,
   type SavedRouteDoc,
   type SavedRouteSummary,
@@ -1918,7 +1750,7 @@ const liveStatus = reactive({
 
 // Route archive & save-confirmation modal state
 const LOCAL_ROUTES_STORAGE_KEY = "blackwater_saved_routes_v1";
-const routeTab = ref<"saved" | "videos" | "planner">("saved");
+const routeTab = ref<"saved" | "videos">("saved");
 const savedRoutes = ref<SavedRouteSummary[]>([]);
 
 // Whitelisted tutorial video sync state (Dual-track: Tauri embedded Bilibili window + Browser MV3 extension)
@@ -1949,7 +1781,6 @@ const tutorialVideoLoadError = ref<string | null>(null);
 const tutorialVideoSyncSource = ref<"none" | "embedded" | "extension">("none");
 const extensionDetected = ref(false);
 const videoFollowCamera = ref(true);
-const videoTimelineOpen = ref(true);
 const activeTutorialTimelineIdx = ref<number>(-1);
 let lastTutorialYawDeg: number | null = null;
 let disconnectDesktopVideoSync: (() => void) | null = null;
@@ -2291,23 +2122,6 @@ function chooseGlobalDropdownOption(val: string): void {
   cur.onSelect(val);
 }
 
-function openRouteNodeDropdown(side: "from" | "to", ev: MouseEvent): void {
-  if (!bundle.value) return;
-  const currentId = side === "from" ? routeFromId.value : routeToId.value;
-  openGlobalDropdown(
-    side === "from" ? "routeFrom" : "routeTo",
-    ev,
-    "list",
-    bundle.value.navgraph.nodes.map((n) => ({
-      value: n.id,
-      label: n.label,
-      subTag: `${n.floor}F`,
-      active: currentId === n.id,
-    })),
-    (nodeId) => selectRouteNode(side, nodeId)
-  );
-}
-
 function openReplaySpeedDropdown(ev: MouseEvent): void {
   openGlobalDropdown(
     "replaySpeed",
@@ -2332,18 +2146,6 @@ function setDisplaySetting(key: DisplaySettingKey, value: boolean): void {
 function setDevMode(value: boolean): void {
   devMode.value = value;
 }
-
-function setPowerSwitchUnlocked(value: boolean): void {
-  powerSwitchUnlocked.value = value;
-}
-
-function selectRouteNode(side: "from" | "to", nodeId: string): void {
-  if (side === "from") routeFromId.value = nodeId;
-  else routeToId.value = nodeId;
-}
-
-const routeFromNode = computed(() => bundle.value?.navgraph.nodes.find((n) => n.id === routeFromId.value) ?? null);
-const routeToNode = computed(() => bundle.value?.navgraph.nodes.find((n) => n.id === routeToId.value) ?? null);
 
 const cameraModeOptions: Array<{ id: CameraMode; label: string; short: string; tag: string }> = [
   { id: "diorama", label: "沙盘模式", short: "沙盘", tag: "3D" },
@@ -2475,12 +2277,6 @@ try {
 } catch {
   // ignore storage errors
 }
-
-// Route state
-const routeFromId = ref("");
-const routeToId = ref("");
-const powerSwitchUnlocked = ref(false);
-const routeResult = ref<RouteResult | null>(null);
 
 // Replay state (Developer Mode)
 const replayEvents = ref<unknown[]>([]);
@@ -2894,7 +2690,7 @@ function togglePanel(which: "route" | "legend" | "settings" | "downloads" | "liv
   }
   if (nextDownloads) {
     void refreshDownloadsManifest(true);
-    window.postMessage({ type: "blackwater-extension-ping" }, "*");
+    pingVideoSyncExtension();
   }
   if ((nextRoute || nextLegend || nextSettings || nextDownloads || nextLive) && detailCard.value) {
     detailCollapsed.value = true;
@@ -3011,65 +2807,11 @@ function jumpToLinkEndpoint(ep: LinkEndpoint): void {
   engine?.focusWorldPoint(ep.floor, ep.sublayerId, ep.position, 13);
 }
 
-function findNearestNavNodeId(floor: number, pos: Vec3): string | null {
-  if (!bundle.value) return null;
-  const candidates = bundle.value.navgraph.nodes.filter((n) => n.floor === floor);
-  if (candidates.length === 0) return null;
-  let best = candidates[0];
-  let bestD = Infinity;
-  for (const n of candidates) {
-    const d = Math.hypot(n.position.x - pos.x, n.position.z - pos.z) + Math.abs(n.position.y - pos.y) * 1.5;
-    if (d < bestD) {
-      bestD = d;
-      best = n;
-    }
-  }
-  return best.id;
-}
-
-function setAsRouteEndpoint(side: "from" | "to"): void {
-  if (!detailCard.value) return;
-  const nearest = findNearestNavNodeId(detailCard.value.floor, detailCard.value.pos);
-  if (!nearest) return;
-  if (side === "from") routeFromId.value = nearest;
-  else routeToId.value = nearest;
-  routeOpen.value = true;
-  legendOpen.value = false;
-  settingsOpen.value = false;
-  downloadsOpen.value = false;
-  if (routeFromId.value && routeToId.value && routeFromId.value !== routeToId.value) {
-    computeRoute();
-  }
-}
-
-function computeRoute(): void {
-  if (!bundle.value || !routeFromId.value || !routeToId.value) return;
-  const unlocked = new Set<string>();
-  if (powerSwitchUnlocked.value) unlocked.add("f1-switch-1");
-  routeResult.value = findRoute(bundle.value.navgraph, routeFromId.value, routeToId.value, {
-    unlockedFeatureIds: unlocked,
-  });
-  engine?.renderRoute(routeResult.value);
-}
-
-function clearRoute(): void {
-  routeResult.value = null;
-  engine?.renderRoute(null);
-}
-
 async function applyLoadedBundle(nextBundle: MapBundle, initialTargetPoi?: string): Promise<void> {
   bundle.value = nextBundle;
   activeVersion.value = nextBundle.manifest.mapVersion;
   poseController = new PoseSessionController(nextBundle);
   poseState.value = poseController.getState();
-  routeResult.value = null;
-
-  if (nextBundle.navgraph.nodes.length >= 2) {
-    const r6 = nextBundle.navgraph.nodes.find((n) => n.label === "研究区 · 6 区");
-    const r2 = nextBundle.navgraph.nodes.find((n) => n.label === "研究区 · 2 区");
-    routeFromId.value = r6?.id ?? nextBundle.navgraph.nodes[0].id;
-    routeToId.value = r2?.id ?? nextBundle.navgraph.nodes[1].id;
-  }
 
   engine?.loadBundle(nextBundle);
   fallback2d?.loadBundle(nextBundle);
@@ -4153,10 +3895,16 @@ async function refreshTutorialVideos(): Promise<void> {
   }
 }
 
+function pingVideoSyncExtension(): void {
+  const origin = window.location.origin;
+  if (!origin || origin === "null") return;
+  window.postMessage({ type: "blackwater-extension-ping" }, origin);
+}
+
 function openTutorialVideosTab(): void {
   routeTab.value = "videos";
   void refreshTutorialVideos();
-  window.postMessage({ type: "blackwater-extension-ping" }, "*");
+  pingVideoSyncExtension();
 }
 
 function fitActiveTutorialRouteFloors(): void {
@@ -4172,13 +3920,6 @@ function fitActiveTutorialRouteFloors(): void {
   } else if (floors.length === 1) {
     engine?.setOverviewFloorFilter(null, false);
     selectFloor(floors[0], true);
-  }
-}
-
-function toggleTutorialStopLabels(): void {
-  showSavedStopLabels.value = !showSavedStopLabels.value;
-  if (activeTutorialRoute.value) {
-    engine?.renderSavedRoute(activeTutorialRoute.value, highlightedStopId.value, showSavedStopLabels.value);
   }
 }
 
@@ -4489,15 +4230,6 @@ async function openEmbeddedBilibiliWindow(): Promise<void> {
   }
 }
 
-function closeEmbeddedBilibiliWindow(): void {
-  void props.adapter.liveBridge?.closeVideoGuideWindow?.();
-  if (tutorialVideoSyncSource.value === "embedded") {
-    tutorialVideoSyncSource.value = "none";
-    tutorialVideoPlaying.value = false;
-    tutorialVideoStatusLabel.value = "内置 B 站窗口已关闭";
-  }
-}
-
 function openBilibiliLink(url: string): void {
   if (props.adapter.liveBridge?.openExternalBilibiliUrl) {
     void props.adapter.liveBridge.openExternalBilibiliUrl(url).catch(() => {
@@ -4506,64 +4238,6 @@ function openBilibiliLink(url: string): void {
   } else {
     window.open(url, "_blank", "noopener,noreferrer");
   }
-}
-
-function toggleTutorialVideoPlay(): void {
-  const vid = activeTutorialVideo.value;
-  if (!vid) return;
-  if (tutorialVideoSyncSource.value === "embedded") {
-    void props.adapter.liveBridge?.toggleVideoGuidePlay?.();
-  } else if (tutorialVideoSyncSource.value === "extension") {
-    window.postMessage(
-      {
-        type: "blackwater-video-command",
-        action: "toggle-play",
-        bvid: vid.bvid,
-      },
-      "*"
-    );
-  }
-}
-
-function dispatchTutorialVideoSeek(sec: number): void {
-  const vid = activeTutorialVideo.value;
-  if (!vid || !Number.isFinite(sec)) return;
-  const clamped = Math.max(0, sec);
-  if (tutorialVideoSyncSource.value === "embedded") {
-    void props.adapter.liveBridge?.seekVideoGuideWindow?.(clamped);
-  } else if (tutorialVideoSyncSource.value === "extension") {
-    window.postMessage(
-      {
-        type: "blackwater-video-command",
-        action: "seek",
-        bvid: vid.bvid,
-        sec: clamped,
-      },
-      "*"
-    );
-  }
-}
-
-function onTutorialVideoScrub(ev: Event): void {
-  const sec = Number((ev.target as HTMLInputElement).value);
-  if (!Number.isFinite(sec)) return;
-  dispatchTutorialVideoSeek(sec);
-  applyTutorialVideoTimeMs(sec * 1000, true);
-}
-
-function seekTutorialVideoToItem(item: RouteTimelineEntry): void {
-  const targetSec = Math.max(0, (item.tMs - (activeTutorialVideo.value?.timeOffsetMs ?? 0)) / 1000);
-  dispatchTutorialVideoSeek(targetSec);
-  applyTutorialVideoTimeMs(targetSec * 1000, true);
-  if (activeFloor.value !== item.floor) {
-    selectFloor(item.floor, false);
-  }
-  engine?.frameFollowCamera(
-    item.floor,
-    item.sublayerId,
-    { x: item.x, y: item.y, z: item.z },
-    { halfSpanUnits: 44, northUp: false, keepZoom: false }
-  );
 }
 
 async function ingestIncomingVideoSync(payload: {
@@ -4594,6 +4268,7 @@ async function ingestIncomingVideoSync(payload: {
 }
 
 function handleExternalVideoSyncMessage(ev: MessageEvent): void {
+  if (ev.source !== window || ev.origin !== window.location.origin) return;
   const data = ev.data as Record<string, unknown> | null;
   if (!data || typeof data !== "object") return;
   if (data.type === "blackwater-extension-hello") {
@@ -5000,7 +4675,7 @@ onMounted(async () => {
     void refreshTutorialVideos();
     void refreshDownloadsManifest(false);
     window.addEventListener("message", handleExternalVideoSyncMessage);
-    window.postMessage({ type: "blackwater-extension-ping" }, "*");
+    pingVideoSyncExtension();
     if (props.adapter.liveBridge?.connectVideoSync) {
       void props.adapter.liveBridge
         .connectVideoSync((ev) => {
@@ -8212,6 +7887,10 @@ onBeforeUnmount(() => {
   accent-color: #c9cf24;
   cursor: pointer;
 }
+.saved-scrubber-readonly {
+  cursor: default;
+  opacity: 0.92;
+}
 .saved-time-row {
   display: flex;
   align-items: center;
@@ -8473,6 +8152,9 @@ onBeforeUnmount(() => {
 }
 .video-title-ellipsis {
   display: block;
+  font-size: 12.5px;
+  font-weight: 700;
+  line-height: 1.35;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
