@@ -4,6 +4,7 @@
 (() => {
   const WHITELIST = {
     BV1xdk9zXEwd: "bili-BV1xdk9zXEwd-p1",
+    BV1YUSxzuE4T: "bili-BV1YUSxzuE4T-p1",
   };
 
   let port = null;

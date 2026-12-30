@@ -15,6 +15,21 @@
       "floors": [1, 2],
       "routeId": "blackwater-fixed-beginner",
       "timeOffsetMs": 0
+    },
+    {
+      "id": "bili-BV1YUSxzuE4T-p1",
+      "platform": "bilibili",
+      "bvid": "BV1YUSxzuE4T",
+      "page": 1,
+      "url": "https://www.bilibili.com/video/BV1YUSxzuE4T/",
+      "title": "1+1挽昼 无时停无冰激凌 手柄1848W 路线详解",
+      "author": "",
+      "authorUrl": "",
+      "badge": "B站",
+      "durationSec": 1502,
+      "floors": [1, 2, 3],
+      "routeId": "blackwater-wanzhou-1848w",
+      "timeOffsetMs": 0
     }
   ]
 }

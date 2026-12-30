@@ -18,6 +18,25 @@
         "stopCount": 19,
         "transitionCount": 12
       }
+    },
+    {
+      "id": "blackwater-wanzhou-1848w",
+      "title": "1+1挽昼 无时停无冰激凌 手柄1848W 路线详解",
+      "description": "1F / 2F / 3F 完整实战路线（1848W）",
+      "source": "curated",
+      "createdAt": "2026-12-30T15:30:53Z",
+      "stats": {
+        "rawPoints": 1571,
+        "settledPoints": 566,
+        "durationSec": 1440.0,
+        "floors": [
+          1,
+          2,
+          3
+        ],
+        "stopCount": 40,
+        "transitionCount": 15
+      }
     }
   ]
 }

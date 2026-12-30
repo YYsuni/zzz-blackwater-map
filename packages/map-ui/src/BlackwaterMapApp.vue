@@ -921,7 +921,7 @@
                 <span v-else class="dl-status-tag muted">未连上更新源</span>
               </template>
               <template v-else>
-                离线 3D 地图、游戏实时小地图定位与内置 B 站同步。
+                实时视觉分析小地图角色定位，辅助跑图。
               </template>
             </p>
             <div class="dl-card-actions">
