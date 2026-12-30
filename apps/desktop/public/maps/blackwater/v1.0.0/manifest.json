@@ -22,19 +22,19 @@
     "slopesTotal": 182,
     "walkableSlopes": 93,
     "baseSlopes": 89,
-    "lootTotal": 167,
+    "lootTotal": 111,
     "lootByFloor": {
-      "1": 71,
-      "2": 75,
-      "3": 21
+      "1": 40,
+      "2": 54,
+      "3": 17
     },
     "baselineLinks": 11,
     "unverifiedArcLinks": 2,
     "labelsTotal": 12,
     "roomsTotal": 38,
-    "tacticalFeaturesTotal": 48,
-    "navNodes": 60,
-    "navEdges": 137
+    "tacticalFeaturesTotal": 54,
+    "navNodes": 64,
+    "navEdges": 151
   },
   "files": {
     "geometry.json": {
@@ -44,13 +44,13 @@
     },
     "features.json": {
       "file": "features.json",
-      "size": 136704,
-      "sha256": "157d7e47d61c7130c779d39ee10ebf5bae3ac3ff73c20fbbfcef0c737e809421"
+      "size": 106366,
+      "sha256": "499673543bff65618b01437a3ff3ea1a7e673cab9364efab46741278d2d7bfc3"
     },
     "links.json": {
       "file": "links.json",
-      "size": 14161,
-      "sha256": "73c19694751e7cdcf107c8c81e5007427f0a336e18c1425598ff9b33c7a4fdf8"
+      "size": 16178,
+      "sha256": "9804e4ddaae92074715f5fcfcfbc479a96f3be20c6e1e44853ee940ecbd1483e"
     },
     "rooms.json": {
       "file": "rooms.json",
@@ -59,13 +59,13 @@
     },
     "navgraph.json": {
       "file": "navgraph.json",
-      "size": 161590,
-      "sha256": "766ec93c54c629175cdf5c5e93ee7fe397b03a1a29cdacbc9ae148a2c8342666"
+      "size": 173874,
+      "sha256": "0e90d8ec01a43c717bad18e0962e9866ac1d70a982c3c87a44417bcee1c83ec9"
     },
     "build-report.json": {
       "file": "build-report.json",
       "size": 1793,
-      "sha256": "e9a2f43ebaa02ec3724f5429645ed873d5952db793c224e157db474d1e611179"
+      "sha256": "64a2cc90a2b389f41a8fcad74525e9d0d8bbec8a9f5dc22e2b2f492168c2d176"
     }
   }
 }

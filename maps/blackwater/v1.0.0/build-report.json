@@ -10,19 +10,19 @@
     "slopesTotal": 182,
     "walkableSlopes": 93,
     "baseSlopes": 89,
-    "lootTotal": 167,
+    "lootTotal": 111,
     "lootByFloor": {
-      "1": 71,
-      "2": 75,
-      "3": 21
+      "1": 40,
+      "2": 54,
+      "3": 17
     },
     "baselineLinks": 11,
     "unverifiedArcLinks": 2,
     "labelsTotal": 12,
     "roomsTotal": 38,
-    "tacticalFeaturesTotal": 48,
-    "navNodes": 60,
-    "navEdges": 137
+    "tacticalFeaturesTotal": 54,
+    "navNodes": 64,
+    "navEdges": 151
   },
   "anomalies": [
     {

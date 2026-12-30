@@ -19,6 +19,18 @@ import {
   type MarkerIconKey,
   type SpriteTextureAsset,
 } from "./iconTextures.js";
+import {
+  computeWallAlignedYaw,
+  createDataCaseModel,
+  createElectronicSafeModel,
+  createEventPillarModel,
+  createLootModelSharedAssets,
+  createMechanicalSafeModel,
+  createStorageRackModel,
+  disposeLootModelSharedAssets,
+  updateLootModelVisual,
+  type LootModelSharedAssets,
+} from "./lootModels.js";
 
 export type { MarkerIconKey };
 
@@ -27,7 +39,9 @@ export interface MapMarkerItem {
   iconKey: MarkerIconKey;
   floor: 1 | 2 | 3;
   sublayerId: string;
+  surfaceId?: string;
   pos: Vec3;
+  yawDeg?: number;
   label: string;
   checked?: boolean;
 }
@@ -95,12 +109,20 @@ export interface SelectedTargetVisual {
   label?: string;
 }
 
+export interface GateLightPickEvent {
+  id: string;
+  floor: 1 | 2 | 3;
+  sublayerId: string;
+  pos: Vec3;
+}
+
 export interface ThreeMapCallbacks {
   onCameraChange?: (cam: CameraSnapshot) => void;
   onSurfacePick?: (pick: SurfacePickEvent) => void;
   onLinkPick?: (pick: LinkPickEvent) => void;
   onLabelPick?: (label: MapLabel) => void;
   onMarkerPick?: (markerId: string) => void;
+  onGateLightPick?: (gate: GateLightPickEvent) => void;
   onEmptyClick?: () => void;
   onFollowYielded?: () => void;
   onFrameRender?: () => void;
@@ -441,8 +463,12 @@ export class ThreeMapEngine {
   private laserGroups: THREE.Group[] = [];
   private laserPickables: THREE.Mesh[] = [];
   private gateLightGroup = new THREE.Group();
+  private gateLightPickables: THREE.Mesh[] = [];
   private markerGroup = new THREE.Group();
   private markerSprites: THREE.Sprite[] = [];
+  private markerModels: THREE.Group[] = [];
+  private markerModelPickables: THREE.Mesh[] = [];
+  private lootModelAssets: LootModelSharedAssets | null = null;
   private markerItems: MapMarkerItem[] = [];
   private markerTextureCache = new Map<string, SpriteTextureAsset>();
   private zoneLabelGroup = new THREE.Group();
@@ -1327,6 +1353,7 @@ export class ThreeMapEngine {
     bundle: MapBundle
   ): void {
     this.gateLightGroup.clear();
+    this.gateLightPickables = [];
     // Keep doorway/corridor gate lights distinct from elevator terminal orbs (no double-stacking)
     const liftPts: Array<{ floor: number; x: number; z: number }> = [];
     for (const lk of bundle.links.links) {
@@ -1355,19 +1382,19 @@ export class ThreeMapEngine {
       { floor: 1, sublayerId: "1f-main", x: 54.75, y: 28.5, z: 82.23 },
       // 2F (geometry-centered doorway cyan dots)
       { floor: 2, sublayerId: "2f-lower", x: -10.5, y: 12.4, z: -277.0 },
-      { floor: 2, sublayerId: "2f-upper", x: -45.0, y: 35.1, z: -105.0 },
       { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -109.45 },
       { floor: 2, sublayerId: "2f-lower", x: -35.8, y: 13.6, z: -102.1 },
       { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -110.8 },
       { floor: 2, sublayerId: "2f-lower", x: 14.5, y: 13.6, z: -102.75 },
-      { floor: 2, sublayerId: "2f-upper", x: 56.5, y: 40.6, z: -112.5 },
       { floor: 2, sublayerId: "2f-upper", x: 76.75, y: 40.6, z: -106.15 },
-      { floor: 2, sublayerId: "2f-upper", x: 75.5, y: 40.6, z: -92.0 },
-      { floor: 2, sublayerId: "2f-upper", x: 93.5, y: 40.6, z: -110.0 },
       { floor: 2, sublayerId: "2f-lower", x: 19.55, y: 13.7, z: -24.5 },
       { floor: 2, sublayerId: "2f-lower", x: 19.55, y: 13.7, z: -9.25 },
-      { floor: 2, sublayerId: "2f-lower", x: -53.5, y: 11.7, z: 3.5 },
-      { floor: 2, sublayerId: "2f-lower", x: -33.5, y: 11.7, z: 10.05 },
+      { floor: 2, sublayerId: "2f-lower", x: -28.91, y: 13.6, z: 9.72 },
+      { floor: 2, sublayerId: "2f-lower", x: 96.59, y: 9.5, z: -94.78 },
+      { floor: 2, sublayerId: "2f-lower", x: 77.55, y: 9.5, z: -94.65 },
+      { floor: 2, sublayerId: "2f-lower", x: 78.09, y: 9.5, z: -108.27 },
+      { floor: 2, sublayerId: "2f-lower", x: 96.59, y: 9.5, z: -107.28 },
+      { floor: 2, sublayerId: "2f-lower", x: 23.59, y: 13.71, z: -88.78 },
     ];
     for (const v of verifiedGates) {
       if (!bundle.manifest.isDemo) kept.push(v);
@@ -1398,9 +1425,18 @@ export class ThreeMapEngine {
       polygonOffsetUnits: -3,
     });
 
+    const pickGeo = new THREE.SphereGeometry(2.2, 10, 8);
+    const pickMat = new THREE.MeshBasicMaterial({ transparent: true, opacity: 0, depthWrite: false });
+    const floorCounters: Record<number, number> = { 1: 0, 2: 0, 3: 0 };
+
     for (const pt of kept) {
+      const fNum = (pt.floor === 1 || pt.floor === 2 || pt.floor === 3 ? pt.floor : 1) as 1 | 2 | 3;
+      floorCounters[fNum] = (floorCounters[fNum] ?? 0) + 1;
+      const gateId = `gate-light-${fNum}f-${String(floorCounters[fNum]).padStart(2, "0")}`;
+      const rawPos = { x: pt.x, y: pt.y, z: pt.z };
+
       const holder = new THREE.Group();
-      holder.userData = { floor: pt.floor, sublayerId: pt.sublayerId, rawPos: { x: pt.x, y: pt.y, z: pt.z } };
+      holder.userData = { id: gateId, floor: fNum, sublayerId: pt.sublayerId, rawPos };
 
       const halo = new THREE.Mesh(haloGeo, haloMat);
       halo.rotation.x = -Math.PI / 2;
@@ -1411,8 +1447,20 @@ export class ThreeMapEngine {
       core.position.set(0, 0.72, 0);
       core.renderOrder = 9;
 
-      holder.add(halo, core);
+      const pickMesh = new THREE.Mesh(pickGeo, pickMat);
+      pickMesh.position.set(0, 0.72, 0);
+      pickMesh.userData = {
+        gateLight: {
+          id: gateId,
+          floor: fNum,
+          sublayerId: pt.sublayerId,
+          pos: rawPos,
+        } satisfies GateLightPickEvent,
+      };
+
+      holder.add(halo, core, pickMesh);
       this.gateLightGroup.add(holder);
+      this.gateLightPickables.push(pickMesh);
     }
   }
 
@@ -1435,16 +1483,63 @@ export class ThreeMapEngine {
     this.requestRender();
   }
 
+  private getLootModelAssets(): LootModelSharedAssets {
+    if (!this.lootModelAssets) {
+      this.lootModelAssets = createLootModelSharedAssets();
+    }
+    return this.lootModelAssets;
+  }
+
   private rebuildMarkers(): void {
-    // Dispose per-sprite materials cleanly (shared textures stay cached)
+    // Dispose per-sprite materials cleanly (shared textures and 3D model assets stay cached)
     for (const sp of this.markerSprites) {
       (sp.material as THREE.SpriteMaterial).dispose();
     }
     this.markerGroup.clear();
     this.markerSprites = [];
+    this.markerModels = [];
+    this.markerModelPickables = [];
 
     for (const item of this.markerItems) {
       const isSelected = this.selectedTarget?.id === item.id;
+
+      // Real 3D procedural models for Electronic Safe (loot_0), Mechanical Safe (loot_1), Data Case (loot_2), Storage Rack (loot_3) & Event Beacon (event_pillar)
+      if (
+        item.iconKey === "loot_0" ||
+        item.iconKey === "loot_1" ||
+        item.iconKey === "loot_2" ||
+        item.iconKey === "loot_3" ||
+        item.iconKey === "event_pillar"
+      ) {
+        const assets = this.getLootModelAssets();
+        const { group, pickMesh } =
+          item.iconKey === "loot_0"
+            ? createElectronicSafeModel(assets, isSelected, Boolean(item.checked))
+            : item.iconKey === "loot_1"
+              ? createMechanicalSafeModel(assets, isSelected, Boolean(item.checked))
+              : item.iconKey === "loot_2"
+                ? createDataCaseModel(assets, isSelected, Boolean(item.checked))
+                : item.iconKey === "loot_3"
+                  ? createStorageRackModel(assets, isSelected, Boolean(item.checked))
+                  : createEventPillarModel(assets, isSelected, Boolean(item.checked));
+        const yaw = computeWallAlignedYaw(
+          this.bundle,
+          item.floor,
+          item.sublayerId,
+          item.pos,
+          item.surfaceId,
+          item.yawDeg
+        );
+        group.rotation.y = yaw;
+        group.userData.marker = item;
+        pickMesh.userData.marker = item;
+        pickMesh.renderOrder = isSelected ? 150 : 75;
+        this.markerGroup.add(group);
+        this.markerModels.push(group);
+        this.markerModelPickables.push(pickMesh);
+        continue;
+      }
+
       const asset = this.getMarkerTexture(item.iconKey, isSelected);
       const isLoot = item.iconKey.startsWith("loot_");
       const isElevator = item.iconKey === "elevator";
@@ -1496,6 +1591,20 @@ export class ThreeMapEngine {
         const isLoot = item.iconKey.startsWith("loot_");
         const isElevator = item.iconKey === "elevator";
         sp.renderOrder = isSelected ? 160 : isLoot ? 80 : isElevator ? 90 : 100;
+      }
+    }
+
+    if (this.markerModels.length > 0 && this.lootModelAssets) {
+      for (const group of this.markerModels) {
+        const item = group.userData.marker as MapMarkerItem;
+        const vis = this.isEndpointVisible(item.floor, item.sublayerId);
+        group.visible = vis;
+        if (vis) {
+          const v = this.toVisualWorld(item.floor, item.sublayerId, item.pos);
+          const isSelected = this.selectedTarget?.id === item.id;
+          group.position.set(v.x, v.y, v.z);
+          updateLootModelVisual(group, this.lootModelAssets, isSelected, Boolean(item.checked));
+        }
       }
     }
   }
@@ -1708,8 +1817,15 @@ export class ThreeMapEngine {
           depthWrite: false,
         })
       );
-      sp.center.set(0.5, -0.95);
-      sp.position.set(v.x, v.y + 1.8, v.z);
+      const is3DModel = Boolean(
+        this.selectedTarget.id &&
+          (this.selectedTarget.id.startsWith("gate-light-") ||
+            this.markerModels.some(
+              (g) => (g.userData.marker as MapMarkerItem | undefined)?.id === this.selectedTarget?.id
+            ))
+      );
+      sp.center.set(0.5, is3DModel ? -0.15 : -0.95);
+      sp.position.set(v.x, v.y + (is3DModel ? 2.4 : 1.8), v.z);
       sp.renderOrder = 980;
       sp.userData = { pxWidth: asset.pxWidth, pxHeight: asset.pxHeight, scaleBoost: 1.0 };
       this.selectionGroup.add(sp);
@@ -3082,17 +3198,9 @@ export class ThreeMapEngine {
     this.linkPickables = [];
     if (!this.bundle || (!this.options.showLinks && !this.options.showUnverifiedArcs)) return;
 
-    // Exact ZZZ elevator style: animated black/white striped rods + clean white terminal spheres at both ends!
-    const terminalBallGeo = new THREE.SphereGeometry(1.42, 18, 14);
-    const terminalBaseRingGeo = new THREE.RingGeometry(1.45, 2.05, 22);
+    // Exact ZZZ elevator style: sleek animated black/white striped rods + clean white terminal spheres at both ends
+    const terminalBallGeo = new THREE.SphereGeometry(1.12, 18, 14);
     const terminalWhiteMat = new THREE.MeshBasicMaterial({ color: 0xf8f9fb });
-    const terminalOutlineMat = new THREE.MeshBasicMaterial({
-      color: 0x26282c,
-      transparent: true,
-      opacity: 0.65,
-      side: THREE.DoubleSide,
-      depthWrite: false,
-    });
     const accentCyanMat = new THREE.MeshBasicMaterial({ color: 0x35e8ee, side: THREE.DoubleSide });
     const upAxis = new THREE.Vector3(0, 1, 0);
 
@@ -3112,7 +3220,7 @@ export class ThreeMapEngine {
       const dir = to.clone().sub(from);
       const len = dir.length();
       if (len < 0.1) return;
-      const geo = new THREE.CylinderGeometry(0.56, 0.56, len, 12, 1, true);
+      const geo = new THREE.CylinderGeometry(0.44, 0.44, len, 12, 1, true);
       const mat = createStripeMat(len);
       const m = new THREE.Mesh(geo, mat);
       m.position.copy(from).lerp(to, 0.5);
@@ -3128,7 +3236,7 @@ export class ThreeMapEngine {
       mid.y = Math.max(from.y, to.y) + Math.min(82, Math.max(28, span * 0.28));
       const curve = new THREE.QuadraticBezierCurve3(from, mid, to);
       const arcLen = curve.getLength();
-      const geo = new THREE.TubeGeometry(curve, 36, 0.58, 10, false);
+      const geo = new THREE.TubeGeometry(curve, 36, 0.46, 10, false);
       // Swap UVs so V runs along the tube length (matching our vertical stripe texture!)
       const uv = geo.attributes.uv;
       for (let i = 0; i < uv.count; i++) {
@@ -3145,19 +3253,10 @@ export class ThreeMapEngine {
     };
 
     const addTerminalOrb = (pos: THREE.Vector3, lk: MapLink) => {
-      const g = new THREE.Group();
-      g.position.copy(pos);
-
       const ball = new THREE.Mesh(terminalBallGeo, terminalWhiteMat);
-      ball.position.y = 0.55;
+      ball.position.set(pos.x, pos.y + 0.45, pos.z);
       ball.userData = { link: lk };
-
-      const ring = new THREE.Mesh(terminalBaseRingGeo, terminalOutlineMat);
-      ring.rotation.x = -Math.PI / 2;
-      ring.position.y = 0.12;
-
-      g.add(ring, ball);
-      this.linkGroup.add(g);
+      this.linkGroup.add(ball);
       this.linkPickables.push(ball);
     };
 
@@ -3197,7 +3296,7 @@ export class ThreeMapEngine {
         ctrl2.y = Math.max(p.y, q.y) + 2;
 
         const curve = new THREE.CubicBezierCurve3(p, ctrl1, ctrl2, q);
-        const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.42, 8, false);
+        const tubeGeo = new THREE.TubeGeometry(curve, 48, 0.34, 8, false);
         const arcMat = new THREE.MeshBasicMaterial({ color: 0x55585f, transparent: true, opacity: 0.9 });
         const arcMesh = new THREE.Mesh(tubeGeo, arcMat);
         arcMesh.userData = { link: lk };
@@ -3652,7 +3751,7 @@ export class ThreeMapEngine {
 
     // Animate dynamic beads along active route & scrolling black/white stripes on elevator links
     const sec = now * 0.001;
-    const stripePhase = -(sec * 0.9) % 1;
+    const stripePhase = -(sec * 0.36) % 1;
     for (const entry of this.animatedStripeMaterials) {
       if (entry.mat.map) entry.mat.map.offset.y = stripePhase;
     }
@@ -3762,8 +3861,14 @@ export class ThreeMapEngine {
 
     dom.addEventListener("pointermove", (e) => {
       if (!this.pointers.has(e.pointerId)) {
-        // Lightweight pointer cursor feedback when hovering clickable 3D markers/labels
-        if (this.pointers.size === 0 && (this.markerSprites.length > 0 || this.zoneLabelSprites.length > 0)) {
+        // Lightweight pointer cursor feedback when hovering clickable 3D markers/models/gate-lights/labels
+        if (
+          this.pointers.size === 0 &&
+          (this.markerSprites.length > 0 ||
+            this.markerModelPickables.length > 0 ||
+            this.gateLightPickables.length > 0 ||
+            this.zoneLabelSprites.length > 0)
+        ) {
           const rect = dom.getBoundingClientRect();
           this.ndc.set(
             ((e.clientX - rect.left) / this.width) * 2 - 1,
@@ -3772,11 +3877,20 @@ export class ThreeMapEngine {
           this.raycaster.setFromCamera(this.ndc, this.activeCamera);
           const visMarkers = this.markerSprites.filter((sp) => sp.visible);
           const hitM = visMarkers.length > 0 && this.raycaster.intersectObjects(visMarkers, false).length > 0;
+          const visModels = !hitM ? this.markerModelPickables.filter((m) => m.parent?.visible) : [];
+          const hitMod = visModels.length > 0 && this.raycaster.intersectObjects(visModels, false).length > 0;
+          const visGates =
+            !hitM && !hitMod && this.options.showGateLights
+              ? this.gateLightPickables.filter((m) => m.parent?.visible)
+              : [];
+          const hitG = visGates.length > 0 && this.raycaster.intersectObjects(visGates, false).length > 0;
           const hitL =
             !hitM &&
+            !hitMod &&
+            !hitG &&
             this.options.showZoneLabels &&
             this.raycaster.intersectObjects(this.zoneLabelSprites.filter((sp) => sp.visible), false).length > 0;
-          dom.style.cursor = hitM || hitL ? "pointer" : "grab";
+          dom.style.cursor = hitM || hitMod || hitG || hitL ? "pointer" : "grab";
         }
         return;
       }
@@ -3870,8 +3984,11 @@ export class ThreeMapEngine {
       const solidHits = visibleSolids.length > 0 ? this.raycaster.intersectObjects(visibleSolids, false) : [];
       const nearestSolidDist = solidHits.length > 0 ? solidHits[0].distance : Infinity;
 
-      // 0. Check unoccluded world-anchored 3D tactical/resource icon sprites first
-      const visibleMarkers = this.markerSprites.filter((sp) => sp.visible);
+      // 0. Check unoccluded world-anchored 3D tactical/resource icon sprites and 3D loot models first
+      const visibleMarkers: THREE.Object3D[] = [
+        ...this.markerSprites.filter((sp) => sp.visible),
+        ...this.markerModelPickables.filter((m) => m.parent?.visible),
+      ];
       if (visibleMarkers.length > 0) {
         const mHits = this.raycaster
           .intersectObjects(visibleMarkers, false)
@@ -3907,6 +4024,20 @@ export class ThreeMapEngine {
             .filter((h) => h.distance <= nearestSolidDist + 2.5);
           if (laserHits.length > 0 && laserHits[0].object.userData?.featureId) {
             this.callbacks.onMarkerPick?.(laserHits[0].object.userData.featureId as string);
+            return;
+          }
+        }
+      }
+
+      // 1.5. Check 3D cyan gate indicator lights
+      if (this.options.showGateLights && this.gateLightPickables.length > 0) {
+        const visibleGates = this.gateLightPickables.filter((m) => m.parent?.visible);
+        if (visibleGates.length > 0) {
+          const gateHits = this.raycaster
+            .intersectObjects(visibleGates, false)
+            .filter((h) => h.distance <= nearestSolidDist + 2.5);
+          if (gateHits.length > 0 && gateHits[0].object.userData?.gateLight) {
+            this.callbacks.onGateLightPick?.(gateHits[0].object.userData.gateLight as GateLightPickEvent);
             return;
           }
         }
@@ -3963,9 +4094,12 @@ export class ThreeMapEngine {
     this.laserPickables = [];
     this.corners = [];
     this.gateLightGroup.clear();
+    this.gateLightPickables = [];
     for (const sp of this.markerSprites) (sp.material as THREE.SpriteMaterial).dispose();
     this.markerGroup.clear();
     this.markerSprites = [];
+    this.markerModels = [];
+    this.markerModelPickables = [];
     this.clearZoneLabels();
     for (const entry of this.animatedStripeMaterials) {
       entry.mat.map?.dispose();
@@ -4003,6 +4137,10 @@ export class ThreeMapEngine {
     this.disposed = true;
     if (this.rafId) cancelAnimationFrame(this.rafId);
     for (const sp of this.markerSprites) (sp.material as THREE.SpriteMaterial).dispose();
+    if (this.lootModelAssets) {
+      disposeLootModelSharedAssets(this.lootModelAssets);
+      this.lootModelAssets = null;
+    }
     for (const asset of this.markerTextureCache.values()) asset.tex.dispose();
     this.markerTextureCache.clear();
     if (this.selectedCalloutTex) this.selectedCalloutTex.dispose();

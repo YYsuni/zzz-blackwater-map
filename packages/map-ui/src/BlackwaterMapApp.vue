@@ -162,39 +162,28 @@
 
           <!-- Inner Recessed Dark Display Chassis -->
           <div class="card-screen">
-            <!-- Tactical Blueprint Banner -->
-            <div class="card-banner">
-              <div class="banner-grid-bg"></div>
-              <div class="banner-top-row">
-                <span class="banner-badge" :style="{ background: detailCard.color, color: detailCard.fgColor }">
-                  {{ detailCard.badge }}
-                </span>
-                <span class="banner-verify" :class="verificationTone(detailCard.verification)">
-                  {{ verificationLabel(detailCard.verification) }}
-                </span>
-              </div>
-              <div class="banner-loc">{{ detailCard.subtitle }}</div>
-            </div>
-
-            <!-- Recessed Status Strip (matches '前往开启总控电闸 · 底层   0/1') -->
-            <div class="card-status-strip">
-              <span class="strip-label">
-                {{ detailCard.floor }}F · {{ sublayerDisplayName(detailCard.sublayerId) }}
-              </span>
-              <span v-if="detailCard.trackableId" class="strip-count" :class="{ done: localCheckedIds.has(detailCard.trackableId) }">
-                {{ localCheckedIds.has(detailCard.trackableId) ? '1/1' : '0/1' }}
-              </span>
-              <span v-else class="strip-count">INFO</span>
+            <!-- Real In-Game Model Preview Showcase -->
+            <div v-if="detailCard.previewImg" class="card-preview-box">
+              <img :src="detailCard.previewImg" :alt="detailCard.title" class="card-preview-img" />
+              <div class="card-preview-vignette" aria-hidden="true"></div>
             </div>
 
             <!-- Dark Matte Info Canvas with Subtle Watermark -->
             <div class="card-body">
               <div class="card-watermark" aria-hidden="true">DARKWATER</div>
 
-              <p class="card-desc">
+              <p v-if="detailCard.compactHint" class="card-desc card-desc-hint">
+                <svg class="hint-warn-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                  <circle cx="8" cy="8" r="6.8" stroke="currentColor" stroke-width="1.5" />
+                  <path d="M8 4.6v4.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+                  <circle cx="8" cy="11.4" r="0.95" fill="currentColor" />
+                </svg>
+                <span>{{ detailCard.compactHint }}</span>
+              </p>
+              <p v-else class="card-desc">
                 <span v-if="detailCard.note">{{ detailCard.note }}</span>
                 <span v-else>
-                  黑水基地 <b class="hl-amber">{{ detailCard.floor }}F {{ sublayerDisplayName(detailCard.sublayerId) }}</b> 区域战术点位，可直接设为路线节点。
+                  黑水基地 <b class="hl-amber">{{ detailCard.floor }}F {{ sublayerDisplayName(detailCard.sublayerId) }}</b> 区域战术点位。
                 </span>
               </p>
 
@@ -208,10 +197,12 @@
                 </button>
               </div>
 
-              <!-- Manual Camera Focus & Share Controls -->
+              <!-- Manual Camera Focus & Copy ID Controls -->
               <div class="card-mini-grid">
                 <button class="card-mini-btn" @click="focusCurrentDetail">聚焦镜头</button>
-                <button class="card-mini-btn" @click="copyDetailShareLink">复制链接</button>
+                <button class="card-mini-btn" @click="copyDetailId">
+                  {{ copiedDetailId ? '✓ 已复制 ID' : '复制 ID' }}
+                </button>
               </div>
 
               <!-- Developer-Only Technical Readout -->
@@ -1074,6 +1065,39 @@
               <button class="ui-btn mini" :class="{ 'ui-btn-accent': replayOpen }" @click="toggleReplayPanel">
                 位姿回放器
               </button>
+            </div>
+
+            <div class="dev-pose-panel">
+              <div class="dev-ver-line">
+                <span>当前位置</span>
+                <code :title="devCurrentPoseText || '等待实时定位或点击地图点位'">
+                  {{ devCurrentPoseShort || '未定位' }}
+                </code>
+              </div>
+              <div class="dev-btn-grid">
+                <button
+                  class="ui-btn mini"
+                  :disabled="!devCurrentPoseText"
+                  @click="copyCurrentDevPose"
+                >
+                  {{ copiedDevPose ? '✓ 已复制' : '复制位置' }}
+                </button>
+                <button
+                  class="ui-btn mini"
+                  :disabled="!devCurrentPoseText"
+                  @click="appendDevPoseToBatch"
+                >
+                  + 记录{{ devRecordedPoses.length ? ` (${devRecordedPoses.length})` : '' }}
+                </button>
+              </div>
+              <div v-if="devRecordedPoses.length > 0" class="dev-btn-grid">
+                <button class="ui-btn mini ui-btn-accent" @click="copyAllDevPoses">
+                  {{ copiedDevBatch ? '✓ 已复制全部' : `复制全部 (${devRecordedPoses.length})` }}
+                </button>
+                <button class="ui-btn mini" @click="clearDevRecordedPoses">
+                  清空记录
+                </button>
+              </div>
             </div>
           </div>
 
@@ -2262,9 +2286,19 @@ interface DetailCard {
   source: string;
   verification: string;
   note?: string;
+  compactHint?: string;
+  previewImg?: string;
   link?: MapLink;
   trackableId?: string;
 }
+
+const MARKER_PREVIEW_IMAGES: Partial<Record<MarkerIconKey, string>> = {
+  loot_0: "./previews/elec-safe.jpg",
+  loot_1: "./previews/mech-safe.jpg",
+  loot_2: "./previews/data-case.jpg",
+  loot_3: "./previews/storage-rack.jpg",
+  event_pillar: "./previews/event-pillar.jpg",
+};
 const detailCard = ref<DetailCard | null>(null);
 const selectedId = ref<string | null>(null);
 
@@ -2353,7 +2387,7 @@ function updateProjectedPins(): void {
     }
   }
 
-  // 3. Individual unclustered resource / loot items at exact 3D coordinates (natural overlap allowed!)
+  // 3. Resource / loot items (directly driven by persisted features.json)
   for (const it of bundle.value.features.lootItems) {
     if (!lootFilters[it.lootType]) continue;
     const def = lootTypeDefs[it.lootType] ?? lootTypeDefs[0];
@@ -2364,15 +2398,16 @@ function updateProjectedPins(): void {
       color: def.color,
       fgColor: "#111111",
       iconKey,
-      title: `${it.lootTypeName} · ${it.roomName}`,
-      subtitle: `物资编号 ${it.gameId}`,
+      title: it.lootTypeName,
+      subtitle: `${it.floor}F`,
       floor: it.floor,
       sublayerId: it.sublayerId,
       surfaceId: it.surfaceId,
       pos: it.position,
       source: it.source,
       verification: it.verification,
-      note: it.spawnCondition,
+      compactHint: "实际刷新以本局为准",
+      previewImg: MARKER_PREVIEW_IMAGES[iconKey],
       trackableId: it.id,
     };
     items.push({
@@ -2380,8 +2415,9 @@ function updateProjectedPins(): void {
       iconKey,
       floor: it.floor,
       sublayerId: it.sublayerId,
+      surfaceId: it.surfaceId,
       pos: it.position,
-      label: `${it.lootTypeName} · ${it.roomName}`,
+      label: it.lootTypeName,
       checked: localCheckedIds.has(it.id),
     });
     markerCardMap.set(it.id, card);
@@ -2459,27 +2495,129 @@ function sublayerDisplayName(subId: string): string {
   return subId;
 }
 
-function verificationLabel(v: string): string {
-  switch (v) {
-    case "baseline-html":
-      return "基线几何";
-    case "visual-confirmed-mechanism-pending":
-      return "已确认存在 · 机制待验";
-    case "unverified":
-      return "待核验";
-    case "community-ref":
-      return "社区战术参考";
-    case "exact-world-coord":
-      return "精确实景坐标";
-    default:
-      return v;
+const copiedDetailId = ref(false);
+let copiedDetailIdTimer: number | null = null;
+
+async function copyTextToClipboard(text: string): Promise<boolean> {
+  try {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      await navigator.clipboard.writeText(text);
+      return true;
+    }
+  } catch {
+    // fallback below
+  }
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.style.position = "fixed";
+    ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
   }
 }
 
-function verificationTone(v: string): string {
-  if (v === "visual-confirmed-mechanism-pending" || v === "unverified") return "warn";
-  if (v === "baseline-html" || v === "exact-world-coord") return "ok";
-  return "";
+async function copyDetailId(): Promise<void> {
+  const id = detailCard.value?.id;
+  if (!id) return;
+  const ok = await copyTextToClipboard(id);
+  if (ok) {
+    copiedDetailId.value = true;
+    if (copiedDetailIdTimer !== null) window.clearTimeout(copiedDetailIdTimer);
+    copiedDetailIdTimer = window.setTimeout(() => {
+      copiedDetailId.value = false;
+      copiedDetailIdTimer = null;
+    }, 1400);
+  }
+}
+
+// Developer-only quick pose capture & batch copy bar
+const devRecordedPoses = ref<string[]>([]);
+const copiedDevPose = ref(false);
+const copiedDevBatch = ref(false);
+let copiedDevPoseTimer: number | null = null;
+let copiedDevBatchTimer: number | null = null;
+
+const devActivePoseSource = computed(() => {
+  const livePose = poseState.value?.currentPose ?? poseState.value?.lastReliablePose;
+  if (livePose) {
+    return {
+      floor: livePose.floor,
+      sublayerId: livePose.sublayerId,
+      surfaceId: livePose.surfaceId,
+      x: livePose.x,
+      y: livePose.y,
+      z: livePose.z,
+      yawDeg: livePose.yawDeg,
+    };
+  }
+  if (detailCard.value) {
+    return {
+      floor: detailCard.value.floor,
+      sublayerId: detailCard.value.sublayerId,
+      surfaceId: detailCard.value.surfaceId,
+      x: detailCard.value.pos.x,
+      y: detailCard.value.pos.y,
+      z: detailCard.value.pos.z,
+      yawDeg: undefined,
+    };
+  }
+  return null;
+});
+
+const devCurrentPoseText = computed(() => {
+  const p = devActivePoseSource.value;
+  if (!p) return "";
+  const surfPart = p.surfaceId ? ` [${p.surfaceId}]` : "";
+  const yawPart = typeof p.yawDeg === "number" && Number.isFinite(p.yawDeg) ? ` yaw=${p.yawDeg.toFixed(0)}°` : "";
+  return `${p.floor}F ${p.sublayerId} (${p.x.toFixed(2)}, ${p.y.toFixed(2)}, ${p.z.toFixed(2)})${yawPart}${surfPart}`;
+});
+
+const devCurrentPoseShort = computed(() => {
+  const p = devActivePoseSource.value;
+  if (!p) return "";
+  return `${p.floor}F ${p.sublayerId} (${p.x.toFixed(1)}, ${p.z.toFixed(1)})`;
+});
+
+async function copyCurrentDevPose(): Promise<void> {
+  const line = devCurrentPoseText.value;
+  if (!line) return;
+  if (await copyTextToClipboard(line)) {
+    copiedDevPose.value = true;
+    if (copiedDevPoseTimer !== null) window.clearTimeout(copiedDevPoseTimer);
+    copiedDevPoseTimer = window.setTimeout(() => {
+      copiedDevPose.value = false;
+      copiedDevPoseTimer = null;
+    }, 1400);
+  }
+}
+
+function appendDevPoseToBatch(): void {
+  const line = devCurrentPoseText.value;
+  if (!line) return;
+  devRecordedPoses.value.push(`${devRecordedPoses.value.length + 1}. ${line}`);
+}
+
+async function copyAllDevPoses(): Promise<void> {
+  if (devRecordedPoses.value.length === 0) return;
+  if (await copyTextToClipboard(devRecordedPoses.value.join("\n"))) {
+    copiedDevBatch.value = true;
+    if (copiedDevBatchTimer !== null) window.clearTimeout(copiedDevBatchTimer);
+    copiedDevBatchTimer = window.setTimeout(() => {
+      copiedDevBatch.value = false;
+      copiedDevBatchTimer = null;
+    }, 1600);
+  }
+}
+
+function clearDevRecordedPoses(): void {
+  devRecordedPoses.value = [];
 }
 
 function isVisibleInCurrentSlice(floor: number, sublayerId: string): boolean {
@@ -2567,6 +2705,7 @@ function tacticalToCard(tf: MapBundle["features"]["tacticalFeatures"][number]): 
     source: tf.source,
     verification: tf.verification,
     note: tf.spawnCondition,
+    previewImg: MARKER_PREVIEW_IMAGES[iconKey],
     trackableId: tf.id,
   };
 }
@@ -2863,15 +3002,16 @@ function locatePoiById(poiId: string): boolean {
       color: def.color,
       fgColor: "#111111",
       iconKey: def.iconKey,
-      title: `${it.lootTypeName} · ${it.roomName}`,
-      subtitle: `物资编号 ${it.gameId}`,
+      title: it.lootTypeName,
+      subtitle: `${it.floor}F`,
       floor: it.floor,
       sublayerId: it.sublayerId,
       surfaceId: it.surfaceId,
       pos: it.position,
       source: it.source,
       verification: it.verification,
-      note: it.spawnCondition,
+      compactHint: "实际刷新以本局为准",
+      previewImg: MARKER_PREVIEW_IMAGES[def.iconKey],
       trackableId: it.id,
     };
     detailCollapsed.value = false;
@@ -2881,7 +3021,7 @@ function locatePoiById(poiId: string): boolean {
       sublayerId: it.sublayerId,
       pos: it.position,
       color: 0xe4ec00,
-      label: `${it.lootTypeName} · ${it.roomName}`,
+      label: it.lootTypeName,
     });
     engine?.focusWorldPoint(it.floor, it.sublayerId, it.position, 12);
     updateProjectedPins();
@@ -4611,6 +4751,34 @@ onMounted(async () => {
           : null;
       },
       onMarkerPick: (markerId) => selectMarkerById(markerId),
+      onGateLightPick: (gate) => {
+        selectedId.value = gate.id;
+        detailCollapsed.value = false;
+        detailCard.value = {
+          id: gate.id,
+          badge: "闸口灯",
+          color: "#35e8ee",
+          fgColor: "#0e151d",
+          iconKey: "event_pillar",
+          title: "闸口灯",
+          subtitle: `${gate.floor}F`,
+          floor: gate.floor,
+          sublayerId: gate.sublayerId,
+          pos: gate.pos,
+          source: "live-calibration",
+          verification: "exact-world-coord",
+          compactHint: "通道闸口通行状态指示灯",
+          previewImg: "./previews/gate-light.jpg",
+        };
+        engine?.setSelectedTarget({
+          id: gate.id,
+          floor: gate.floor,
+          sublayerId: gate.sublayerId,
+          pos: gate.pos,
+          color: 0x35e8ee,
+          label: "闸口灯",
+        });
+      },
       onLabelPick: (label) => selectZoneLabel(label),
       onPerfUpdate: (stats) => {
         Object.assign(perfStats, stats);
@@ -5631,6 +5799,36 @@ onBeforeUnmount(() => {
   flex-direction: column;
 }
 
+.card-preview-box {
+  flex: 0 0 auto;
+  position: relative;
+  margin: 10px 10px 0;
+  height: 126px;
+  border-radius: 10px;
+  overflow: hidden;
+  border: 2px solid #0c0d0f;
+  background: #14171f;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.card-preview-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+  display: block;
+}
+.card-preview-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at center, transparent 58%, rgba(10, 12, 16, 0.45) 100%),
+    linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 24%, transparent 72%, rgba(12, 14, 18, 0.42) 100%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
 .card-banner {
   flex: 0 0 auto;
   position: relative;
@@ -5735,6 +5933,19 @@ onBeforeUnmount(() => {
   font-weight: 700;
   color: #efeee9;
   line-height: 1.6;
+}
+.card-desc-hint {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12.5px;
+  color: #d6d9e0;
+}
+.hint-warn-icon {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  color: #f5b638;
 }
 .hl-amber {
   color: #f5a623;
@@ -7305,8 +7516,18 @@ onBeforeUnmount(() => {
   bottom: 2px;
   transform: translateX(-50%);
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
+  gap: 8px;
+}
+.dev-pose-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 .exp-head {
   display: flex;

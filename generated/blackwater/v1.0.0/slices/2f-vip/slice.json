@@ -27,7 +27,7 @@
     "minZ": 27.37,
     "maxZ": 123.5
   },
-  "edgePixelCount": 464,
+  "edgePixelCount": 461,
   "overlappingSurfacePairs": [],
   "roundTripMaxAxisErrorPx": 0.48,
   "roundTripPass": true,
@@ -39,12 +39,12 @@
     },
     "edges": {
       "file": "edges.png",
-      "sha256": "15b763c8b5d9a94b6e5d66fae452b3cf6984d8766c8f849a74106d9561993e0a",
-      "size": 349
+      "sha256": "ec332d6db62b12b30c6e1b616ebe7cfaee824601d531b1baebbaf524f7873dcc",
+      "size": 353
     },
     "distance": {
       "file": "distance.f32",
-      "sha256": "b71d1e914f72fafb6d19ccdf506fe352a23ab26b52c5d6304a2087b35329f562",
+      "sha256": "9407e64516a810ffbc55bc0e04831e60d8cdaf28443db6800cb8c38c5fbc4d72",
       "size": 88476,
       "dtype": "float32-le",
       "layout": "row-major-headerless"

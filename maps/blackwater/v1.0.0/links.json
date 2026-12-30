@@ -480,7 +480,7 @@
     },
     {
       "id": "link-2f-arc-west",
-      "name": "实验层西侧弧线通道（已确认存在·机制待验）",
+      "name": "2F 隧道",
       "kind": "unverified_arc",
       "direction": "unknown",
       "navigable": false,
@@ -512,21 +512,21 @@
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
         "position": {
-          "x": -52,
+          "x": -51.91,
           "y": 35.1,
-          "z": -112
+          "z": -120.78
         },
         "attachment": "on-surface",
         "walkableAnchor": {
-          "x": -52,
+          "x": -51.91,
           "y": 35.1,
-          "z": -112
+          "z": -120.78
         }
       }
     },
     {
       "id": "link-2f-arc-east",
-      "name": "实验层东侧弧线通道（已确认存在·机制待验）",
+      "name": "2F 隧道",
       "kind": "unverified_arc",
       "direction": "unknown",
       "navigable": false,
@@ -542,15 +542,15 @@
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
         "position": {
-          "x": 10,
+          "x": 5.07,
           "y": 40.6,
-          "z": -182
+          "z": -194.32
         },
-        "attachment": "shaft-adjacent",
+        "attachment": "on-surface",
         "walkableAnchor": {
-          "x": 10,
+          "x": 5.07,
           "y": 40.6,
-          "z": -180.02
+          "z": -194.32
         }
       },
       "to": {
@@ -567,6 +567,92 @@
           "x": 123.5,
           "y": 40.6,
           "z": -115
+        }
+      }
+    },
+    {
+      "id": "link-11",
+      "name": "顶层专用电梯",
+      "kind": "in_floor_elevator",
+      "direction": "one_way",
+      "navigable": true,
+      "verification": "exact-world-coord",
+      "source": "live-calibration",
+      "condition": null,
+      "note": "从 2F 东翼前往 2F 顶层（VIP 区）。",
+      "from": {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "position": {
+          "x": 130.01,
+          "y": 40.6,
+          "z": -37.32
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": 130.01,
+          "y": 40.6,
+          "z": -37.32
+        }
+      },
+      "to": {
+        "floor": 2,
+        "sublayerId": "2f-vip",
+        "surfaceId": "surf-2f-vip-walk-041",
+        "position": {
+          "x": -8.93,
+          "y": 64.1,
+          "z": 28.68
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": -8.93,
+          "y": 64.1,
+          "z": 28.68
+        }
+      }
+    },
+    {
+      "id": "link-12",
+      "name": "顶层专用电梯",
+      "kind": "in_floor_elevator",
+      "direction": "bidirectional",
+      "navigable": true,
+      "verification": "exact-world-coord",
+      "source": "live-calibration",
+      "condition": null,
+      "note": "连通 2F 下层北翼与 2F 顶层（VIP 区）。",
+      "from": {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-052",
+        "position": {
+          "x": -18.4,
+          "y": 13.1,
+          "z": -238.32
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": -18.4,
+          "y": 13.1,
+          "z": -238.32
+        }
+      },
+      "to": {
+        "floor": 2,
+        "sublayerId": "2f-vip",
+        "surfaceId": "surf-2f-vip-walk-041",
+        "position": {
+          "x": -8.93,
+          "y": 64.1,
+          "z": 28.68
+        },
+        "attachment": "on-surface",
+        "walkableAnchor": {
+          "x": -8.93,
+          "y": 64.1,
+          "z": 28.68
         }
       }
     }
