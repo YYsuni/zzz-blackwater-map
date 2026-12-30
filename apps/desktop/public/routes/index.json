@@ -10,7 +10,7 @@
       "stats": {
         "rawPoints": 1894,
         "settledPoints": 627,
-        "durationSec": 668.0,
+        "durationSec": 668,
         "floors": [
           1,
           2
@@ -24,18 +24,18 @@
       "title": "1+1挽昼 无时停无冰激凌 手柄1848W 路线详解",
       "description": "1F / 2F / 3F 完整实战路线（1848W）",
       "source": "curated",
-      "createdAt": "2026-12-30T15:30:53Z",
+      "createdAt": "2026-12-30T15:46:54Z",
       "stats": {
-        "rawPoints": 1571,
-        "settledPoints": 566,
-        "durationSec": 1440.0,
+        "rawPoints": 1939,
+        "settledPoints": 587,
+        "durationSec": 1413.3,
         "floors": [
           1,
           2,
           3
         ],
         "stopCount": 40,
-        "transitionCount": 15
+        "transitionCount": 14
       }
     }
   ]

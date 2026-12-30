@@ -31,6 +31,9 @@ fn main() -> Result<(), String> {
     let mut crop_y: usize = 60;
     let mut crop_w: usize = 360;
     let mut crop_h: usize = 340;
+    let mut start_ms: i64 = 0;
+    let mut end_ms: i64 = i64::MAX;
+    let mut require_f1_spawn: bool = true;
 
     let mut i = 1;
     while i < args.len() {
@@ -79,6 +82,18 @@ fn main() -> Result<(), String> {
                 crop_h = args[i + 1].parse().unwrap_or(340);
                 i += 2;
             }
+            "--start-ms" if i + 1 < args.len() => {
+                start_ms = args[i + 1].parse().unwrap_or(0);
+                i += 2;
+            }
+            "--end-ms" if i + 1 < args.len() => {
+                end_ms = args[i + 1].parse().unwrap_or(i64::MAX);
+                i += 2;
+            }
+            "--allow-any-spawn" => {
+                require_f1_spawn = false;
+                i += 1;
+            }
             _ => i += 1,
         }
     }
@@ -109,6 +124,8 @@ fn main() -> Result<(), String> {
     let mut ring_offset = (0.0f64, 0.0f64, 0.0f64);
     let mut calib_samples: Vec<(f64, f64, f64)> = Vec::new();
     let mut events: Vec<PlayerPoseEvent> = Vec::new();
+    let mut pending_f1: Vec<PlayerPoseEvent> = Vec::new();
+    let mut f1_spawn_locked = !require_f1_spawn;
     let mut total_frames = 0usize;
     let mut tracked_frames = 0usize;
 
@@ -121,6 +138,9 @@ fn main() -> Result<(), String> {
         let t_ms = i64::from_le_bytes(header);
         if let Err(e) = reader.read_exact(&mut buf) {
             return Err(format!("stdin frame read failed at t={t_ms}: {e}"));
+        }
+        if t_ms < start_ms || t_ms > end_ms {
+            continue;
         }
         total_frames += 1;
 
@@ -168,6 +188,44 @@ fn main() -> Result<(), String> {
         }
 
         let (ev, _cand) = tracker.step(&index, t_ms, presence, feats.as_ref(), geom.ppu());
+
+        // Enforce 1F spawn prior: in Blackwater Base players always spawn on 1F.
+        // Reject any pre-match UI false positives that mistakenly match 2F/3F before 1F lock.
+        if !f1_spawn_locked {
+            if ev.status == "tracking" {
+                if let Some(ref pose) = ev.pose {
+                    if pose.floor == 1 {
+                        pending_f1.push(ev.clone());
+                        if pending_f1.len() >= 3 {
+                            f1_spawn_locked = true;
+                            eprintln!(
+                                "[extract] 1F spawn locked at t={:.1}s ({}, {:.1}, {:.1})",
+                                pending_f1[0].t_capture_ms as f64 / 1000.0,
+                                pending_f1[0].pose.as_ref().unwrap().sublayer_id,
+                                pending_f1[0].pose.as_ref().unwrap().x,
+                                pending_f1[0].pose.as_ref().unwrap().z
+                            );
+                            for pev in pending_f1.drain(..) {
+                                tracked_frames += 1;
+                                events.push(pev);
+                            }
+                        }
+                    } else {
+                        // False non-1F match before spawn lock -> reset tracker cleanly
+                        pending_f1.clear();
+                        tracker = PoseTracker::new(
+                            "v1.0.0",
+                            format!("video-{}", route_id),
+                            "video-extract",
+                        );
+                    }
+                }
+            } else {
+                pending_f1.clear();
+            }
+            continue;
+        }
+
         if ev.status == "tracking" {
             tracked_frames += 1;
         }

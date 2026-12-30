@@ -48,7 +48,7 @@
           <span class="pill-text">{{ livePillLabel }}</span>
         </button>
         <button
-          v-if="!isPureMiniView"
+          v-if="!isPureMiniView && !isSidePanelEmbed"
           class="zzz-pill"
           :class="{ active: routeOpen }"
           @click="togglePanel('route')"
@@ -1196,7 +1196,7 @@
       </section>
     </transition>
 
-    <!-- COMPACT FLOATING VIDEO SYNC BAR (Side Panel Embed Mode Only) -->
+    <!-- COMPACT FLOATING VIDEO SYNC BAR (Side Panel Embed Mode Only - Auto-locked to active Bilibili video) -->
     <transition name="zzz-toast">
       <div
         v-if="isSidePanelEmbed && activeTutorialVideo && !isPureMiniView"
@@ -1209,14 +1209,6 @@
           <span class="spv-time">
             {{ formatDurationSec(tutorialVideoTimeSec) }} / {{ formatDurationSec(activeTutorialVideo.durationSec) }}
           </span>
-          <button
-            class="spv-close"
-            @click="closeTutorialVideo"
-            title="退出视频路线同步"
-            aria-label="退出视频路线同步"
-          >
-            ×
-          </button>
         </div>
         <div class="spv-bar">
           <div
