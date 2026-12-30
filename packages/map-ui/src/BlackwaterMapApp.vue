@@ -974,7 +974,7 @@
                   class="ui-btn dl-secondary-btn"
                   @click="openDownloadUrl(extensionRemoteUrl)"
                 >
-                  ↗ 下载浏览器插件 (.zip)
+                  ↗ 下载浏览器插件 (.zip{{ extensionSizeLabel ? ` · ${extensionSizeLabel}` : '' }})
                 </button>
               </template>
               <template v-else>
@@ -983,7 +983,7 @@
                   :href="extensionLocalUrl"
                   :download="extensionFileName"
                 >
-                  ⬇ 下载浏览器插件 (.zip)
+                  ⬇ 下载浏览器插件 (.zip{{ extensionSizeLabel ? ` · ${extensionSizeLabel}` : '' }})
                 </a>
               </template>
             </div>
@@ -1709,11 +1709,14 @@ const desktopExeRemoteUrl = computed(
     downloadsManifest.value.desktopExe?.url ||
     `${OFFICIAL_SITE_BASE}/downloads/${encodeURIComponent(desktopExeFileName.value)}`
 );
-const desktopExeSizeLabel = computed(() => {
-  const bytes = downloadsManifest.value.desktopExe?.sizeBytes;
+function formatDownloadSize(bytes?: number | null): string {
   if (!bytes || !Number.isFinite(bytes) || bytes <= 0) return "";
-  return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
-});
+  if (bytes >= 1024 * 1024) return `${(bytes / (1024 * 1024)).toFixed(1)} MB`;
+  if (bytes >= 1024) return `${(bytes / 1024).toFixed(1)} KB`;
+  return `${Math.round(bytes)} B`;
+}
+const desktopExeSizeLabel = computed(() => formatDownloadSize(downloadsManifest.value.desktopExe?.sizeBytes));
+const extensionSizeLabel = computed(() => formatDownloadSize(downloadsManifest.value.browserExtension?.sizeBytes));
 const extensionFileName = computed(
   () => downloadsManifest.value.browserExtension?.fileName || `blackwater-video-sync-v${latestExtensionVersion.value}.zip`
 );

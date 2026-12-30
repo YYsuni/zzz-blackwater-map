@@ -1,6 +1,6 @@
 [package]
 name = "blackwater-desktop"
-version = "1.4.0"
+version = "1.4.1"
 description = "绝区零 黑水基地三层 3D 战术互动地图（Tauri 2 Windows 桌面端）"
 authors = ["blackwater-team"]
 edition = "2021"
