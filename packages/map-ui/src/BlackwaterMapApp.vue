@@ -1,5 +1,5 @@
 <template>
-  <div class="zzz-app" :class="{ 'is-mobile': isMobile }" @click="closeGlobalDropdown">
+  <div class="zzz-app" :class="{ 'is-mobile': isMobile, 'is-sidepanel': isSidePanelEmbed }" @click="closeGlobalDropdown">
     <!-- 3D Architectural Diorama / 2D Fallback Stage (All zone labels & tactical/resource icons are native 3D WebGL sprites!) -->
     <div ref="stageRef" class="zzz-stage" role="application" aria-label="黑水基地三层 3D 战术沙盘地图"></div>
 
@@ -26,7 +26,7 @@
     <!-- TOP HUD BAR (In Pure Mode, only the top-right Settings button remains) -->
     <header class="zzz-topbar">
       <!-- Left: Clean ZZZ Map Logo + Title -->
-      <div v-if="!isPureMiniView" class="zzz-brand-group">
+      <div v-if="!isPureMiniView && !isSidePanelEmbed" class="zzz-brand-group">
         <img class="brand-logo" :src="'./favicon.svg'" alt="" aria-hidden="true" draggable="false" />
         <div class="brand-titles">
           <h1 class="map-title">黑水基地</h1>
@@ -36,7 +36,7 @@
       <!-- Right: Authentic ZZZ Gray-Bezel / Deep-Black Core Capsule Buttons -->
       <div class="zzz-top-actions">
         <button
-          v-if="!isPureMiniView && isLocalLiveHost"
+          v-if="!isPureMiniView && isLocalLiveHost && !isSidePanelEmbed"
           class="zzz-pill live-pill"
           :class="{ active: liveOpen, 'is-tracking': liveConnected && poseState?.status === 'tracking' }"
           @click="togglePanel('live')"
@@ -79,7 +79,7 @@
           <span class="pill-text is-italic">图例</span>
         </button>
         <button
-          v-if="!isPureMiniView"
+          v-if="!isPureMiniView && !isSidePanelEmbed"
           class="zzz-icon-pill dl-icon-btn"
           :class="{ active: downloadsOpen }"
           @click="togglePanel('downloads')"
@@ -108,7 +108,7 @@
           </svg>
         </button>
         <a
-          v-if="!isPureMiniView && !isLocalLiveHost"
+          v-if="!isPureMiniView && !isLocalLiveHost && !isSidePanelEmbed"
           class="zzz-icon-pill"
           href="https://github.com/YYsuni/zzz-blackwater-map"
           target="_blank"
@@ -1196,11 +1196,44 @@
       </section>
     </transition>
 
+    <!-- COMPACT FLOATING VIDEO SYNC BAR (Side Panel Embed Mode Only) -->
+    <transition name="zzz-toast">
+      <div
+        v-if="isSidePanelEmbed && activeTutorialVideo && !isPureMiniView"
+        class="sidepanel-video-dock"
+        @click.stop
+      >
+        <div class="spv-row">
+          <span class="video-sync-dot" :class="{ live: tutorialVideoPlaying, ready: tutorialVideoSyncSource !== 'none' }"></span>
+          <strong class="spv-title" :title="activeTutorialVideo.title">{{ activeTutorialVideo.title }}</strong>
+          <span class="spv-time">
+            {{ formatDurationSec(tutorialVideoTimeSec) }} / {{ formatDurationSec(activeTutorialVideo.durationSec) }}
+          </span>
+          <button
+            class="spv-close"
+            @click="closeTutorialVideo"
+            title="退出视频路线同步"
+            aria-label="退出视频路线同步"
+          >
+            ×
+          </button>
+        </div>
+        <div class="spv-bar">
+          <div
+            class="spv-bar-fill"
+            :style="{
+              width: `${Math.min(100, Math.max(0, (tutorialVideoTimeSec / Math.max(1, activeTutorialVideo.durationSec)) * 100))}%`,
+            }"
+          ></div>
+        </div>
+      </div>
+    </transition>
+
     <!-- BOTTOM HUD BAR (Hidden in Pure Mini Radar Mode) -->
     <footer v-if="!isPureMiniView" class="zzz-bottom-hud">
       <!-- Bottom-Left: Official Mouse Hints + Compact Floor Drop-Up + View Mode Drop-Up -->
       <div class="bottom-left-group" @click.stop>
-        <div v-if="!isMobile" class="gesture-hints">
+        <div v-if="!isMobile && !isSidePanelEmbed" class="gesture-hints">
           <div class="gesture-row">
             <svg class="mouse-hint-ico" viewBox="0 0 32 32" aria-hidden="true">
               <rect x="4" y="2.5" width="18" height="25" rx="9" fill="#323438" />
@@ -1740,6 +1773,14 @@ let followYieldAnchor: { floor: number; sublayerId: string; x: number; z: number
 let followYieldedAtMs = 0;
 const miniMode = ref(false);
 const isPureMiniView = computed(() => miniMode.value);
+const isSidePanelEmbed = computed(() => {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get("embed") === "sidepanel";
+  } catch {
+    return false;
+  }
+});
 const liveAutoFloor = ref(true);
 const livePreviewOn = ref(false);
 const livePreviewUrl = ref<string | null>(null);
@@ -4397,8 +4438,10 @@ async function ingestIncomingVideoSync(payload: {
       (payload.bvid && v.bvid.toLowerCase() === payload.bvid.toLowerCase())
   );
   if (match && activeTutorialVideo.value?.id !== match.id) {
-    routeOpen.value = true;
-    routeTab.value = "videos";
+    if (!isSidePanelEmbed.value) {
+      routeOpen.value = true;
+      routeTab.value = "videos";
+    }
     await openTutorialVideo(match);
   }
   if (!activeTutorialVideo.value) return;
@@ -4408,7 +4451,12 @@ async function ingestIncomingVideoSync(payload: {
 }
 
 function handleExternalVideoSyncMessage(ev: MessageEvent): void {
-  if (ev.source !== window || ev.origin !== window.location.origin) return;
+  const isSameWindow = ev.source === window && ev.origin === window.location.origin;
+  const isExtensionParent =
+    isSidePanelEmbed.value &&
+    ev.source === window.parent &&
+    (ev.origin.startsWith("chrome-extension://") || ev.origin.startsWith("moz-extension://"));
+  if (!isSameWindow && !isExtensionParent) return;
   const data = ev.data as Record<string, unknown> | null;
   if (!data || typeof data !== "object") return;
   if (data.type === "blackwater-extension-hello") {
@@ -4420,9 +4468,13 @@ function handleExternalVideoSyncMessage(ev: MessageEvent): void {
   }
   if (data.type === "blackwater-video-sync-disconnected") {
     if (tutorialVideoSyncSource.value === "extension") {
-      tutorialVideoSyncSource.value = "none";
-      tutorialVideoPlaying.value = false;
-      tutorialVideoStatusLabel.value = "B 站页面已关闭 · 同步已断开";
+      if (isSidePanelEmbed.value) {
+        closeTutorialVideo();
+      } else {
+        tutorialVideoSyncSource.value = "none";
+        tutorialVideoPlaying.value = false;
+        tutorialVideoStatusLabel.value = "B 站页面已关闭 · 同步已断开";
+      }
     }
     return;
   }
@@ -4843,6 +4895,9 @@ onMounted(async () => {
     void refreshTutorialVideos();
     void refreshDownloadsManifest(false);
     window.addEventListener("message", handleExternalVideoSyncMessage);
+    if (isSidePanelEmbed.value && window.parent && window.parent !== window) {
+      window.parent.postMessage({ type: "blackwater-sidepanel-ready" }, "*");
+    }
     pingVideoSyncExtension();
     if (props.adapter.liveBridge?.connectVideoSync) {
       void props.adapter.liveBridge
@@ -8616,5 +8671,92 @@ onBeforeUnmount(() => {
   font-size: 11px;
   line-height: 1.4;
   color: #7c8390;
+}
+
+/* Browser Side Panel (?embed=sidepanel) compact overrides */
+.zzz-app.is-sidepanel .zzz-topbar {
+  padding: 10px 10px 0;
+  justify-content: flex-end;
+}
+.zzz-app.is-sidepanel .zzz-bottom-hud {
+  padding: 0 10px 10px;
+}
+.zzz-app.is-sidepanel .zzz-popover {
+  right: 10px;
+  left: 10px;
+  width: auto;
+  max-width: none;
+  top: 52px;
+}
+.sidepanel-video-dock {
+  position: fixed;
+  left: 10px;
+  right: 10px;
+  bottom: 62px;
+  z-index: 42;
+  padding: 8px 10px 9px;
+  border-radius: 12px;
+  background: rgba(14, 16, 20, 0.92);
+  border: 1px solid rgba(228, 236, 0, 0.42);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.spv-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.spv-title {
+  flex: 1;
+  min-width: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #f3f5f8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.spv-time {
+  flex: none;
+  font-size: 11px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: #b7beca;
+}
+.spv-close {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #d4dae3;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.spv-close:hover {
+  background: rgba(255, 84, 104, 0.24);
+  border-color: rgba(255, 84, 104, 0.5);
+  color: #ffffff;
+}
+.spv-bar {
+  height: 4px;
+  border-radius: 99px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+.spv-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  background: linear-gradient(90deg, #92c908, #f7e70a);
+  transition: width 160ms linear;
 }
 </style>
