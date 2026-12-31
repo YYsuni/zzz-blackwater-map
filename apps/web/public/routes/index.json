@@ -37,6 +37,24 @@
         "stopCount": 40,
         "transitionCount": 14
       }
+    },
+    {
+      "id": "blackwater-formula-600w",
+      "title": "黑水基地公式600万 无金包无空轨路线",
+      "description": "无金包无空轨 600万公式撤离路线（1F/2F）",
+      "source": "curated",
+      "createdAt": "2026-12-31T15:17:55Z",
+      "stats": {
+        "rawPoints": 1647,
+        "settledPoints": 376,
+        "durationSec": 1309.9,
+        "floors": [
+          1,
+          2
+        ],
+        "stopCount": 26,
+        "transitionCount": 12
+      }
     }
   ]
 }

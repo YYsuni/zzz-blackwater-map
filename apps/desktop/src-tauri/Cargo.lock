@@ -144,7 +144,7 @@ dependencies = [
 
 [[package]]
 name = "blackwater-desktop"
-version = "1.4.4"
+version = "1.4.7"
 dependencies = [
  "base64 0.22.1",
  "chrono",
