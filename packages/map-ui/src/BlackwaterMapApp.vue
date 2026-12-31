@@ -8684,10 +8684,14 @@ onBeforeUnmount(() => {
 }
 .zzz-app.is-sidepanel .zzz-popover {
   right: 10px;
-  left: 10px;
-  width: auto;
-  max-width: none;
   top: 52px;
+}
+@media (max-width: 440px) {
+  .zzz-app.is-sidepanel .zzz-popover {
+    left: 10px;
+    width: auto;
+    max-width: none;
+  }
 }
 .sidepanel-video-dock {
   position: fixed;

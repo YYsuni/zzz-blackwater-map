@@ -1,6 +1,6 @@
 {
   "name": "blackwater-base-map",
-  "version": "1.4.5",
+  "version": "1.4.6",
   "private": true,
   "description": "《绝区零》黑水基地三层 3D 战术地图（Web + Windows Tauri 2 同源双端）",
   "scripts": {
