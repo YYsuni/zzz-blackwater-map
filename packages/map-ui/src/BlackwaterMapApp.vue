@@ -254,7 +254,10 @@
         </div>
 
         <div class="legend-tray">
-          <div class="seg-track three">
+          <div class="seg-track four">
+            <button class="seg-item" :class="{ active: activeMarkerPreset === 'none' }" @click="applyMarkerPreset('none')">
+              无
+            </button>
             <button class="seg-item" :class="{ active: activeMarkerPreset === 'clean' }" @click="applyMarkerPreset('clean')">
               清爽
             </button>
@@ -2244,9 +2247,20 @@ const lootTypeDefs: Array<{ key: string; name: string; color: string; iconKey: M
 ];
 const lootFilters = reactive<boolean[]>([false, false, false, false]);
 
-const activeMarkerPreset = computed<"clean" | "tactical" | "loot" | "custom">(() => {
+const activeMarkerPreset = computed<"none" | "clean" | "tactical" | "loot" | "custom">(() => {
   const allLoot = lootFilters.every(Boolean);
   const noLoot = lootFilters.every((x) => !x);
+  const noTactical = Object.values(tacticalFilters).every((x) => !x);
+  if (
+    noLoot &&
+    noTactical &&
+    !showElevatorPins.value &&
+    !viewOpts.showGateLights &&
+    !viewOpts.showRedRooms &&
+    !viewOpts.showZoneLabels
+  ) {
+    return "none";
+  }
   if (
     noLoot &&
     !tacticalFilters.boss &&
@@ -2272,7 +2286,23 @@ const activeMarkerPreset = computed<"clean" | "tactical" | "loot" | "custom">(()
   return "custom";
 });
 
-function applyMarkerPreset(preset: "clean" | "tactical" | "loot"): void {
+function applyMarkerPreset(preset: "none" | "clean" | "tactical" | "loot"): void {
+  if (preset === "none") {
+    for (const k of Object.keys(tacticalFilters)) tacticalFilters[k] = false;
+    for (let i = 0; i < lootFilters.length; i++) lootFilters[i] = false;
+    showElevatorPins.value = false;
+    viewOpts.showLasers = false;
+    viewOpts.showGateLights = false;
+    viewOpts.showRedRooms = false;
+    viewOpts.showZoneLabels = false;
+    viewOpts.showUnverifiedArcs = true;
+    syncOptions();
+    updateProjectedPins();
+    return;
+  }
+  viewOpts.showGateLights = true;
+  viewOpts.showRedRooms = true;
+  viewOpts.showZoneLabels = true;
   if (preset === "clean") {
     tacticalFilters.boss = false;
     tacticalFilters.keycard = true;
@@ -4204,31 +4234,7 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
         drawSegIdx = sIdx;
         drawPtIdx = ptIdx;
         drawFrac = f;
-
-        // Check active stop dwell
-        for (const st of doc.stops ?? []) {
-          if (tMs >= st.startMs && tMs <= st.endMs) {
-            activeStopId = st.id;
-            const tag =
-              st.kind === "loot"
-                ? "物资"
-                : st.kind === "interact"
-                  ? "机关"
-                  : st.kind === "combat"
-                    ? "战斗"
-                    : "停留";
-            banner = {
-              kind: st.kind,
-              tag,
-              title: st.label,
-              sub: st.detail || "",
-            };
-            break;
-          }
-        }
-        tutorialVideoStatusLabel.value = banner
-          ? `${floor}F · ${banner.title}`
-          : `${floor}F · ${sublayerDisplayName(sublayerId)}`;
+        tutorialVideoStatusLabel.value = `${floor}F · ${sublayerDisplayName(sublayerId)}`;
         matched = true;
         break;
       }
@@ -4269,13 +4275,6 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
           }
           const toLabel = `${nextP.floor}F ${sublayerDisplayName(nextP.sublayerId)}`;
           const trName = tr?.name ?? "电梯/换层";
-          calloutText = trName;
-          banner = {
-            kind: "transition",
-            tag: lastP.floor !== nextP.floor ? "跨层" : "换层",
-            title: `${trName} → ${toLabel}`,
-            sub: "",
-          };
           tutorialVideoStatusLabel.value = `${trName} → ${toLabel}`;
           matched = true;
           break;
@@ -4287,11 +4286,7 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
     }
   }
 
-  if (activeStopId !== highlightedStopId.value) {
-    highlightedStopId.value = activeStopId;
-    engine?.renderSavedRoute(doc, activeStopId, showSavedStopLabels.value);
-  }
-  savedRouteBanner.value = banner;
+  savedRouteBanner.value = null;
 
   const floorChanged = activeFloor.value !== 0 && activeFloor.value !== floor;
   if (floorChanged) {
@@ -4882,6 +4877,9 @@ onMounted(async () => {
   const res = await loadVerifiedBundle(initialVer, props.adapter.fetchMapBytes, props.adapter.sha256Hex);
   if (res.ok && res.bundle) {
     await applyLoadedBundle(res.bundle, shareInit.poi);
+    if (isSidePanelEmbed.value) {
+      applyMarkerPreset("none");
+    }
     if (shareInit.floor) selectFloor(shareInit.floor, !shareInit.poi);
     if (shareInit.layer) selectSublayer(shareInit.layer, false);
     if (shareInit.poi) locatePoiById(shareInit.poi);
@@ -6321,6 +6319,14 @@ onBeforeUnmount(() => {
 .seg-track.three {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 5px;
+}
+.seg-track.four {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 4px;
+}
+.seg-track.four .seg-item {
+  padding: 0 5px;
+  font-size: 11.5px;
 }
 .seg-item {
   height: 30px;
@@ -8721,26 +8727,6 @@ onBeforeUnmount(() => {
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   color: #b7beca;
-}
-.spv-close {
-  flex: none;
-  width: 20px;
-  height: 20px;
-  border-radius: 6px;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(255, 255, 255, 0.06);
-  color: #d4dae3;
-  font-size: 14px;
-  line-height: 1;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.spv-close:hover {
-  background: rgba(255, 84, 104, 0.24);
-  border-color: rgba(255, 84, 104, 0.5);
-  color: #ffffff;
 }
 .spv-bar {
   height: 4px;

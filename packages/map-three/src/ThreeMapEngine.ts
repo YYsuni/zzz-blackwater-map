@@ -2344,45 +2344,6 @@ export class ThreeMapEngine {
       this.savedRouteRevealItems.push({ obj: sp, revealMs: endPt.tMs });
     }
 
-    for (const stop of route.stops ?? []) {
-      const isHighlighted = this.savedRouteHighlightStopId === stop.id;
-      this.addStopMarkerVisual(
-        this.savedRouteGroup,
-        this.savedRouteTextures,
-        this.savedRouteLabelSprites,
-        stop,
-        isHighlighted,
-        this.savedRouteShowAllStopLabels || isHighlighted,
-        this.savedRouteRevealItems
-      );
-    }
-
-    for (const tr of route.transitions ?? []) {
-      const ringMat = new THREE.MeshBasicMaterial({
-        color: 0x38bdf8,
-        transparent: true,
-        opacity: 0.9,
-        side: THREE.DoubleSide,
-        depthWrite: false,
-      });
-      if (this.isEndpointVisible(tr.fromFloor, tr.fromSublayerId)) {
-        const fv = this.toVisualWorld(tr.fromFloor, tr.fromSublayerId, tr.fromPos);
-        const r1 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.9, 24), ringMat);
-        r1.rotation.x = -Math.PI / 2;
-        r1.position.set(fv.x, fv.y + 0.9, fv.z);
-        this.savedRouteGroup.add(r1);
-        this.savedRouteRevealItems.push({ obj: r1, revealMs: tr.tMs });
-      }
-      if (this.isEndpointVisible(tr.toFloor, tr.toSublayerId)) {
-        const tv = this.toVisualWorld(tr.toFloor, tr.toSublayerId, tr.toPos);
-        const r2 = new THREE.Mesh(new THREE.RingGeometry(1.15, 1.9, 24), ringMat);
-        r2.rotation.x = -Math.PI / 2;
-        r2.position.set(tv.x, tv.y + 0.9, tv.z);
-        this.savedRouteGroup.add(r2);
-        this.savedRouteRevealItems.push({ obj: r2, revealMs: tr.tMs });
-      }
-    }
-
     this.applySavedRouteRevealVisibility();
     this.requestRender();
   }
