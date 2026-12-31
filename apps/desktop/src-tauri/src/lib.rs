@@ -12,7 +12,7 @@ use tauri::{Manager, RunEvent, State, Url, WebviewUrl, WebviewWindow, WebviewWin
 
 use vision::live_engine::{LiveLocalizationEngine, WindowsListResponse};
 
-const VIDEO_BVID_WHITELIST: &[&str] = &["BV1xdk9zXEwd", "BV1YUSxzuE4T", "BV1c9m2zzExu", "BV19eCAzZEUD"];
+const VIDEO_BVID_WHITELIST: &[&str] = &["BV1xdk9zXEwd", "BV1YUSxzuE4T", "BV1c9m2zzExu", "BV19eCAzZEUD", "BV12vC4zLExh"];
 
 fn ensure_main_window(window: &WebviewWindow) -> Result<(), String> {
     if window.label() == "main" {

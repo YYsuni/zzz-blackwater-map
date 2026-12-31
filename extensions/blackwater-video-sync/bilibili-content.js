@@ -7,6 +7,7 @@
     BV1YUSxzuE4T: "bili-BV1YUSxzuE4T-p1",
     BV1c9m2zzExu: "bili-BV1c9m2zzExu-p1",
     BV19eCAzZEUD: "bili-BV19eCAzZEUD-p1",
+    BV12vC4zLExh: "bili-BV12vC4zLExh-p1",
   };
 
   let port = null;

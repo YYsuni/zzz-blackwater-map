@@ -73,6 +73,24 @@
         "stopCount": 60,
         "transitionCount": 16
       }
+    },
+    {
+      "id": "blackwater-18min-90-safes",
+      "title": "固定路线18分钟摸完黑水基地90%保险",
+      "description": "18分钟高效扫荡全图 90% 保险箱固定路线（1F/2F）",
+      "source": "curated",
+      "createdAt": "2026-12-31T15:50:40Z",
+      "stats": {
+        "rawPoints": 2239,
+        "settledPoints": 601,
+        "durationSec": 1174.4,
+        "floors": [
+          1,
+          2
+        ],
+        "stopCount": 39,
+        "transitionCount": 5
+      }
     }
   ]
 }
