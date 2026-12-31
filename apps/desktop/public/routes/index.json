@@ -91,6 +91,25 @@
         "stopCount": 39,
         "transitionCount": 5
       }
+    },
+    {
+      "id": "blackwater-double-switch-dog",
+      "title": "21挽昼开局双闸杀狗路线（25分钟全程实况）",
+      "description": "开局拉双闸速杀狗 1F/2F/3F 全程实况路线",
+      "source": "curated",
+      "createdAt": "2026-12-31T15:56:07Z",
+      "stats": {
+        "rawPoints": 2411,
+        "settledPoints": 823,
+        "durationSec": 1557.1,
+        "floors": [
+          1,
+          2,
+          3
+        ],
+        "stopCount": 40,
+        "transitionCount": 15
+      }
     }
   ]
 }
