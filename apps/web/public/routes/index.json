@@ -55,6 +55,24 @@
         "stopCount": 26,
         "transitionCount": 12
       }
+    },
+    {
+      "id": "blackwater-terrain-guide-1f2f",
+      "title": "黑水基地一二层全图地形教学（路痴必看）",
+      "description": "1F / 2F 全图地形基准点与通道详解",
+      "source": "curated",
+      "createdAt": "2026-12-31T15:40:58Z",
+      "stats": {
+        "rawPoints": 5722,
+        "settledPoints": 946,
+        "durationSec": 1808.0,
+        "floors": [
+          1,
+          2
+        ],
+        "stopCount": 60,
+        "transitionCount": 16
+      }
     }
   ]
 }
