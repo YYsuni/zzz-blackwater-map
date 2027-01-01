@@ -683,23 +683,39 @@
 
               <!-- Playback scrubber: shown during playback or when scrubbed -->
               <div v-if="savedRoutePlaying || savedRoutePlaySec > 0.01" class="saved-scrubber-row">
+                <div class="saved-scrubber-head">
+                  <span class="saved-floor-pill">{{ savedRoutePlayFloorLabel }}</span>
+                  <code class="saved-time-code">
+                    {{ formatDurationSec(savedRoutePlaySec) }}
+                    <span class="saved-time-sep">/</span>
+                    {{ formatDurationSec(savedRouteTotalSec) }}
+                  </code>
+                </div>
                 <input
                   type="range"
                   class="saved-scrubber"
                   min="0"
                   :max="Math.max(1, savedRouteTotalSec)"
                   :value="savedRoutePlaySec"
+                  :style="{
+                    '--pct': `${Math.min(100, Math.max(0, (savedRoutePlaySec / Math.max(1, savedRouteTotalSec)) * 100))}%`,
+                  }"
                   step="0.05"
                   @input="onSavedRouteScrub"
                   aria-label="路线回放进度"
                 />
                 <div class="saved-time-row">
-                  <span>{{ savedRoutePlayFloorLabel }}</span>
                   <div class="saved-play-tools">
-                    <code>{{ formatDurationSec(savedRoutePlaySec) }} / {{ formatDurationSec(savedRouteTotalSec) }}</code>
-                    <button class="mini-text-btn" @click="cycleSavedRouteSpeed" title="切换倍速">{{ savedRoutePlaySpeed }}×</button>
-                    <button class="mini-text-btn" @click="resetSavedRoutePlay" title="重置回总览">↺</button>
+                    <button class="mini-text-btn" @click="cycleSavedRouteSpeed" title="切换倍速">
+                      {{ savedRoutePlaySpeed }}× 倍速
+                    </button>
+                    <button class="mini-text-btn" @click="resetSavedRoutePlay" title="重置回起点">
+                      ↺ 重置
+                    </button>
                   </div>
+                  <button class="mini-text-btn accent" @click="fitActiveSavedRouteFloors" title="查看整条路线全貌">
+                    ◎ 总览
+                  </button>
                 </div>
               </div>
 
@@ -711,12 +727,10 @@
                 <button v-else-if="poseState?.currentPose" class="text-action" @click="resumeFollowOnPlayer(false)">居中</button>
               </div>
 
-              <div class="saved-util-bar">
-                <button class="util-link" :class="{ on: showSavedStopLabels }" @click="toggleSavedStopLabels">
-                  {{ showSavedStopLabels ? '隐藏标签' : '节点标签' }}
+              <div v-if="!(savedRoutePlaying || savedRoutePlaySec > 0.01)" class="saved-util-bar">
+                <button class="saved-overview-btn" @click="fitActiveSavedRouteFloors">
+                  ◎ 居中显示完整路线
                 </button>
-                <span class="util-sep">·</span>
-                <button class="util-link" @click="fitActiveSavedRouteFloors">路线总览</button>
               </div>
 
               <div v-if="activeSavedRoute.timeline?.length" class="saved-tl-section">
@@ -2948,7 +2962,7 @@ function selectFloor(f: 0 | 1 | 2 | 3, autoFit = true): void {
   engine?.setFloorAndSublayer(f, null, autoFit);
   fallback2d?.setFloorAndSublayer(f, null);
   updateProjectedPins();
-  if (changed) triggerFloorToast(f);
+  if (changed && !savedRoutePlaying.value && !activeTutorialVideo.value) triggerFloorToast(f);
 }
 
 function selectSublayer(subId: string | null, autoFit = false): void {
@@ -3664,7 +3678,7 @@ function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
           yawDeg: null,
           progressMs: tr.tMs,
           stopId: null,
-          calloutText: tr.name,
+          calloutText: null,
           banner: {
             kind: "transition",
             tag: tr.fromFloor !== tr.toFloor ? "跨层" : "换层",
@@ -3755,7 +3769,7 @@ function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
     highlightedStopId.value = nextStopId;
     engine?.renderSavedRoute(doc, nextStopId, showSavedStopLabels.value);
   }
-  savedRouteBanner.value = ph.banner ?? null;
+  savedRouteBanner.value = null;
   savedRoutePlayFloorLabel.value = ph.banner
     ? ph.banner.title
     : `${floor}F · ${sublayerDisplayName(sublayerId)}`;
@@ -8232,11 +8246,78 @@ onBeforeUnmount(() => {
 .saved-scrubber-row {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 12px;
+  background: rgba(10, 12, 16, 0.74);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+.saved-scrubber-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.saved-floor-pill {
+  flex: 1;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #e4e8f0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.saved-time-code {
+  flex: none;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  color: #e4ec00;
+}
+.saved-time-sep {
+  color: #6b7280;
+  margin: 0 2px;
 }
 .saved-scrubber {
+  -webkit-appearance: none;
+  appearance: none;
   width: 100%;
-  accent-color: #c9cf24;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    #b6df10 0%,
+    #f2e916 var(--pct, 0%),
+    rgba(255, 255, 255, 0.14) var(--pct, 0%),
+    rgba(255, 255, 255, 0.14) 100%
+  );
+  outline: none;
+  cursor: pointer;
+}
+.saved-scrubber::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5ee26;
+  border: 2.5px solid #121419;
+  box-shadow: 0 0 0 1.5px rgba(245, 238, 38, 0.55), 0 2px 6px rgba(0, 0, 0, 0.55);
+  cursor: pointer;
+  transition: transform 0.12s ease;
+}
+.saved-scrubber::-webkit-slider-thumb:hover {
+  transform: scale(1.16);
+}
+.saved-scrubber::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #f5ee26;
+  border: 2.5px solid #121419;
+  box-shadow: 0 0 0 1.5px rgba(245, 238, 38, 0.55);
   cursor: pointer;
 }
 .saved-scrubber-readonly {
@@ -8251,62 +8332,67 @@ onBeforeUnmount(() => {
   font-size: 12px;
   color: #b4bcc9;
 }
-.saved-time-row span {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
 .saved-play-tools {
   display: inline-flex;
   align-items: center;
   gap: 6px;
   flex: none;
 }
-.saved-play-tools code {
-  font-size: 12px;
-  font-weight: 700;
-  color: #c9cf24;
-}
 .mini-text-btn {
-  border: none;
-  border-radius: 5px;
-  background: rgba(255, 255, 255, 0.08);
-  color: #dde1e8;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e6ee;
   font-size: 11.5px;
-  font-weight: 700;
-  padding: 2px 6px;
+  font-weight: 800;
+  padding: 0 10px;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
 .mini-text-btn:hover {
-  background: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #ffffff;
+}
+.mini-text-btn.accent {
+  background: rgba(228, 236, 0, 0.1);
+  border-color: rgba(228, 236, 0, 0.32);
+  color: #eef452;
+}
+.mini-text-btn.accent:hover {
+  background: rgba(228, 236, 0, 0.2);
+  border-color: rgba(228, 236, 0, 0.6);
   color: #ffffff;
 }
 .saved-util-bar {
   display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
 }
-.util-link {
-  border: none;
-  background: transparent;
-  padding: 2px 0;
-  color: #b4bac4;
-  font-size: 12.5px;
-  font-weight: 600;
+.saved-overview-btn {
+  width: 100%;
+  height: 30px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(255, 255, 255, 0.04);
+  color: #cfd5e0;
+  font-size: 12px;
+  font-weight: 800;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  transition: background-color 0.14s ease, border-color 0.14s ease, color 0.14s ease;
 }
-.util-link:hover {
+.saved-overview-btn:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(228, 236, 0, 0.4);
   color: #ffffff;
-}
-.util-link.on {
-  color: #dce230;
-}
-.util-sep {
-  color: #676c76;
-  user-select: none;
 }
 .saved-tl-section {
   border-top: 1px solid rgba(255, 255, 255, 0.07);
