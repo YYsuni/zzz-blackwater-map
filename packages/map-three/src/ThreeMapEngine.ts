@@ -147,7 +147,7 @@ const DEFAULT_OPTIONS: ViewOptions = {
   showRedRooms: true,
   showLasers: true,
   showGrid: true,
-  showGateLights: true,
+  showGateLights: false,
   showZoneLabels: true,
   xrayMode: false,
   explodedFactor: 0,
@@ -559,12 +559,16 @@ export class ThreeMapEngine {
     fadeMats: Array<{ mat: THREE.Material; baseOpacity: number; baseTransparent: boolean }>;
   } | null = null;
   private followTarget: THREE.Vector3 | null = null;
+  private followDesiredAzimuth: number | null = null;
+  private followDesiredElevation: number | null = null;
+  private followAngleOverriddenByUser = false;
+  private floorCenter = new Map<number, { x: number; z: number }>();
   private followLastMs = 0;
   private followConfig: FollowCameraConfig = {
-    damping: 7.5,
-    lookAheadUnits: 4.0,
-    halfSpanUnits: 30,
-    followElevationRad: 1.08,
+    damping: 6.5,
+    lookAheadUnits: 8.5,
+    halfSpanUnits: 72,
+    followElevationRad: 0.88,
   };
   private velPanX = 0;
   private velPanY = 0;
@@ -871,8 +875,28 @@ export class ThreeMapEngine {
       }
     }
 
-    // Index walkable surfaces per floor for smart interior-seam suppression
+    // Index walkable surfaces per floor for smart interior-seam suppression & smart follow X/Z center
     const walkSurfacesByFloor = new Map<number, SurfaceDef[]>();
+    this.floorCenter.clear();
+    const boundsByFloor = new Map<number, [number, number, number, number]>();
+    for (const s of bundle.geometry.surfaces) {
+      if (s.isBase || !Array.isArray(s.outer) || s.outer.length < 6) continue;
+      const cur = boundsByFloor.get(s.floor) ?? [Infinity, -Infinity, Infinity, -Infinity];
+      for (let i = 0; i < s.outer.length; i += 2) {
+        const vx = s.outer[i];
+        const vz = s.outer[i + 1];
+        if (vx < cur[0]) cur[0] = vx;
+        if (vx > cur[1]) cur[1] = vx;
+        if (vz < cur[2]) cur[2] = vz;
+        if (vz > cur[3]) cur[3] = vz;
+      }
+      boundsByFloor.set(s.floor, cur);
+    }
+    for (const [fl, [minX, maxX, minZ, maxZ]] of boundsByFloor.entries()) {
+      if (Number.isFinite(minX) && Number.isFinite(maxX) && Number.isFinite(minZ) && Number.isFinite(maxZ)) {
+        this.floorCenter.set(fl, { x: (minX + maxX) * 0.5, z: (minZ + maxZ) * 0.5 });
+      }
+    }
     for (const s of bundle.geometry.surfaces) {
       if (!s.isBase) {
         const arr = walkSurfacesByFloor.get(s.floor) ?? [];
@@ -1848,6 +1872,28 @@ export class ThreeMapEngine {
    * Smoothly follow a live player world coordinate in the 60fps render loop without altering user zoom/tilt.
    * Includes subtle forward look-ahead along heading so upcoming rooms stay visible.
    */
+  private computeSmartFollowAngles(
+    floor: number,
+    sublayerId: string | null,
+    pos: Vec3
+  ): { azimuth: number; elevation: number } {
+    const c = this.floorCenter.get(floor) ?? { x: 0, z: 0 };
+    const dx = pos.x - c.x;
+    const dz = pos.z - c.z;
+    const dist = Math.hypot(dx, dz);
+    // Full 360° outward radial observation around the floor center:
+    // South (+Z) -> 0° (look North), East (+X) -> +90° (look West),
+    // North (-Z) -> 180° (look South), West (-X) -> -90° (look East).
+    // Hold previous angle inside the center deadzone (dist < 16) to prevent 180° flips when crossing dead center.
+    const azimuth =
+      dist >= 16
+        ? Math.atan2(dx, dz)
+        : (this.followDesiredAzimuth ?? this.cam.azimuth);
+    const isCoveredLower = sublayerId === "1f-lower" || sublayerId === "2f-lower";
+    const elevation = isCoveredLower ? 1.06 : 0.84;
+    return { azimuth, elevation };
+  }
+
   public setFollowTarget(
     floor: 1 | 2 | 3,
     sublayerId: string | null,
@@ -1861,11 +1907,18 @@ export class ThreeMapEngine {
       world.z -= Math.cos(rad) * this.followConfig.lookAheadUnits;
     }
     this.followTarget = world;
+    if (this.cameraMode !== "tactical" && !this.followAngleOverriddenByUser) {
+      const smart = this.computeSmartFollowAngles(floor, sublayerId, pos);
+      this.followDesiredAzimuth = smart.azimuth;
+      this.followDesiredElevation = smart.elevation;
+    }
     this.requestRender();
   }
 
   public clearFollowTarget(): void {
     this.followTarget = null;
+    this.followDesiredAzimuth = null;
+    this.followDesiredElevation = null;
   }
 
   public isUserInteracting(): boolean {
@@ -1896,22 +1949,29 @@ export class ThreeMapEngine {
     const minDim = Math.max(240, Math.min(this.width, this.height));
     const idealZoom = Math.max(0.8, Math.min(28, minDim / (2 * this.unit * halfSpan)));
     const nextZoom = opts.keepZoom ? this.cam.zoom : idealZoom;
-    const nextElev =
+    const smart = this.computeSmartFollowAngles(floor, sublayerId, pos);
+    const nextElev = mode === "tactical" ? Math.PI / 2 - 0.001 : smart.elevation;
+    const nextAz =
       mode === "tactical"
-        ? Math.PI / 2 - 0.001
-        : Math.max(0.75, Math.min(1.25, this.followConfig.followElevationRad));
+        ? 0
+        : this.followAngleOverriddenByUser
+          ? this.cam.azimuth
+          : smart.azimuth;
+    this.followAngleOverriddenByUser = false;
     this.followTarget = world.clone();
+    this.followDesiredAzimuth = mode === "tactical" ? null : smart.azimuth;
+    this.followDesiredElevation = mode === "tactical" ? null : smart.elevation;
     this.animateTo(
       {
         x: world.x,
         y: world.y,
         z: world.z,
-        azimuth: opts.northUp === false ? this.cam.azimuth : 0,
+        azimuth: nextAz,
         elevation: nextElev,
         zoom: nextZoom,
         mode,
       },
-      320
+      360
     );
   }
 
@@ -2104,7 +2164,7 @@ export class ThreeMapEngine {
     );
     shadowPlane.rotation.x = -Math.PI / 2;
     shadowPlane.position.set(v.x + 0.25, v.y + 0.62, v.z + 0.35);
-    shadowPlane.renderOrder = 34;
+    shadowPlane.renderOrder = 136;
     this.savedRouteCursorGroup.add(shadowPlane);
 
     const beaconRing = new THREE.Mesh(
@@ -2119,11 +2179,13 @@ export class ThreeMapEngine {
     );
     beaconRing.rotation.x = -Math.PI / 2;
     beaconRing.position.set(v.x, v.y + 0.72, v.z);
-    beaconRing.renderOrder = 35;
+    beaconRing.renderOrder = 138;
     this.savedRouteCursorGroup.add(beaconRing);
 
     const headingDeg = c.yawDeg ?? 0;
     const dartGeo = this.getPoseDartGeometry();
+
+    // Wall X-ray silhouette when character walks behind opaque walls
     const xrayDart = new THREE.Mesh(
       dartGeo,
       new THREE.MeshBasicMaterial({
@@ -2137,9 +2199,11 @@ export class ThreeMapEngine {
     xrayDart.position.set(v.x, v.y + 2.35, v.z);
     xrayDart.rotation.y = -(headingDeg * Math.PI) / 180;
     xrayDart.scale.setScalar(1.18);
-    xrayDart.renderOrder = 36;
+    xrayDart.renderOrder = 141;
     this.savedRouteCursorGroup.add(xrayDart);
 
+    // Original golden-yellow directional arrow, rendered in transparent queue (renderOrder 142)
+    // strictly after route blue X-ray (renderOrder 24) so route blue X-ray never bleeds through the character
     const mainDart = new THREE.Mesh(
       dartGeo,
       new THREE.MeshStandardMaterial({
@@ -2148,12 +2212,15 @@ export class ThreeMapEngine {
         emissiveIntensity: 0.55,
         roughness: 0.26,
         metalness: 0.14,
+        transparent: true,
+        opacity: 1.0,
+        depthWrite: false,
       })
     );
     mainDart.position.set(v.x, v.y + 2.35, v.z);
     mainDart.rotation.y = -(headingDeg * Math.PI) / 180;
     mainDart.scale.setScalar(1.18);
-    mainDart.renderOrder = 38;
+    mainDart.renderOrder = 142;
     this.savedRouteCursorGroup.add(mainDart);
 
     // Pop-up 3D text callout while dwelling at a stop / elevator transition
@@ -3630,11 +3697,20 @@ export class ThreeMapEngine {
     const followActive =
       this.followTarget !== null &&
       this.pointers.size === 0 &&
-      Math.hypot(
+      (Math.hypot(
         this.followTarget.x - this.cam.x,
         this.followTarget.y - this.cam.y,
         this.followTarget.z - this.cam.z
-      ) > 0.04;
+      ) > 0.04 ||
+        (this.followDesiredAzimuth !== null &&
+          Math.abs(
+            Math.atan2(
+              Math.sin(this.followDesiredAzimuth - this.cam.azimuth),
+              Math.cos(this.followDesiredAzimuth - this.cam.azimuth)
+            )
+          ) > 0.002) ||
+        (this.followDesiredElevation !== null &&
+          Math.abs(this.followDesiredElevation - this.cam.elevation) > 0.002));
     return (
       followActive ||
       this.animatedStripeMaterials.length > 0 ||
@@ -3678,7 +3754,7 @@ export class ThreeMapEngine {
       };
       if (f >= 1) this.animTask = null;
     } else if (this.pointers.size === 0) {
-      // 60fps exponential spring follow toward live player position (yields automatically on user pan)
+      // 60fps exponential spring follow toward live player position + smooth outward smart observation angle
       if (this.followTarget !== null) {
         const alpha = 1 - Math.exp(-dtFollow * this.followConfig.damping);
         const dx = this.followTarget.x - this.cam.x;
@@ -3688,6 +3764,24 @@ export class ThreeMapEngine {
           this.cam.x += dx * alpha;
           this.cam.y += dy * alpha;
           this.cam.z += dz * alpha;
+        }
+        if (this.cameraMode !== "tactical" && !this.followAngleOverriddenByUser) {
+          const alphaAng = 1 - Math.exp(-dtFollow * 2.2);
+          if (this.followDesiredAzimuth !== null) {
+            const azDiff = Math.atan2(
+              Math.sin(this.followDesiredAzimuth - this.cam.azimuth),
+              Math.cos(this.followDesiredAzimuth - this.cam.azimuth)
+            );
+            if (Math.abs(azDiff) > 0.001) {
+              this.cam.azimuth += azDiff * alphaAng;
+            }
+          }
+          if (this.followDesiredElevation !== null) {
+            const elDiff = this.followDesiredElevation - this.cam.elevation;
+            if (Math.abs(elDiff) > 0.001) {
+              this.cam.elevation += elDiff * alphaAng;
+            }
+          }
         }
       }
       // Gentle inertial damping after drag release
@@ -3889,6 +3983,11 @@ export class ThreeMapEngine {
           this.cameraMode = "diorama";
           this.cam.mode = "diorama";
           this.activeCamera = this.perspCamera;
+        }
+        if (Math.abs(dx) > 1.5 || Math.abs(dy) > 1.5) {
+          this.followAngleOverriddenByUser = true;
+          this.followDesiredAzimuth = null;
+          this.followDesiredElevation = null;
         }
         const daz = -dx * 0.0062;
         const del = dy * 0.0056;

@@ -681,44 +681,6 @@
                 </a>
               </div>
 
-              <!-- Playback scrubber: shown during playback or when scrubbed -->
-              <div v-if="savedRoutePlaying || savedRoutePlaySec > 0.01" class="saved-scrubber-row">
-                <div class="saved-scrubber-head">
-                  <span class="saved-floor-pill">{{ savedRoutePlayFloorLabel }}</span>
-                  <code class="saved-time-code">
-                    {{ formatDurationSec(savedRoutePlaySec) }}
-                    <span class="saved-time-sep">/</span>
-                    {{ formatDurationSec(savedRouteTotalSec) }}
-                  </code>
-                </div>
-                <input
-                  type="range"
-                  class="saved-scrubber"
-                  min="0"
-                  :max="Math.max(1, savedRouteTotalSec)"
-                  :value="savedRoutePlaySec"
-                  :style="{
-                    '--pct': `${Math.min(100, Math.max(0, (savedRoutePlaySec / Math.max(1, savedRouteTotalSec)) * 100))}%`,
-                  }"
-                  step="0.05"
-                  @input="onSavedRouteScrub"
-                  aria-label="路线回放进度"
-                />
-                <div class="saved-time-row">
-                  <div class="saved-play-tools">
-                    <button class="mini-text-btn" @click="cycleSavedRouteSpeed" title="切换倍速">
-                      {{ savedRoutePlaySpeed }}× 倍速
-                    </button>
-                    <button class="mini-text-btn" @click="resetSavedRoutePlay" title="重置回起点">
-                      ↺ 重置
-                    </button>
-                  </div>
-                  <button class="mini-text-btn accent" @click="fitActiveSavedRouteFloors" title="查看整条路线全貌">
-                    ◎ 总览
-                  </button>
-                </div>
-              </div>
-
               <!-- Follow-along status bar: shown while 跟跑 is active -->
               <div v-if="routeFollowing" class="follow-status-bar">
                 <span class="live-status-dot" :class="liveCardTone"></span>
@@ -727,7 +689,7 @@
                 <button v-else-if="poseState?.currentPose" class="text-action" @click="resumeFollowOnPlayer(false)">居中</button>
               </div>
 
-              <div v-if="!(savedRoutePlaying || savedRoutePlaySec > 0.01)" class="saved-util-bar">
+              <div class="saved-util-bar">
                 <button class="saved-overview-btn" @click="fitActiveSavedRouteFloors">
                   ◎ 居中显示完整路线
                 </button>
@@ -1255,7 +1217,7 @@
     <!-- BOTTOM HUD BAR (Hidden in Pure Mini Radar Mode) -->
     <footer v-if="!isPureMiniView" class="zzz-bottom-hud">
       <!-- Bottom-Left: Official Mouse Hints + Compact Floor Drop-Up + View Mode Drop-Up -->
-      <div class="bottom-left-group" @click.stop>
+      <div v-if="!isRoutePlaybackBarActive" class="bottom-left-group" @click.stop>
         <div v-if="!isMobile && !isSidePanelEmbed" class="gesture-hints">
           <div class="gesture-row">
             <svg class="mouse-hint-ico" viewBox="0 0 32 32" aria-hidden="true">
@@ -1461,9 +1423,80 @@
         </div>
       </div>
 
-      <!-- Bottom-Center: Official Floating ZZZ Zoom Slider Bar (No Outer Dock Box) -->
-      <div class="bottom-center-group">
-        <div class="zzz-zoom-bar">
+      <!-- Bottom-Center: Route Playback Bar (when playing/scrubbing) or Official Floating ZZZ Zoom Slider Bar -->
+      <div
+        class="bottom-center-group"
+        :class="{ 'has-route-bar': isRoutePlaybackBarActive }"
+        @click.stop
+      >
+        <div
+          v-if="isRoutePlaybackBarActive"
+          class="zzz-zoom-bar zzz-route-play-bar"
+        >
+          <button
+            class="zoom-btn route-play-btn"
+            :class="{ playing: savedRoutePlaying }"
+            @click="toggleSavedRoutePlay"
+            :aria-label="savedRoutePlaying ? '暂停播放' : '继续播放'"
+            :title="savedRoutePlaying ? '暂停播放' : '继续播放'"
+          >
+            <svg v-if="savedRoutePlaying" viewBox="0 0 20 20" fill="currentColor">
+              <rect x="5" y="4" width="3.6" height="12" rx="1" />
+              <rect x="11.4" y="4" width="3.6" height="12" rx="1" />
+            </svg>
+            <svg v-else viewBox="0 0 20 20" fill="currentColor">
+              <path d="M6.5 4.2 15.8 10l-9.3 5.8V4.2Z" />
+            </svg>
+          </button>
+          <input
+            type="range"
+            class="zoom-range route-play-range"
+            min="0"
+            :max="Math.max(1, savedRouteTotalSec)"
+            :value="savedRoutePlaySec"
+            :style="{
+              '--pct': `${Math.min(100, Math.max(0, (savedRoutePlaySec / Math.max(1, savedRouteTotalSec)) * 100))}%`,
+            }"
+            step="0.05"
+            @input="onSavedRouteScrub"
+            aria-label="路线回放进度"
+          />
+          <span class="route-play-time-pill">
+            {{ formatDurationSec(savedRoutePlaySec) }} / {{ formatDurationSec(savedRouteTotalSec) }}
+          </span>
+          <button
+            class="zoom-btn route-speed-btn"
+            @click="cycleSavedRouteSpeed"
+            title="切换倍速"
+            aria-label="切换倍速"
+          >
+            {{ savedRoutePlaySpeed }}×
+          </button>
+          <button
+            class="zoom-btn"
+            @click="refocusSavedRouteSmartCamera"
+            title="回到智能镜头"
+            aria-label="回到智能镜头"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="10" cy="10" r="4.2" />
+              <path d="M10 2.5v2.4M10 15.1v2.4M2.5 10h2.4M15.1 10h2.4" />
+            </svg>
+          </button>
+          <button
+            class="zoom-btn"
+            @click="resetSavedRoutePlay"
+            title="重置并关闭进度条"
+            aria-label="重置并关闭进度条"
+          >
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4.5 10a5.5 5.5 0 1 0 1.4-3.7L4.5 7.7" />
+              <path d="M4.5 4.2v3.5h3.5" />
+            </svg>
+          </button>
+        </div>
+
+        <div v-else class="zzz-zoom-bar">
           <button
             class="zoom-btn"
             :class="{ muted: cameraZoom <= 0.48 }"
@@ -1500,7 +1533,7 @@
       </div>
 
       <!-- Bottom-Right: Reset View & North Compass -->
-      <div class="bottom-right-group">
+      <div v-if="!isRoutePlaybackBarActive" class="bottom-right-group">
         <button class="zzz-circle-btn" @click="fitView" title="复位全图视角">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3">
             <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" stroke-linecap="round" stroke-linejoin="round" />
@@ -1633,7 +1666,7 @@ const viewOpts = reactive<ViewOptions>({
   showRedRooms: true,
   showLasers: true,
   showGrid: true,
-  showGateLights: true,
+  showGateLights: false,
   showZoneLabels: true,
   xrayMode: false,
   explodedFactor: 0,
@@ -1917,6 +1950,9 @@ const savedRoutePlaySpeed = ref<number>(1);
 const savedRouteTotalSec = ref(0);
 const savedRoutePlaySec = ref(0);
 const savedRoutePlayFloorLabel = ref("完整路线总览");
+const isRoutePlaybackBarActive = computed(() =>
+  Boolean(activeSavedRoute.value && (savedRoutePlaying.value || savedRoutePlaySec.value > 0.01))
+);
 const savedRouteBanner = ref<{ kind: "loot" | "interact" | "stay" | "combat" | "transition" | "end"; tag: string; title: string; sub: string } | null>(null);
 let savedRoutePhases: RoutePlayPhase[] = [];
 let savedRouteRafId: number | null = null;
@@ -2298,7 +2334,8 @@ const activeMarkerPreset = computed<"none" | "clean" | "tactical" | "loot" | "cu
     tacticalFilters.power_switch &&
     tacticalFilters.event_pillar &&
     tacticalFilters.extraction &&
-    !showElevatorPins.value
+    !showElevatorPins.value &&
+    !viewOpts.showGateLights
   ) {
     return "clean";
   }
@@ -2330,7 +2367,7 @@ function applyMarkerPreset(preset: "none" | "clean" | "tactical" | "loot"): void
     updateProjectedPins();
     return;
   }
-  viewOpts.showGateLights = true;
+  viewOpts.showGateLights = preset !== "clean";
   viewOpts.showRedRooms = true;
   viewOpts.showZoneLabels = true;
   if (preset === "clean") {
@@ -3269,7 +3306,7 @@ function ingestLivePoseEvent(rawEvent: unknown): void {
         const needInitialFrame = !hasAutoFramedFollow.value || prevStatus === "transition" || floorChanged;
         if (needInitialFrame) {
           engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
-            halfSpanUnits: isPureMiniView.value ? 26 : 36,
+            halfSpanUnits: isPureMiniView.value ? 48 : 72,
             northUp: !hasAutoFramedFollow.value,
             keepZoom: hasAutoFramedFollow.value,
           });
@@ -3306,7 +3343,7 @@ function resumeFollowOnPlayer(resetZoom = false): void {
     selectFloor(p.floor, false);
   }
   engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
-    halfSpanUnits: isPureMiniView.value ? 26 : 36,
+    halfSpanUnits: isPureMiniView.value ? 48 : 72,
     northUp: true,
     keepZoom: !resetZoom && hasAutoFramedFollow.value,
   });
@@ -3324,7 +3361,7 @@ function setPureMode(enabled: boolean): void {
     const p = poseState.value?.currentPose ?? poseState.value?.lastReliablePose;
     if (p) {
       engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
-        halfSpanUnits: 26,
+        halfSpanUnits: 48,
         northUp: true,
         keepZoom: true,
       });
@@ -3795,7 +3832,7 @@ function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
   if (followCam && !engine?.isUserInteracting()) {
     if (floorChanged) {
       engine?.frameFollowCamera(floor, sublayerId, { x, y, z }, {
-        halfSpanUnits: 44,
+        halfSpanUnits: 74,
         northUp: false,
         keepZoom: true,
       });
@@ -3817,20 +3854,22 @@ function toggleSavedRoutePlay(): void {
   if (savedRoutePlaySec.value >= savedRouteTotalSec.value - 0.05) {
     savedRoutePlaySec.value = 0;
   }
+  routeOpen.value = false;
   savedRoutePlaying.value = true;
   savedRouteLastTickTs = performance.now();
   applySavedRoutePlaybackSec(savedRoutePlaySec.value, false);
 
   const firstPh = savedRoutePhases.find((p) => savedRoutePlaySec.value <= p.endSec) ?? savedRoutePhases[0];
   if (firstPh) {
-    if (activeFloor.value !== 0 && activeFloor.value !== firstPh.floor) {
+    if (activeFloor.value !== firstPh.floor) {
+      engine?.setOverviewFloorFilter(null, false);
       selectFloor(firstPh.floor, false);
     }
     engine?.frameFollowCamera(
       firstPh.floor,
       firstPh.sublayerId,
       { x: firstPh.x0, y: firstPh.y0, z: firstPh.z0 },
-      { halfSpanUnits: 44, northUp: false, keepZoom: false }
+      { halfSpanUnits: 74, northUp: false, keepZoom: false }
     );
   }
 
@@ -3860,6 +3899,28 @@ function cycleSavedRouteSpeed(): void {
   const speeds = [0.5, 1, 2, 4];
   const idx = speeds.indexOf(savedRoutePlaySpeed.value);
   savedRoutePlaySpeed.value = speeds[(idx + 1) % speeds.length];
+}
+
+function refocusSavedRouteSmartCamera(): void {
+  if (!activeSavedRoute.value || savedRoutePhases.length === 0) return;
+  const clamped = Math.max(0, Math.min(savedRouteTotalSec.value, savedRoutePlaySec.value));
+  const ph = savedRoutePhases.find((p) => clamped <= p.endSec) ?? savedRoutePhases[savedRoutePhases.length - 1];
+  const dur = Math.max(0.001, ph.endSec - ph.startSec);
+  const f = Math.max(0, Math.min(1, (clamped - ph.startSec) / dur));
+  const x = ph.x0 + (ph.x1 - ph.x0) * f;
+  const y = ph.y0 + (ph.y1 - ph.y0) * f;
+  const z = ph.z0 + (ph.z1 - ph.z0) * f;
+  if (activeFloor.value !== ph.floor) {
+    engine?.setOverviewFloorFilter(null, false);
+    selectFloor(ph.floor, false);
+  }
+  cameraMode.value = "diorama";
+  engine?.frameFollowCamera(ph.floor, ph.sublayerId, { x, y, z }, {
+    mode: "diorama",
+    halfSpanUnits: 74,
+    northUp: false,
+    keepZoom: false,
+  });
 }
 
 function toggleSavedStopLabels(): void {
@@ -4009,13 +4070,13 @@ async function toggleSavedRouteFollow(): Promise<void> {
   selectFloor(targetFloor, false);
   if (curPose) {
     engine?.frameFollowCamera(curPose.floor, curPose.sublayerId, { x: curPose.x, y: curPose.y, z: curPose.z }, {
-      halfSpanUnits: 36,
+      halfSpanUnits: 72,
       northUp: false,
       keepZoom: false,
     });
   } else if (startPt) {
     engine?.frameFollowCamera(startPt.floor, startPt.sublayerId, { x: startPt.x, y: startPt.y, z: startPt.z }, {
-      halfSpanUnits: 40,
+      halfSpanUnits: 72,
       northUp: false,
       keepZoom: false,
     });
@@ -4366,7 +4427,7 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
   if (shouldFollow && !engine?.isUserInteracting()) {
     if (floorChanged) {
       engine?.frameFollowCamera(floor, sublayerId, { x, y, z }, {
-        halfSpanUnits: 44,
+        halfSpanUnits: 74,
         northUp: false,
         keepZoom: true,
       });
@@ -7799,6 +7860,52 @@ onBeforeUnmount(() => {
     0 0 0 2px #d8df00,
     0 2px 8px rgba(0, 0, 0, 0.5);
 }
+.zzz-route-play-bar {
+  gap: 8px;
+}
+.route-play-btn.playing {
+  border-color: #d8df00;
+  color: #e8ee00;
+}
+.route-play-range {
+  width: 210px;
+  background: linear-gradient(
+    90deg,
+    #b6df10 0%,
+    #f2e916 var(--pct, 0%),
+    #2e3036 var(--pct, 0%),
+    #2a2c31 100%
+  );
+}
+.route-play-time-pill {
+  height: 28px;
+  padding: 0 10px;
+  border-radius: 999px;
+  border: 2.2px solid #4c4e54;
+  background:
+    repeating-linear-gradient(-45deg, rgba(255, 255, 255, 0.03) 0 2px, transparent 2px 5px),
+    #0d0e10;
+  color: #eef1f6;
+  font-size: 11.5px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  box-shadow:
+    0 0 0 1.4px #08080a,
+    0 3px 8px rgba(0, 0, 0, 0.28),
+    inset 0 0 0 1.4px #070709;
+}
+.route-speed-btn {
+  width: auto;
+  min-width: 34px;
+  padding: 0 8px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 800;
+  color: #e8ee00;
+}
 
 .bottom-right-group {
   display: flex;
@@ -7905,8 +8012,11 @@ onBeforeUnmount(() => {
 
 /* === UNIFIED RESPONSIVE SAFEGUARDS (Keep identical compact UI sizes across all window sizes) === */
 @media (max-width: 960px) {
-  .bottom-center-group {
+  .bottom-center-group:not(.has-route-bar) {
     display: none;
+  }
+  .bottom-center-group.has-route-bar .route-play-range {
+    width: 130px;
   }
 }
 
