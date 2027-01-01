@@ -9,7 +9,7 @@
   "createdAt": "2026-12-31T15:17:55Z",
   "stats": {
     "rawPoints": 1647,
-    "settledPoints": 376,
+    "settledPoints": 627,
     "durationSec": 1309.9,
     "floors": [
       1,
@@ -33,37 +33,55 @@
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 13.974,
+        "x": 16.132,
         "y": 28.5,
-        "z": 96.541,
-        "tMs": 210800
+        "z": 96.671,
+        "tMs": 209465
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 7.123,
+        "x": 11.439,
         "y": 28.5,
-        "z": 96.01,
-        "tMs": 212667
+        "z": 96.269,
+        "tMs": 209997
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 2.006,
+        "x": 6.747,
         "y": 28.5,
-        "z": 95.185,
-        "tMs": 213200
+        "z": 95.867,
+        "tMs": 210529
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": -3.11,
+        "x": 2.055,
         "y": 28.5,
-        "z": 94.36,
-        "tMs": 213734
+        "z": 95.464,
+        "tMs": 211061
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": -2.638,
+        "y": 28.5,
+        "z": 95.062,
+        "tMs": 211593
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": -7.33,
+        "y": 28.5,
+        "z": 94.66,
+        "tMs": 212125
       },
       {
         "floor": 1,
@@ -72,25 +90,34 @@
         "x": -8.227,
         "y": 28.5,
         "z": 93.535,
-        "tMs": 214267
+        "tMs": 212288
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": -12.909,
+        "x": -11.738,
         "y": 28.5,
-        "z": 88.954,
-        "tMs": 214889
+        "z": 90.099,
+        "tMs": 212843
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": -17.591,
+        "x": -15.249,
         "y": 28.5,
-        "z": 84.373,
-        "tMs": 215511
+        "z": 86.663,
+        "tMs": 213398
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": -18.761,
+        "y": 28.5,
+        "z": 83.228,
+        "tMs": 213953
       },
       {
         "floor": 1,
@@ -99,7 +126,16 @@
         "x": -22.272,
         "y": 28.5,
         "z": 79.792,
-        "tMs": 216133
+        "tMs": 214508
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": -26.83,
+        "y": 28.5,
+        "z": 75.16,
+        "tMs": 215242
       },
       {
         "floor": 1,
@@ -108,79 +144,97 @@
         "x": -26.841,
         "y": 28.5,
         "z": 71.801,
-        "tMs": 216400
+        "tMs": 215621
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": -27.166,
+        "x": -26.94,
         "y": 28.5,
-        "z": 65.699,
-        "tMs": 216844
+        "z": 66.837,
+        "tMs": 216182
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": -27.49,
+        "x": -27.039,
         "y": 28.5,
-        "z": 59.598,
-        "tMs": 217289
+        "z": 61.873,
+        "tMs": 216743
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-032",
-        "x": -27.814,
-        "y": 29.743,
-        "z": 53.497,
-        "tMs": 217733
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": -27.138,
+        "y": 28.5,
+        "z": 56.909,
+        "tMs": 217304
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-010",
-        "x": -27.626,
+        "x": -27.237,
         "y": 30.1,
-        "z": 46.402,
+        "z": 51.945,
+        "tMs": 217865
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-010",
+        "x": -27.335,
+        "y": 30.1,
+        "z": 46.98,
         "tMs": 218426
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-010",
-        "x": -27.438,
+        "x": -27.434,
         "y": 30.1,
-        "z": 39.307,
-        "tMs": 219120
+        "z": 42.016,
+        "tMs": 218986
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-010",
-        "x": -27.25,
+        "x": -27.533,
         "y": 30.1,
-        "z": 32.212,
-        "tMs": 219813
+        "z": 37.052,
+        "tMs": 219547
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-010",
-        "x": -27.062,
+        "x": -27.632,
         "y": 30.1,
-        "z": 25.117,
-        "tMs": 220507
+        "z": 32.088,
+        "tMs": 220108
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-010",
-        "x": -26.874,
+        "x": -27.731,
         "y": 30.1,
-        "z": 18.022,
-        "tMs": 221200
+        "z": 27.124,
+        "tMs": 220669
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-010",
+        "x": -27.83,
+        "y": 30.1,
+        "z": 22.16,
+        "tMs": 221230
       },
       {
         "floor": 1,
@@ -206,37 +260,55 @@
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -26.374,
+        "x": -25.51,
         "y": 46.7,
-        "z": 20.522,
-        "tMs": 228133
+        "z": 23.17,
+        "tMs": 227958
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -22.716,
+        "x": -25.01,
         "y": 46.7,
-        "z": 26.101,
-        "tMs": 229200
+        "z": 23.67,
+        "tMs": 228233
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -18.615,
+        "x": -21.635,
         "y": 46.7,
-        "z": 29.862,
-        "tMs": 229733
+        "z": 27.045,
+        "tMs": 230088
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -14.514,
+        "x": -18.26,
         "y": 46.7,
-        "z": 33.623,
-        "tMs": 230267
+        "z": 30.42,
+        "tMs": 231943
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-003",
+        "x": -14.885,
+        "y": 46.7,
+        "z": 33.795,
+        "tMs": 233798
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-003",
+        "x": -11.51,
+        "y": 46.7,
+        "z": 37.17,
+        "tMs": 235654
       },
       {
         "floor": 1,
@@ -245,25 +317,34 @@
         "x": -10.413,
         "y": 46.7,
         "z": 37.384,
-        "tMs": 230800
+        "tMs": 236088
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-005",
+        "x": -5.082,
+        "y": 45.88,
+        "z": 37.549,
+        "tMs": 238161
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-004",
-        "x": -3.305,
+        "x": 0.248,
         "y": 45.5,
-        "z": 37.604,
-        "tMs": 234089
+        "z": 37.713,
+        "tMs": 240234
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-004",
-        "x": 3.802,
+        "x": 5.579,
         "y": 45.5,
-        "z": 37.823,
-        "tMs": 237378
+        "z": 37.878,
+        "tMs": 242308
       },
       {
         "floor": 1,
@@ -272,33 +353,87 @@
         "x": 10.91,
         "y": 45.5,
         "z": 38.043,
-        "tMs": 240667
+        "tMs": 244381
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-004",
-        "x": 7.916,
+        "x": 8.937,
         "y": 45.5,
-        "z": 32.971,
-        "tMs": 245867
+        "z": 34.919,
+        "tMs": 245817
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-004",
+        "x": 6.963,
+        "y": 45.5,
+        "z": 31.794,
+        "tMs": 247254
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "slope-1f-hub-upper-walk-008",
-        "x": 4.922,
+        "x": 4.99,
         "y": 41.74,
-        "z": 27.898,
-        "tMs": 251067
+        "z": 28.67,
+        "tMs": 248690
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "slope-1f-hub-upper-walk-008",
-        "x": -3.374,
+        "x": 4.99,
         "y": 41.74,
-        "z": 27.022,
+        "z": 28.17,
+        "tMs": 248884
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "x": 4.49,
+        "y": 41.74,
+        "z": 28.67,
+        "tMs": 249159
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-009",
+        "x": 3.99,
+        "y": 43.61,
+        "z": 29.17,
+        "tMs": 249434
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "x": -0.51,
+        "y": 41.74,
+        "z": 29.17,
+        "tMs": 251183
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "x": -1.01,
+        "y": 41.74,
+        "z": 28.67,
+        "tMs": 251458
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "x": -1.51,
+        "y": 41.74,
+        "z": 28.17,
         "tMs": 251733
       }
     ],
@@ -316,19 +451,46 @@
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": -1.927,
+        "x": 1.44,
         "y": 39.9,
-        "z": 24.739,
-        "tMs": 252133
+        "z": 24.96,
+        "tMs": 252471
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 2.63,
+        "x": 1.94,
         "y": 39.9,
-        "z": 21.169,
-        "tMs": 252933
+        "z": 24.46,
+        "tMs": 252552
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 2.44,
+        "y": 39.9,
+        "z": 23.96,
+        "tMs": 252634
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 2.94,
+        "y": 39.9,
+        "z": 23.46,
+        "tMs": 252715
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 3.94,
+        "y": 39.9,
+        "z": 22.46,
+        "tMs": 252879
       },
       {
         "floor": 1,
@@ -337,16 +499,25 @@
         "x": 4.482,
         "y": 39.9,
         "z": 14.833,
-        "tMs": 253200
+        "tMs": 253760
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 4.059,
+        "x": 4.2,
         "y": 39.9,
-        "z": 8.45,
-        "tMs": 254134
+        "z": 10.577,
+        "tMs": 254252
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 3.917,
+        "y": 39.9,
+        "z": 6.322,
+        "tMs": 254744
       },
       {
         "floor": 1,
@@ -355,7 +526,7 @@
         "x": 3.635,
         "y": 39.9,
         "z": 2.066,
-        "tMs": 255067
+        "tMs": 255236
       },
       {
         "floor": 1,
@@ -364,25 +535,25 @@
         "x": 0.3,
         "y": 39.9,
         "z": -2.453,
-        "tMs": 255333
+        "tMs": 255883
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": -6.751,
+        "x": -3.63,
         "y": 39.9,
-        "z": -0.147,
-        "tMs": 256400
+        "z": 0.254,
+        "tMs": 256434
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": -10.102,
+        "x": -7.56,
         "y": 39.9,
-        "z": 2.831,
-        "tMs": 256933
+        "z": 2.96,
+        "tMs": 256984
       },
       {
         "floor": 1,
@@ -408,28 +579,37 @@
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -11.473,
+        "x": -11.349,
         "y": 13.6,
-        "z": 13.443,
-        "tMs": 264933
+        "z": 13.992,
+        "tMs": 265150
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -16.366,
+        "x": -13.467,
         "y": 13.6,
-        "z": 8.47,
-        "tMs": 265467
+        "z": 10.115,
+        "tMs": 265767
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -18.095,
+        "x": -15.586,
         "y": 13.6,
-        "z": 3.476,
-        "tMs": 265734
+        "z": 6.237,
+        "tMs": 266384
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -17.704,
+        "y": 13.6,
+        "z": 2.36,
+        "tMs": 267000
       },
       {
         "floor": 2,
@@ -438,25 +618,34 @@
         "x": -19.823,
         "y": 13.6,
         "z": -1.518,
-        "tMs": 266000
+        "tMs": 267617
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -19.991,
+        "x": -19.949,
         "y": 13.6,
-        "z": -7.545,
-        "tMs": 266711
+        "z": -6.038,
+        "tMs": 268249
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -20.16,
+        "x": -20.075,
         "y": 13.6,
-        "z": -13.572,
-        "tMs": 267422
+        "z": -10.559,
+        "tMs": 268880
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -20.202,
+        "y": 13.6,
+        "z": -15.079,
+        "tMs": 269511
       },
       {
         "floor": 2,
@@ -465,52 +654,97 @@
         "x": -20.328,
         "y": 13.6,
         "z": -19.599,
-        "tMs": 268133
+        "tMs": 270143
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -17.824,
+        "x": -19.34,
         "y": 13.6,
-        "z": -28.987,
-        "tMs": 268667
+        "z": -25.52,
+        "tMs": 270981
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -13.424,
+        "x": -18.84,
         "y": 13.6,
-        "z": -33.683,
-        "tMs": 269467
+        "z": -26.02,
+        "tMs": 271079
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -11.575,
+        "x": -18.34,
         "y": 13.6,
-        "z": -42.304,
-        "tMs": 269733
+        "z": -26.52,
+        "tMs": 271178
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -11.053,
+        "x": -17.84,
         "y": 13.6,
-        "z": -48.646,
-        "tMs": 272044
+        "z": -27.02,
+        "tMs": 271277
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -10.532,
+        "x": -14.34,
         "y": 13.6,
-        "z": -54.987,
-        "tMs": 274356
+        "z": -30.52,
+        "tMs": 271968
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -10.84,
+        "y": 13.6,
+        "z": -34.02,
+        "tMs": 272659
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -10.674,
+        "y": 13.6,
+        "z": -39.482,
+        "tMs": 273422
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -10.508,
+        "y": 13.6,
+        "z": -44.944,
+        "tMs": 274184
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -10.343,
+        "y": 13.6,
+        "z": -50.405,
+        "tMs": 274947
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -10.177,
+        "y": 13.6,
+        "z": -55.867,
+        "tMs": 275710
       },
       {
         "floor": 2,
@@ -519,7 +753,7 @@
         "x": -10.011,
         "y": 13.6,
         "z": -61.329,
-        "tMs": 276667
+        "tMs": 276473
       },
       {
         "floor": 2,
@@ -528,7 +762,7 @@
         "x": -7.333,
         "y": 13.6,
         "z": -65.9,
-        "tMs": 277200
+        "tMs": 277213
       },
       {
         "floor": 2,
@@ -537,34 +771,34 @@
         "x": -4.655,
         "y": 13.6,
         "z": -70.47,
-        "tMs": 277733
+        "tMs": 277952
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -0.432,
+        "x": 0.16,
         "y": 13.6,
-        "z": -73.82,
-        "tMs": 278400
+        "z": -72.52,
+        "tMs": 278683
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": 3.791,
+        "x": 3.91,
         "y": 13.6,
-        "z": -77.17,
-        "tMs": 279067
+        "z": -75.77,
+        "tMs": 279375
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": 8.328,
+        "x": 7.66,
         "y": 13.6,
-        "z": -79.657,
-        "tMs": 279867
+        "z": -79.02,
+        "tMs": 280068
       },
       {
         "floor": 2,
@@ -590,19 +824,37 @@
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 21.348,
+        "x": 21.66,
         "y": 35.1,
-        "z": -93.702,
-        "tMs": 287333
+        "z": -91.7,
+        "tMs": 289375
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 16.176,
+        "x": 19.25,
         "y": 35.1,
-        "z": -99.563,
-        "tMs": 288133
+        "z": -95.19,
+        "tMs": 291817
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 16.84,
+        "y": 35.1,
+        "z": -98.68,
+        "tMs": 294259
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 14.43,
+        "y": 35.1,
+        "z": -102.17,
+        "tMs": 296701
       },
       {
         "floor": 2,
@@ -611,16 +863,16 @@
         "x": 15.031,
         "y": 35.1,
         "z": -108.941,
-        "tMs": 289200
+        "tMs": 300615
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 16.878,
+        "x": 15.43,
         "y": 35.1,
-        "z": -114.527,
-        "tMs": 294800
+        "z": -116.67,
+        "tMs": 305071
       },
       {
         "floor": 2,
@@ -629,7 +881,43 @@
         "x": 18.724,
         "y": 35.1,
         "z": -120.113,
-        "tMs": 300400
+        "tMs": 307815
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 23.43,
+        "y": 35.1,
+        "z": -115.67,
+        "tMs": 311541
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 23.93,
+        "y": 35.1,
+        "z": -115.17,
+        "tMs": 311948
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 23.93,
+        "y": 35.1,
+        "z": -114.67,
+        "tMs": 312236
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 23.93,
+        "y": 35.1,
+        "z": -114.17,
+        "tMs": 312524
       },
       {
         "floor": 2,
@@ -638,7 +926,16 @@
         "x": 24.147,
         "y": 35.1,
         "z": -113.424,
-        "tMs": 311600
+        "tMs": 312971
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 24.93,
+        "y": 35.1,
+        "z": -112.67,
+        "tMs": 313597
       },
       {
         "floor": 2,
@@ -647,16 +944,25 @@
         "x": 25.35,
         "y": 35.1,
         "z": -107.828,
-        "tMs": 323333
+        "tMs": 316395
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 25.822,
+        "x": 25.145,
         "y": 35.1,
-        "z": -116.374,
-        "tMs": 334800
+        "z": -111.941,
+        "tMs": 318766
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 24.94,
+        "y": 35.1,
+        "z": -116.053,
+        "tMs": 321137
       },
       {
         "floor": 2,
@@ -665,7 +971,7 @@
         "x": 24.735,
         "y": 35.1,
         "z": -120.166,
-        "tMs": 335067
+        "tMs": 323508
       },
       {
         "floor": 2,
@@ -674,16 +980,25 @@
         "x": 20.836,
         "y": 35.1,
         "z": -120.073,
-        "tMs": 339600
+        "tMs": 325754
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 15.734,
+        "x": 17.383,
         "y": 35.1,
-        "z": -114.086,
-        "tMs": 344133
+        "z": -116.371,
+        "tMs": 328668
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-043",
+        "x": 13.93,
+        "y": 35.1,
+        "z": -112.67,
+        "tMs": 331583
       },
       {
         "floor": 2,
@@ -692,34 +1007,34 @@
         "x": 14.08,
         "y": 35.1,
         "z": -106.146,
-        "tMs": 344933
+        "tMs": 335340
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 15.795,
+        "x": 15.43,
         "y": 35.1,
-        "z": -100.722,
-        "tMs": 345467
+        "z": -99.17,
+        "tMs": 339431
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 19.772,
+        "x": 18.31,
         "y": 35.1,
-        "z": -95.98,
-        "tMs": 346000
+        "z": -95.517,
+        "tMs": 342110
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-043",
-        "x": 24.988,
+        "x": 21.19,
         "y": 35.1,
-        "z": -88.408,
-        "tMs": 347067
+        "z": -91.863,
+        "tMs": 344788
       },
       {
         "floor": 2,
@@ -745,28 +1060,37 @@
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": 5.461,
+        "x": 6.16,
         "y": 13.6,
-        "z": -78.505,
-        "tMs": 355067
+        "z": -78.52,
+        "tMs": 356169
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -0.391,
+        "x": 2.993,
         "y": 13.6,
-        "z": -73.413,
-        "tMs": 356133
+        "z": -75.853,
+        "tMs": 357458
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -5.393,
+        "x": -0.173,
         "y": 13.6,
-        "z": -70.305,
-        "tMs": 356667
+        "z": -73.187,
+        "tMs": 358747
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -3.34,
+        "y": 13.6,
+        "z": -70.52,
+        "tMs": 360035
       },
       {
         "floor": 2,
@@ -775,142 +1099,178 @@
         "x": -8.643,
         "y": 13.6,
         "z": -71.231,
-        "tMs": 356933
+        "tMs": 361701
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.39,
+        "x": -8.864,
         "y": 13.6,
-        "z": -80.066,
-        "tMs": 357467
+        "z": -76.483,
+        "tMs": 363337
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.333,
+        "x": -9.085,
         "y": 13.6,
-        "z": -86.152,
-        "tMs": 358734
+        "z": -81.735,
+        "tMs": 364973
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.275,
+        "x": -9.306,
         "y": 13.6,
-        "z": -92.237,
-        "tMs": 360000
+        "z": -86.987,
+        "tMs": 366610
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.217,
+        "x": -9.527,
         "y": 13.6,
-        "z": -98.322,
-        "tMs": 361267
+        "z": -92.239,
+        "tMs": 368246
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.159,
+        "x": -9.747,
         "y": 13.6,
-        "z": -104.408,
-        "tMs": 362533
+        "z": -97.491,
+        "tMs": 369882
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.347,
+        "x": -9.968,
         "y": 13.6,
-        "z": -111.13,
-        "tMs": 363066
+        "z": -102.743,
+        "tMs": 371518
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.535,
+        "x": -10.189,
         "y": 13.6,
-        "z": -117.853,
-        "tMs": 363600
+        "z": -107.995,
+        "tMs": 373155
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.723,
+        "x": -10.41,
         "y": 13.6,
-        "z": -124.576,
-        "tMs": 364133
+        "z": -113.247,
+        "tMs": 374791
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -10.91,
+        "x": -10.631,
         "y": 13.6,
-        "z": -131.299,
-        "tMs": 364667
+        "z": -118.499,
+        "tMs": 376427
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -11.098,
+        "x": -10.852,
         "y": 13.6,
-        "z": -138.021,
-        "tMs": 365200
+        "z": -123.752,
+        "tMs": 378063
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -11.369,
+        "x": -11.073,
         "y": 13.6,
-        "z": -144.43,
-        "tMs": 367173
+        "z": -129.004,
+        "tMs": 379700
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -11.64,
+        "x": -11.294,
         "y": 13.6,
-        "z": -150.838,
-        "tMs": 369147
+        "z": -134.256,
+        "tMs": 381336
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -11.911,
+        "x": -11.515,
         "y": 13.6,
-        "z": -157.246,
-        "tMs": 371120
+        "z": -139.508,
+        "tMs": 382972
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -12.182,
+        "x": -11.736,
         "y": 13.6,
-        "z": -163.654,
-        "tMs": 373094
+        "z": -144.76,
+        "tMs": 384608
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -12.453,
+        "x": -11.956,
         "y": 13.6,
-        "z": -170.062,
-        "tMs": 375067
+        "z": -150.012,
+        "tMs": 386245
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.177,
+        "y": 13.6,
+        "z": -155.264,
+        "tMs": 387881
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.398,
+        "y": 13.6,
+        "z": -160.516,
+        "tMs": 389517
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.619,
+        "y": 13.6,
+        "z": -165.768,
+        "tMs": 391153
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.84,
+        "y": 13.6,
+        "z": -171.02,
+        "tMs": 392790
       },
       {
         "floor": 2,
@@ -919,16 +1279,16 @@
         "x": -13.847,
         "y": 13.6,
         "z": -174.892,
-        "tMs": 376800
+        "tMs": 394035
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -15.242,
+        "x": -18.84,
         "y": 13.6,
-        "z": -179.722,
-        "tMs": 378533
+        "z": -180.02,
+        "tMs": 396263
       },
       {
         "floor": 2,
@@ -937,34 +1297,52 @@
         "x": -18.677,
         "y": 13.6,
         "z": -183.812,
-        "tMs": 379333
+        "tMs": 397444
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -16.908,
+        "x": -17.41,
         "y": 13.6,
-        "z": -190.818,
-        "tMs": 380133
+        "z": -188.754,
+        "tMs": 399032
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -15.14,
+        "x": -16.142,
         "y": 13.6,
-        "z": -197.825,
-        "tMs": 380933
+        "z": -193.695,
+        "tMs": 400620
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -13.371,
+        "x": -14.875,
         "y": 13.6,
-        "z": -204.831,
-        "tMs": 381733
+        "z": -198.637,
+        "tMs": 402208
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -13.607,
+        "y": 13.6,
+        "z": -203.578,
+        "tMs": 403796
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.34,
+        "y": 13.6,
+        "z": -208.52,
+        "tMs": 405384
       },
       {
         "floor": 2,
@@ -973,16 +1351,25 @@
         "x": -13.032,
         "y": 13.6,
         "z": -212.101,
-        "tMs": 382000
+        "tMs": 406519
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -17.946,
+        "x": -17.637,
         "y": 13.6,
-        "z": -214.508,
-        "tMs": 382533
+        "z": -212.778,
+        "tMs": 407968
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -22.241,
+        "y": 13.6,
+        "z": -213.455,
+        "tMs": 409417
       },
       {
         "floor": 2,
@@ -991,16 +1378,25 @@
         "x": -26.846,
         "y": 13.6,
         "z": -214.132,
-        "tMs": 383600
+        "tMs": 410866
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -33.535,
+        "x": -31.84,
         "y": 13.6,
-        "z": -207.863,
-        "tMs": 384400
+        "z": -209.52,
+        "tMs": 412982
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -33.494,
+        "y": 13.6,
+        "z": -205.095,
+        "tMs": 414452
       },
       {
         "floor": 2,
@@ -1009,61 +1405,70 @@
         "x": -35.148,
         "y": 13.6,
         "z": -200.671,
-        "tMs": 390667
+        "tMs": 415922
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.761,
+        "x": -35.247,
         "y": 13.6,
-        "z": -193.478,
-        "tMs": 396933
+        "z": -195.935,
+        "tMs": 417397
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.004,
+        "x": -35.346,
         "y": 13.6,
-        "z": -194.172,
-        "tMs": 410666
+        "z": -191.199,
+        "tMs": 418871
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.278,
+        "x": -35.445,
         "y": 13.6,
-        "z": -188.804,
-        "tMs": 417533
+        "z": -186.463,
+        "tMs": 420346
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.553,
+        "x": -35.543,
         "y": 13.6,
-        "z": -183.436,
-        "tMs": 424400
+        "z": -181.728,
+        "tMs": 421820
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.365,
+        "x": -35.642,
         "y": 13.6,
-        "z": -177.97,
-        "tMs": 425067
+        "z": -176.992,
+        "tMs": 423295
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -36.178,
+        "x": -35.741,
         "y": 13.6,
-        "z": -172.505,
-        "tMs": 425733
+        "z": -172.256,
+        "tMs": 424769
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -35.84,
+        "y": 13.6,
+        "z": -167.52,
+        "tMs": 426243
       },
       {
         "floor": 2,
@@ -1089,37 +1494,46 @@
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -37.209,
+        "x": -37.627,
         "y": 40.6,
-        "z": -172.551,
-        "tMs": 433467
+        "z": -171.474,
+        "tMs": 440800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -36.918,
+        "x": -37.754,
         "y": 40.6,
-        "z": -179.122,
-        "tMs": 434133
+        "z": -176.967,
+        "tMs": 448800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -36.628,
+        "x": -37.881,
         "y": 40.6,
-        "z": -185.694,
-        "tMs": 434800
+        "z": -182.46,
+        "tMs": 456800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -37.445,
+        "x": -38.008,
         "y": 40.6,
-        "z": -192.317,
-        "tMs": 458067
+        "z": -187.954,
+        "tMs": 464800
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": -38.135,
+        "y": 40.6,
+        "z": -193.447,
+        "tMs": 472800
       },
       {
         "floor": 2,
@@ -1128,43 +1542,52 @@
         "x": -38.262,
         "y": 40.6,
         "z": -198.941,
-        "tMs": 481333
+        "tMs": 480800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -38.109,
+        "x": -38.135,
         "y": 40.6,
-        "z": -192.349,
-        "tMs": 490826
+        "z": -193.447,
+        "tMs": 488800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -37.957,
+        "x": -38.008,
         "y": 40.6,
-        "z": -185.757,
-        "tMs": 500320
+        "z": -187.954,
+        "tMs": 496800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -37.805,
+        "x": -37.881,
         "y": 40.6,
-        "z": -179.164,
-        "tMs": 509813
+        "z": -182.46,
+        "tMs": 504800
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": -37.652,
+        "x": -37.754,
         "y": 40.6,
-        "z": -172.572,
-        "tMs": 519307
+        "z": -176.967,
+        "tMs": 512800
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": -37.627,
+        "y": 40.6,
+        "z": -171.474,
+        "tMs": 520800
       },
       {
         "floor": 2,
@@ -1190,64 +1613,91 @@
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -35.818,
+        "x": -35.84,
         "y": 13.6,
-        "z": -173.021,
-        "tMs": 535834
+        "z": -167.52,
+        "tMs": 535533
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -35.646,
+        "x": -35.507,
         "y": 13.6,
-        "z": -179.002,
-        "tMs": 536200
+        "z": -172.52,
+        "tMs": 536187
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -35.473,
+        "x": -35.173,
         "y": 13.6,
-        "z": -184.982,
-        "tMs": 536567
+        "z": -177.52,
+        "tMs": 536840
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -35.301,
+        "x": -34.84,
         "y": 13.6,
-        "z": -190.963,
-        "tMs": 536933
+        "z": -182.52,
+        "tMs": 537494
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -34.324,
+        "x": -34.507,
         "y": 13.6,
-        "z": -196.698,
-        "tMs": 537400
+        "z": -187.52,
+        "tMs": 538148
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -33.348,
+        "x": -34.173,
         "y": 13.6,
-        "z": -202.433,
-        "tMs": 537867
+        "z": -192.52,
+        "tMs": 538802
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -32.371,
+        "x": -33.84,
         "y": 13.6,
-        "z": -208.168,
-        "tMs": 538333
+        "z": -197.52,
+        "tMs": 539456
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -33.507,
+        "y": 13.6,
+        "z": -202.52,
+        "tMs": 540110
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -33.173,
+        "y": 13.6,
+        "z": -207.52,
+        "tMs": 540764
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -32.84,
+        "y": 13.6,
+        "z": -212.52,
+        "tMs": 541418
       },
       {
         "floor": 2,
@@ -1256,34 +1706,79 @@
         "x": -31.394,
         "y": 13.6,
         "z": -213.903,
-        "tMs": 538800
+        "tMs": 541679
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -26.658,
+        "x": -27.13,
         "y": 13.6,
-        "z": -216.062,
-        "tMs": 539333
+        "z": -215.682,
+        "tMs": 542282
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -21.922,
+        "x": -22.867,
         "y": 13.6,
-        "z": -218.22,
-        "tMs": 539867
+        "z": -217.462,
+        "tMs": 542885
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-046",
-        "x": -17.185,
+        "x": -18.604,
         "y": 13.6,
-        "z": -220.379,
-        "tMs": 540400
+        "z": -219.241,
+        "tMs": 543488
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -14.34,
+        "y": 13.6,
+        "z": -221.02,
+        "tMs": 544091
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -13.84,
+        "y": 13.6,
+        "z": -221.52,
+        "tMs": 544183
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -13.34,
+        "y": 13.6,
+        "z": -222.02,
+        "tMs": 544275
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.84,
+        "y": 13.6,
+        "z": -222.52,
+        "tMs": 544367
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-046",
+        "x": -12.34,
+        "y": 13.6,
+        "z": -223.02,
+        "tMs": 544460
       },
       {
         "floor": 2,
@@ -1292,7 +1787,7 @@
         "x": -12.149,
         "y": 13.6,
         "z": -226.66,
-        "tMs": 540933
+        "tMs": 544935
       },
       {
         "floor": 2,
@@ -1301,7 +1796,7 @@
         "x": -12.02,
         "y": 13.6,
         "z": -231.846,
-        "tMs": 541600
+        "tMs": 545612
       },
       {
         "floor": 2,
@@ -1310,16 +1805,16 @@
         "x": -11.891,
         "y": 13.6,
         "z": -237.032,
-        "tMs": 542267
+        "tMs": 546289
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-052",
-        "x": -20.422,
+        "x": -16.84,
         "y": 13.1,
-        "z": -237.855,
-        "tMs": 546800
+        "z": -237.02,
+        "tMs": 546935
       },
       {
         "floor": 2,
@@ -1345,15 +1840,6 @@
         "floor": 2,
         "sublayerId": "2f-vip",
         "surfaceId": "surf-2f-vip-walk-041",
-        "x": -8.874,
-        "y": 64.1,
-        "z": 27.314,
-        "tMs": 549733
-      },
-      {
-        "floor": 2,
-        "sublayerId": "2f-vip",
-        "surfaceId": "surf-2f-vip-walk-041",
         "x": -6.469,
         "y": 64.1,
         "z": 32.776,
@@ -1374,55 +1860,55 @@
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 123.324,
+        "x": 124.197,
         "y": 40.6,
-        "z": -45.501,
-        "tMs": 584578
+        "z": -45.963,
+        "tMs": 591562
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 122.522,
+        "x": 124.268,
         "y": 40.6,
-        "z": -50.523,
-        "tMs": 585822
+        "z": -51.449,
+        "tMs": 599791
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 121.72,
+        "x": 124.339,
         "y": 40.6,
-        "z": -55.546,
-        "tMs": 587067
+        "z": -56.934,
+        "tMs": 608020
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 121.768,
+        "x": 124.409,
         "y": 40.6,
-        "z": -63.922,
-        "tMs": 588133
+        "z": -62.42,
+        "tMs": 616250
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 123.591,
+        "x": 124.48,
         "y": 40.6,
-        "z": -68.428,
-        "tMs": 590267
+        "z": -67.905,
+        "tMs": 624479
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 124.106,
+        "x": 124.551,
         "y": 40.6,
-        "z": -73.652,
-        "tMs": 591867
+        "z": -73.391,
+        "tMs": 632708
       },
       {
         "floor": 2,
@@ -1431,25 +1917,106 @@
         "x": 124.622,
         "y": 40.6,
         "z": -78.876,
-        "tMs": 593467
+        "tMs": 640937
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 127.959,
+        "x": 126.276,
         "y": 40.6,
-        "z": -83.735,
-        "tMs": 598356
+        "z": -83.023,
+        "tMs": 647634
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 131.295,
+        "x": 127.93,
         "y": 40.6,
-        "z": -88.593,
-        "tMs": 603244
+        "z": -87.17,
+        "tMs": 654332
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 128.43,
+        "y": 40.6,
+        "z": -87.67,
+        "tMs": 655392
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 128.93,
+        "y": 40.6,
+        "z": -88.17,
+        "tMs": 656453
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 129.43,
+        "y": 40.6,
+        "z": -88.67,
+        "tMs": 657514
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 129.93,
+        "y": 40.6,
+        "z": -89.17,
+        "tMs": 658574
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 130.43,
+        "y": 40.6,
+        "z": -89.17,
+        "tMs": 659324
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 130.93,
+        "y": 40.6,
+        "z": -89.67,
+        "tMs": 660385
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 131.43,
+        "y": 40.6,
+        "z": -90.17,
+        "tMs": 661446
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 131.93,
+        "y": 40.6,
+        "z": -90.67,
+        "tMs": 662506
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 132.43,
+        "y": 40.6,
+        "z": -91.17,
+        "tMs": 663567
       },
       {
         "floor": 2,
@@ -1458,25 +2025,7 @@
         "x": 134.632,
         "y": 40.6,
         "z": -93.452,
-        "tMs": 608133
-      },
-      {
-        "floor": 2,
-        "sublayerId": "2f-upper",
-        "surfaceId": "surf-2f-upper-walk-039",
-        "x": 142.126,
-        "y": 40.6,
-        "z": -94.478,
-        "tMs": 673467
-      },
-      {
-        "floor": 2,
-        "sublayerId": "2f-upper",
-        "surfaceId": "surf-2f-upper-walk-039",
-        "x": 141.238,
-        "y": 40.6,
-        "z": -93.249,
-        "tMs": 674267
+        "tMs": 668324
       },
       {
         "floor": 2,
@@ -1502,10 +2051,55 @@
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 135.634,
+        "x": 134.43,
         "y": 40.6,
-        "z": -92.522,
-        "tMs": 745066
+        "z": -92.67,
+        "tMs": 727201
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 132.43,
+        "y": 40.6,
+        "z": -90.67,
+        "tMs": 728870
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 131.93,
+        "y": 40.6,
+        "z": -90.67,
+        "tMs": 729165
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 131.43,
+        "y": 40.6,
+        "z": -90.67,
+        "tMs": 729460
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 131.43,
+        "y": 40.6,
+        "z": -90.17,
+        "tMs": 729755
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 130.93,
+        "y": 40.6,
+        "z": -89.67,
+        "tMs": 730172
       },
       {
         "floor": 2,
@@ -1513,17 +2107,62 @@
         "surfaceId": "surf-2f-upper-walk-039",
         "x": 130.43,
         "y": 40.6,
-        "z": -90.723,
-        "tMs": 752044
+        "z": -89.67,
+        "tMs": 730467
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 127.663,
+        "x": 129.93,
         "y": 40.6,
-        "z": -96.157,
-        "tMs": 759022
+        "z": -89.67,
+        "tMs": 730762
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 129.43,
+        "y": 40.6,
+        "z": -90.17,
+        "tMs": 731179
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 128.93,
+        "y": 40.6,
+        "z": -90.67,
+        "tMs": 731596
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 128.43,
+        "y": 40.6,
+        "z": -91.17,
+        "tMs": 732013
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 127.93,
+        "y": 40.6,
+        "z": -91.67,
+        "tMs": 732431
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 127.662,
+        "y": 40.6,
+        "z": -96.767,
+        "tMs": 735442
       },
       {
         "floor": 2,
@@ -1532,7 +2171,7 @@
         "x": 127.393,
         "y": 40.6,
         "z": -101.864,
-        "tMs": 766267
+        "tMs": 738453
       },
       {
         "floor": 2,
@@ -1541,52 +2180,52 @@
         "x": 133.778,
         "y": 40.6,
         "z": -104.453,
-        "tMs": 774400
+        "tMs": 742519
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 139.484,
+        "x": 129.93,
         "y": 40.6,
-        "z": -104.424,
-        "tMs": 778600
+        "z": -101.17,
+        "tMs": 745503
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 145.189,
+        "x": 129.43,
         "y": 40.6,
-        "z": -104.394,
-        "tMs": 782800
+        "z": -100.67,
+        "tMs": 745920
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 141.164,
+        "x": 128.93,
         "y": 40.6,
-        "z": -105.964,
-        "tMs": 817733
+        "z": -100.17,
+        "tMs": 746337
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 133.956,
+        "x": 128.43,
         "y": 40.6,
-        "z": -103.513,
-        "tMs": 852667
+        "z": -99.67,
+        "tMs": 746754
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 128.791,
+        "x": 127.93,
         "y": 40.6,
-        "z": -101.223,
-        "tMs": 853200
+        "z": -99.17,
+        "tMs": 747172
       },
       {
         "floor": 2,
@@ -1595,70 +2234,106 @@
         "x": 125.789,
         "y": 40.6,
         "z": -91.717,
-        "tMs": 854000
+        "tMs": 751747
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 125.433,
+        "x": 125.403,
         "y": 40.6,
-        "z": -85.548,
-        "tMs": 854733
+        "z": -86.762,
+        "tMs": 754679
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 125.078,
+        "x": 125.017,
         "y": 40.6,
-        "z": -79.379,
-        "tMs": 855467
+        "z": -81.808,
+        "tMs": 757611
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 124.722,
+        "x": 124.631,
         "y": 40.6,
-        "z": -73.21,
-        "tMs": 856200
+        "z": -76.853,
+        "tMs": 760543
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 124.367,
+        "x": 124.245,
         "y": 40.6,
-        "z": -67.041,
-        "tMs": 856933
+        "z": -71.898,
+        "tMs": 763475
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 123.857,
+        "x": 123.859,
         "y": 40.6,
-        "z": -60.413,
-        "tMs": 857555
+        "z": -66.944,
+        "tMs": 766408
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 123.347,
+        "x": 123.474,
         "y": 40.6,
-        "z": -53.786,
-        "tMs": 858178
+        "z": -61.989,
+        "tMs": 769340
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 122.837,
+        "x": 123.088,
         "y": 40.6,
-        "z": -47.158,
-        "tMs": 858800
+        "z": -57.034,
+        "tMs": 772272
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 122.702,
+        "y": 40.6,
+        "z": -52.079,
+        "tMs": 775204
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 122.316,
+        "y": 40.6,
+        "z": -47.125,
+        "tMs": 778136
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 121.93,
+        "y": 40.6,
+        "z": -42.17,
+        "tMs": 781068
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 121.43,
+        "y": 40.6,
+        "z": -41.67,
+        "tMs": 781486
       },
       {
         "floor": 2,
@@ -1667,34 +2342,61 @@
         "x": 120.736,
         "y": 40.6,
         "z": -41.331,
-        "tMs": 859067
+        "tMs": 781941
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 114.888,
+        "x": 120.43,
         "y": 40.6,
-        "z": -39.516,
-        "tMs": 859600
+        "z": -40.67,
+        "tMs": 782371
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 109.58,
+        "x": 119.93,
         "y": 40.6,
-        "z": -38.479,
-        "tMs": 860267
+        "z": -40.17,
+        "tMs": 782788
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 104.271,
+        "x": 115.68,
         "y": 40.6,
-        "z": -37.442,
-        "tMs": 860933
+        "z": -39.045,
+        "tMs": 785382
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 111.43,
+        "y": 40.6,
+        "z": -37.92,
+        "tMs": 787976
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 107.18,
+        "y": 40.6,
+        "z": -36.795,
+        "tMs": 790570
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 102.93,
+        "y": 40.6,
+        "z": -35.67,
+        "tMs": 793164
       },
       {
         "floor": 2,
@@ -1703,7 +2405,7 @@
         "x": 95.9,
         "y": 40.6,
         "z": -33.989,
-        "tMs": 862000
+        "tMs": 797429
       },
       {
         "floor": 2,
@@ -1712,7 +2414,7 @@
         "x": 94.961,
         "y": 40.6,
         "z": -28.796,
-        "tMs": 864867
+        "tMs": 800542
       },
       {
         "floor": 2,
@@ -1721,34 +2423,52 @@
         "x": 94.022,
         "y": 40.6,
         "z": -23.603,
-        "tMs": 867733
+        "tMs": 803656
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 97.673,
+        "x": 96.804,
         "y": 40.6,
-        "z": -17.946,
-        "tMs": 869767
+        "z": -19.216,
+        "tMs": 806720
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 101.324,
+        "x": 99.585,
         "y": 40.6,
-        "z": -12.29,
-        "tMs": 871800
+        "z": -14.83,
+        "tMs": 809785
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 104.975,
+        "x": 102.367,
         "y": 40.6,
-        "z": -6.634,
-        "tMs": 873834
+        "z": -10.443,
+        "tMs": 812850
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 105.148,
+        "y": 40.6,
+        "z": -6.057,
+        "tMs": 815914
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 107.93,
+        "y": 40.6,
+        "z": -1.67,
+        "tMs": 818979
       },
       {
         "floor": 2,
@@ -1757,7 +2477,70 @@
         "x": 108.626,
         "y": 40.6,
         "z": -0.978,
-        "tMs": 875867
+        "tMs": 819558
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 108.93,
+        "y": 40.6,
+        "z": -0.67,
+        "tMs": 819813
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 109.43,
+        "y": 40.6,
+        "z": -0.67,
+        "tMs": 820108
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 109.93,
+        "y": 40.6,
+        "z": -0.67,
+        "tMs": 820403
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 110.43,
+        "y": 38.5,
+        "z": -0.67,
+        "tMs": 820698
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 110.93,
+        "y": 38.5,
+        "z": -1.17,
+        "tMs": 821115
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 111.43,
+        "y": 38.5,
+        "z": -1.67,
+        "tMs": 821533
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 111.93,
+        "y": 38.5,
+        "z": -2.17,
+        "tMs": 821950
       },
       {
         "floor": 2,
@@ -1766,25 +2549,34 @@
         "x": 112.389,
         "y": 38.5,
         "z": -5.53,
-        "tMs": 878734
+        "tMs": 823951
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-040",
-        "x": 112.97,
+        "x": 113.236,
         "y": 38.5,
-        "z": -11.152,
-        "tMs": 881956
+        "z": -9.577,
+        "tMs": 826390
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-040",
-        "x": 113.552,
+        "x": 114.083,
         "y": 38.5,
-        "z": -16.775,
-        "tMs": 885178
+        "z": -13.623,
+        "tMs": 828829
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 114.93,
+        "y": 38.5,
+        "z": -17.67,
+        "tMs": 831268
       },
       {
         "floor": 2,
@@ -1793,16 +2585,25 @@
         "x": 114.134,
         "y": 38.5,
         "z": -22.397,
-        "tMs": 888400
+        "tMs": 834097
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-040",
-        "x": 115.418,
+        "x": 114.282,
         "y": 38.5,
-        "z": -16.272,
-        "tMs": 897466
+        "z": -17.783,
+        "tMs": 836820
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 114.43,
+        "y": 38.5,
+        "z": -13.17,
+        "tMs": 839543
       },
       {
         "floor": 2,
@@ -1811,88 +2612,277 @@
         "x": 113.406,
         "y": 38.5,
         "z": -11.355,
-        "tMs": 899362
+        "tMs": 840773
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-040",
-        "x": 111.394,
+        "x": 112.668,
         "y": 38.5,
-        "z": -6.438,
-        "tMs": 901259
+        "z": -6.762,
+        "tMs": 843517
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 111.93,
+        "y": 38.5,
+        "z": -2.17,
+        "tMs": 846262
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 111.43,
+        "y": 38.5,
+        "z": -1.67,
+        "tMs": 846679
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 110.93,
+        "y": 38.5,
+        "z": -1.17,
+        "tMs": 847096
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-040",
+        "x": 110.43,
+        "y": 38.5,
+        "z": -0.67,
+        "tMs": 847513
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 109.382,
+        "x": 109.93,
         "y": 40.6,
-        "z": -1.52,
-        "tMs": 903155
+        "z": -0.67,
+        "tMs": 847808
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 106.175,
+        "x": 109.43,
         "y": 40.6,
-        "z": -7.868,
-        "tMs": 904103
+        "z": -0.67,
+        "tMs": 848103
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 102.967,
+        "x": 108.93,
         "y": 40.6,
-        "z": -14.216,
-        "tMs": 905052
+        "z": -1.17,
+        "tMs": 848521
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 99.76,
+        "x": 108.93,
         "y": 40.6,
-        "z": -20.564,
-        "tMs": 906000
+        "z": -1.67,
+        "tMs": 848816
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 97.355,
+        "x": 108.43,
         "y": 40.6,
-        "z": -27.58,
-        "tMs": 908844
+        "z": -2.17,
+        "tMs": 849233
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 102.867,
+        "x": 107.93,
         "y": 40.6,
-        "z": -31.589,
-        "tMs": 910267
+        "z": -2.67,
+        "tMs": 849650
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 108.38,
+        "x": 105.63,
         "y": 40.6,
-        "z": -35.598,
-        "tMs": 911689
+        "z": -7.07,
+        "tMs": 852579
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 115.003,
+        "x": 103.33,
         "y": 40.6,
-        "z": -36.288,
-        "tMs": 913111
+        "z": -11.47,
+        "tMs": 855509
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 101.03,
+        "y": 40.6,
+        "z": -15.87,
+        "tMs": 858438
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 98.73,
+        "y": 40.6,
+        "z": -20.27,
+        "tMs": 861367
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -24.67,
+        "tMs": 864297
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -25.17,
+        "tMs": 864592
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -25.67,
+        "tMs": 864887
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -26.17,
+        "tMs": 865182
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -26.67,
+        "tMs": 865477
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.43,
+        "y": 40.6,
+        "z": -27.17,
+        "tMs": 865772
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.93,
+        "y": 40.6,
+        "z": -27.67,
+        "tMs": 866189
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 96.93,
+        "y": 40.6,
+        "z": -28.17,
+        "tMs": 866484
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 97.43,
+        "y": 40.6,
+        "z": -28.67,
+        "tMs": 866901
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 97.93,
+        "y": 40.6,
+        "z": -29.17,
+        "tMs": 867318
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 98.43,
+        "y": 40.6,
+        "z": -29.67,
+        "tMs": 867735
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 102.18,
+        "y": 40.6,
+        "z": -32.42,
+        "tMs": 870479
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 105.93,
+        "y": 40.6,
+        "z": -35.17,
+        "tMs": 873223
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 111.162,
+        "y": 40.6,
+        "z": -35.773,
+        "tMs": 876330
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 116.394,
+        "y": 40.6,
+        "z": -36.375,
+        "tMs": 879437
       },
       {
         "floor": 2,
@@ -1901,52 +2891,79 @@
         "x": 121.626,
         "y": 40.6,
         "z": -36.978,
-        "tMs": 914533
+        "tMs": 882545
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 114.161,
+        "x": 116.651,
         "y": 40.6,
-        "z": -36.51,
-        "tMs": 921467
+        "z": -36.82,
+        "tMs": 885481
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 106.695,
+        "x": 111.676,
         "y": 40.6,
-        "z": -36.041,
-        "tMs": 928400
+        "z": -36.661,
+        "tMs": 888418
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 99.23,
+        "x": 106.701,
         "y": 40.6,
-        "z": -35.573,
-        "tMs": 935334
+        "z": -36.503,
+        "tMs": 891355
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 91.764,
+        "x": 101.726,
         "y": 40.6,
-        "z": -35.104,
-        "tMs": 942267
+        "z": -36.344,
+        "tMs": 894292
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 84.308,
+        "x": 96.752,
         "y": 40.6,
-        "z": -35.328,
-        "tMs": 942800
+        "z": -36.186,
+        "tMs": 897228
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 91.777,
+        "y": 40.6,
+        "z": -36.027,
+        "tMs": 900165
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 86.802,
+        "y": 40.6,
+        "z": -35.869,
+        "tMs": 903102
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 81.827,
+        "y": 40.6,
+        "z": -35.71,
+        "tMs": 906038
       },
       {
         "floor": 2,
@@ -1955,34 +2972,52 @@
         "x": 76.852,
         "y": 40.6,
         "z": -35.552,
-        "tMs": 943333
+        "tMs": 908975
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 73.252,
+        "x": 75.868,
         "y": 40.6,
-        "z": -41.636,
-        "tMs": 943600
+        "z": -40.776,
+        "tMs": 912111
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 72.739,
+        "x": 74.883,
         "y": 40.6,
-        "z": -48.95,
-        "tMs": 944534
+        "z": -45.999,
+        "tMs": 915247
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 72.225,
+        "x": 73.899,
         "y": 40.6,
-        "z": -56.264,
-        "tMs": 945467
+        "z": -51.223,
+        "tMs": 918384
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 72.914,
+        "y": 40.6,
+        "z": -56.446,
+        "tMs": 921520
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 71.93,
+        "y": 38.9,
+        "z": -61.67,
+        "tMs": 924656
       },
       {
         "floor": 2,
@@ -1991,25 +3026,79 @@
         "x": 70.259,
         "y": 38.9,
         "z": -63.16,
-        "tMs": 946267
+        "tMs": 925977
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 64.473,
+        "x": 66.316,
         "y": 38.9,
-        "z": -63.676,
-        "tMs": 948934
+        "z": -62.997,
+        "tMs": 928305
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 58.686,
+        "x": 62.373,
         "y": 38.9,
-        "z": -64.192,
-        "tMs": 951600
+        "z": -62.833,
+        "tMs": 930634
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 58.43,
+        "y": 38.9,
+        "z": -62.67,
+        "tMs": 932962
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 57.93,
+        "y": 38.9,
+        "z": -62.67,
+        "tMs": 933257
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 57.43,
+        "y": 38.9,
+        "z": -62.67,
+        "tMs": 933552
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 56.93,
+        "y": 38.9,
+        "z": -62.67,
+        "tMs": 933847
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 56.43,
+        "y": 38.9,
+        "z": -62.67,
+        "tMs": 934142
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 53.93,
+        "y": 38.9,
+        "z": -63.67,
+        "tMs": 935731
       },
       {
         "floor": 2,
@@ -2018,106 +3107,151 @@
         "x": 52.9,
         "y": 38.9,
         "z": -64.709,
-        "tMs": 954267
+        "tMs": 936594
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 47.113,
+        "x": 56.43,
         "y": 38.9,
-        "z": -65.225,
-        "tMs": 956933
+        "z": -62.17,
+        "tMs": 939160
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 52.102,
+        "x": 60.93,
         "y": 38.9,
-        "z": -64.603,
-        "tMs": 960400
+        "z": -61.67,
+        "tMs": 941831
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 57.09,
+        "x": 65.43,
         "y": 38.9,
-        "z": -63.982,
-        "tMs": 963867
+        "z": -61.17,
+        "tMs": 944502
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 61.825,
+        "x": 69.93,
         "y": 38.9,
-        "z": -62.205,
-        "tMs": 965082
+        "z": -60.67,
+        "tMs": 947174
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-042",
-        "x": 66.56,
+        "x": 70.43,
         "y": 38.9,
-        "z": -60.427,
-        "tMs": 966296
+        "z": -60.17,
+        "tMs": 947591
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
-        "surfaceId": "slope-2f-upper-walk-052",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 70.93,
+        "y": 38.9,
+        "z": -59.67,
+        "tMs": 948008
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-042",
+        "x": 71.43,
+        "y": 38.9,
+        "z": -59.17,
+        "tMs": 948425
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
         "x": 71.295,
-        "y": 39.45,
+        "y": 40.6,
         "z": -58.65,
-        "tMs": 967511
+        "tMs": 948742
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 69.888,
+        "x": 71.93,
         "y": 40.6,
-        "z": -55.484,
-        "tMs": 969333
+        "z": -58.17,
+        "tMs": 949212
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 70.548,
+        "x": 72.43,
         "y": 40.6,
-        "z": -49.932,
-        "tMs": 971933
+        "z": -57.67,
+        "tMs": 949629
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 71.208,
+        "x": 72.412,
         "y": 40.6,
-        "z": -44.381,
-        "tMs": 974533
+        "z": -52.67,
+        "tMs": 952579
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 71.574,
+        "x": 72.395,
         "y": 40.6,
-        "z": -37.144,
-        "tMs": 975244
+        "z": -47.67,
+        "tMs": 955529
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 71.94,
+        "x": 72.377,
         "y": 40.6,
-        "z": -29.906,
-        "tMs": 975956
+        "z": -42.67,
+        "tMs": 958479
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 72.359,
+        "y": 40.6,
+        "z": -37.669,
+        "tMs": 961430
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 72.341,
+        "y": 40.6,
+        "z": -32.669,
+        "tMs": 964380
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 72.324,
+        "y": 40.6,
+        "z": -27.669,
+        "tMs": 967330
       },
       {
         "floor": 2,
@@ -2126,43 +3260,106 @@
         "x": 72.306,
         "y": 40.6,
         "z": -22.669,
-        "tMs": 976667
+        "tMs": 970280
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 69.796,
+        "x": 70.868,
         "y": 40.6,
-        "z": -18.108,
-        "tMs": 977967
+        "z": -18.669,
+        "tMs": 972788
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 67.286,
+        "x": 69.43,
         "y": 40.6,
-        "z": -13.548,
-        "tMs": 979267
+        "z": -14.67,
+        "tMs": 975295
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 61.558,
+        "x": 68.93,
         "y": 40.6,
-        "z": -12.105,
-        "tMs": 982000
+        "z": -14.17,
+        "tMs": 975712
       },
       {
         "floor": 2,
         "sublayerId": "2f-upper",
         "surfaceId": "surf-2f-upper-walk-039",
-        "x": 55.829,
+        "x": 68.43,
         "y": 40.6,
-        "z": -10.663,
-        "tMs": 984734
+        "z": -13.67,
+        "tMs": 976130
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 67.93,
+        "y": 40.6,
+        "z": -13.17,
+        "tMs": 976547
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 67.43,
+        "y": 40.6,
+        "z": -13.17,
+        "tMs": 976842
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 66.93,
+        "y": 40.6,
+        "z": -12.67,
+        "tMs": 977259
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 66.43,
+        "y": 40.6,
+        "z": -12.17,
+        "tMs": 977676
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 62.348,
+        "y": 40.6,
+        "z": -11.432,
+        "tMs": 980124
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 58.265,
+        "y": 40.6,
+        "z": -10.695,
+        "tMs": 982572
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-upper",
+        "surfaceId": "surf-2f-upper-walk-039",
+        "x": 54.183,
+        "y": 40.6,
+        "z": -9.957,
+        "tMs": 985019
       },
       {
         "floor": 2,
@@ -2188,73 +3385,118 @@
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
+        "x": 47.98,
+        "y": 13.7,
+        "z": -0.42,
+        "tMs": 994604
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-047",
         "x": 45.491,
         "y": 13.7,
         "z": 3.289,
-        "tMs": 995333
+        "tMs": 995076
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
-        "x": 39.145,
+        "x": 40.658,
         "y": 13.7,
-        "z": 5.465,
-        "tMs": 995600
+        "z": 4.712,
+        "tMs": 995607
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
-        "x": 32.799,
+        "x": 35.825,
         "y": 13.7,
-        "z": 7.642,
-        "tMs": 995867
+        "z": 6.135,
+        "tMs": 996138
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
-        "x": 25.798,
+        "x": 30.993,
         "y": 13.7,
-        "z": 8.337,
-        "tMs": 996800
+        "z": 7.557,
+        "tMs": 996670
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
-        "x": 18.797,
+        "x": 26.16,
         "y": 13.7,
-        "z": 9.032,
-        "tMs": 997734
+        "z": 8.98,
+        "tMs": 997201
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-047",
-        "x": 11.796,
+        "x": 21.374,
         "y": 13.7,
-        "z": 9.727,
-        "tMs": 998667
+        "z": 9.551,
+        "tMs": 997710
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-047",
+        "x": 16.589,
+        "y": 13.7,
+        "z": 10.123,
+        "tMs": 998218
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-047",
+        "x": 11.803,
+        "y": 13.7,
+        "z": 10.694,
+        "tMs": 998726
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": 4.795,
+        "x": 7.017,
         "y": 13.6,
-        "z": 10.422,
-        "tMs": 999600
+        "z": 11.266,
+        "tMs": 999235
       },
       {
         "floor": 2,
         "sublayerId": "2f-lower",
         "surfaceId": "surf-2f-lower-walk-045",
-        "x": -1.756,
+        "x": 2.231,
         "y": 13.6,
-        "z": 12.125,
-        "tMs": 1000000
+        "z": 11.837,
+        "tMs": 999743
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -2.554,
+        "y": 13.6,
+        "z": 12.409,
+        "tMs": 1000252
+      },
+      {
+        "floor": 2,
+        "sublayerId": "2f-lower",
+        "surfaceId": "surf-2f-lower-walk-045",
+        "x": -7.34,
+        "y": 13.6,
+        "z": 12.98,
+        "tMs": 1000760
       },
       {
         "floor": 2,
@@ -2263,16 +3505,7 @@
         "x": -8.306,
         "y": 13.6,
         "z": 13.828,
-        "tMs": 1000400
-      },
-      {
-        "floor": 2,
-        "sublayerId": "2f-lower",
-        "surfaceId": "surf-2f-lower-walk-045",
-        "x": -10.349,
-        "y": 13.6,
-        "z": 16.225,
-        "tMs": 1000667
+        "tMs": 1000896
       },
       {
         "floor": 2,
@@ -2301,7 +3534,7 @@
         "x": -6.828,
         "y": 39.9,
         "z": -2.119,
-        "tMs": 1010267
+        "tMs": 1013610
       },
       {
         "floor": 1,
@@ -2310,7 +3543,7 @@
         "x": -2.175,
         "y": 39.9,
         "z": -0.154,
-        "tMs": 1011067
+        "tMs": 1016580
       },
       {
         "floor": 1,
@@ -2319,25 +3552,34 @@
         "x": 2.478,
         "y": 39.9,
         "z": 1.811,
-        "tMs": 1011867
+        "tMs": 1019551
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 3.573,
+        "x": 3.299,
         "y": 39.9,
-        "z": 7.261,
-        "tMs": 1016845
+        "z": 5.898,
+        "tMs": 1022002
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 4.668,
+        "x": 4.12,
         "y": 39.9,
-        "z": 12.711,
-        "tMs": 1021822
+        "z": 9.986,
+        "tMs": 1024454
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 4.942,
+        "y": 39.9,
+        "z": 14.073,
+        "tMs": 1026905
       },
       {
         "floor": 1,
@@ -2346,16 +3588,52 @@
         "x": 5.763,
         "y": 39.9,
         "z": 18.16,
-        "tMs": 1026800
+        "tMs": 1029357
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 3.326,
+        "x": 3.94,
         "y": 39.9,
-        "z": 24.591,
-        "tMs": 1030267
+        "z": 22.46,
+        "tMs": 1032104
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 2.94,
+        "y": 39.9,
+        "z": 23.46,
+        "tMs": 1032935
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 2.44,
+        "y": 39.9,
+        "z": 23.96,
+        "tMs": 1033351
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 1.94,
+        "y": 39.9,
+        "z": 24.46,
+        "tMs": 1033767
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": 1.44,
+        "y": 39.9,
+        "z": 24.96,
+        "tMs": 1034183
       },
       {
         "floor": 1,
@@ -2364,15 +3642,33 @@
         "x": -2.221,
         "y": 39.9,
         "z": 24.866,
-        "tMs": 1035600
+        "tMs": 1036336
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-mid",
         "surfaceId": "surf-1f-hub-mid-walk-001",
-        "x": 0.126,
+        "x": -0.56,
         "y": 39.9,
-        "z": 28.022,
+        "z": 26.46,
+        "tMs": 1037690
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": -0.06,
+        "y": 39.9,
+        "z": 26.96,
+        "tMs": 1038106
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-mid",
+        "surfaceId": "surf-1f-hub-mid-walk-001",
+        "x": -0.06,
+        "y": 39.9,
+        "z": 27.46,
         "tMs": 1038400
       }
     ],
@@ -2380,29 +3676,56 @@
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
-        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "surfaceId": "surf-1f-hub-upper-walk-004",
         "x": 0.126,
-        "y": 41.74,
+        "y": 45.5,
         "z": 28.022,
         "tMs": 1041200
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-008",
+        "x": -0.01,
+        "y": 41.74,
+        "z": 28.67,
+        "tMs": 1041765
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-004",
-        "x": -2.069,
+        "x": -0.51,
         "y": 45.5,
-        "z": 33.388,
-        "tMs": 1061600
+        "z": 32.17,
+        "tMs": 1044779
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-004",
+        "x": -3.76,
+        "y": 45.5,
+        "z": 34.92,
+        "tMs": 1048410
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -9.977,
+        "x": -7.01,
         "y": 46.7,
-        "z": 36.352,
-        "tMs": 1082000
+        "z": 37.67,
+        "tMs": 1052040
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-003",
+        "x": -11.58,
+        "y": 46.7,
+        "z": 38.126,
+        "tMs": 1055957
       },
       {
         "floor": 1,
@@ -2411,7 +3734,7 @@
         "x": -16.151,
         "y": 46.7,
         "z": 38.582,
-        "tMs": 1085200
+        "tMs": 1059874
       },
       {
         "floor": 1,
@@ -2420,43 +3743,106 @@
         "x": -16.433,
         "y": 46.7,
         "z": 45.893,
-        "tMs": 1087067
+        "tMs": 1066113
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-003",
-        "x": -10.972,
+        "x": -13.51,
         "y": 46.7,
-        "z": 47.725,
-        "tMs": 1090334
+        "z": 48.67,
+        "tMs": 1069551
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-003",
+        "x": -13.01,
+        "y": 46.7,
+        "z": 49.17,
+        "tMs": 1070154
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-003",
+        "x": -12.51,
+        "y": 46.7,
+        "z": 49.67,
+        "tMs": 1070757
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-002",
+        "x": -12.01,
+        "y": 47.43,
+        "z": 50.17,
+        "tMs": 1071360
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "slope-1f-hub-upper-walk-002",
+        "x": -11.51,
+        "y": 47.43,
+        "z": 50.67,
+        "tMs": 1071963
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": -5.511,
+        "x": -6.31,
         "y": 48.9,
-        "z": 49.558,
-        "tMs": 1093600
+        "z": 50.67,
+        "tMs": 1076397
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 1.498,
+        "x": -1.11,
         "y": 48.9,
-        "z": 49.624,
-        "tMs": 1095371
+        "z": 50.67,
+        "tMs": 1080831
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 8.506,
+        "x": 4.09,
         "y": 48.9,
-        "z": 49.69,
-        "tMs": 1097143
+        "z": 50.67,
+        "tMs": 1085265
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 9.29,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1089699
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 14.49,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1094133
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 14.99,
+        "y": 48.9,
+        "z": 50.17,
+        "tMs": 1094736
       },
       {
         "floor": 1,
@@ -2465,34 +3851,70 @@
         "x": 15.515,
         "y": 48.9,
         "z": 49.757,
-        "tMs": 1098914
+        "tMs": 1095306
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 22.524,
+        "x": 15.99,
         "y": 48.9,
-        "z": 49.823,
-        "tMs": 1100686
+        "z": 50.17,
+        "tMs": 1095843
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 29.533,
+        "x": 16.49,
         "y": 48.9,
-        "z": 49.889,
-        "tMs": 1102457
+        "z": 50.67,
+        "tMs": 1096446
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 36.541,
+        "x": 21.79,
         "y": 48.9,
-        "z": 49.956,
-        "tMs": 1104229
+        "z": 50.67,
+        "tMs": 1100965
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 27.09,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1105485
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 32.39,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1110004
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 37.69,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1114524
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.99,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1119043
       },
       {
         "floor": 1,
@@ -2501,16 +3923,115 @@
         "x": 43.55,
         "y": 48.9,
         "z": 50.022,
-        "tMs": 1106000
+        "tMs": 1119773
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 41.359,
+        "x": 43.49,
         "y": 48.9,
-        "z": 57.165,
-        "tMs": 1112622
+        "z": 50.67,
+        "tMs": 1120328
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.99,
+        "y": 48.9,
+        "z": 57.67,
+        "tMs": 1126313
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.49,
+        "y": 48.9,
+        "z": 58.17,
+        "tMs": 1126916
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.99,
+        "y": 48.9,
+        "z": 58.67,
+        "tMs": 1127518
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.49,
+        "y": 48.9,
+        "z": 59.17,
+        "tMs": 1128121
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1128724
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1129151
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 39.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1129577
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 39.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1130004
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 38.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1130430
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 38.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1130856
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 37.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1131283
       },
       {
         "floor": 1,
@@ -2519,16 +4040,160 @@
         "x": 37.343,
         "y": 48.9,
         "z": 59.173,
-        "tMs": 1118711
+        "tMs": 1131978
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 40.355,
+        "x": 37.99,
         "y": 48.9,
-        "z": 58.169,
-        "tMs": 1130800
+        "z": 59.67,
+        "tMs": 1132674
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 38.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1133100
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 38.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1133527
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 39.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1133953
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 39.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1134379
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.49,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1134806
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1135232
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.49,
+        "y": 48.9,
+        "z": 59.17,
+        "tMs": 1135835
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.99,
+        "y": 48.9,
+        "z": 58.67,
+        "tMs": 1136438
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.49,
+        "y": 48.9,
+        "z": 58.17,
+        "tMs": 1137041
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.99,
+        "y": 48.9,
+        "z": 57.67,
+        "tMs": 1137644
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 43.49,
+        "y": 48.9,
+        "z": 53.67,
+        "tMs": 1141082
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 43.99,
+        "y": 48.9,
+        "z": 53.17,
+        "tMs": 1141684
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 44.49,
+        "y": 48.9,
+        "z": 52.67,
+        "tMs": 1142287
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 44.99,
+        "y": 48.9,
+        "z": 52.17,
+        "tMs": 1142890
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 45.49,
+        "y": 48.9,
+        "z": 51.67,
+        "tMs": 1143493
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 45.99,
+        "y": 48.9,
+        "z": 51.17,
+        "tMs": 1144096
       },
       {
         "floor": 1,
@@ -2537,34 +4202,34 @@
         "x": 46.699,
         "y": 48.9,
         "z": 50.732,
-        "tMs": 1142800
+        "tMs": 1144807
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 52.22,
+        "x": 51.796,
         "y": 48.9,
-        "z": 49.369,
-        "tMs": 1145867
+        "z": 50.711,
+        "tMs": 1149153
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 57.741,
+        "x": 56.893,
         "y": 48.9,
-        "z": 48.006,
-        "tMs": 1148933
+        "z": 50.691,
+        "tMs": 1153500
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 65.161,
+        "x": 61.99,
         "y": 48.9,
-        "z": 47.364,
-        "tMs": 1154800
+        "z": 50.67,
+        "tMs": 1157846
       },
       {
         "floor": 1,
@@ -2573,7 +4238,34 @@
         "x": 64.665,
         "y": 48.9,
         "z": 49.416,
-        "tMs": 1178533
+        "tMs": 1160365
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 59.99,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1164493
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 56.49,
+        "y": 48.9,
+        "z": 50.67,
+        "tMs": 1167477
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 55.99,
+        "y": 48.9,
+        "z": 50.17,
+        "tMs": 1168080
       },
       {
         "floor": 1,
@@ -2582,43 +4274,52 @@
         "x": 55.449,
         "y": 48.9,
         "z": 49.523,
-        "tMs": 1182267
+        "tMs": 1168800
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 55.272,
+        "x": 54.99,
         "y": 48.9,
-        "z": 43.657,
-        "tMs": 1183000
+        "z": 49.17,
+        "tMs": 1169293
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 55.096,
+        "x": 54.99,
         "y": 48.9,
-        "z": 37.791,
-        "tMs": 1183734
+        "z": 44.545,
+        "tMs": 1173237
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 54.99,
+        "y": 48.9,
+        "z": 39.92,
+        "tMs": 1177181
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 54.99,
+        "y": 48.9,
+        "z": 35.295,
+        "tMs": 1181125
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "slope-1f-hub-upper-walk-000",
-        "x": 54.919,
-        "y": 50.101,
-        "z": 31.925,
-        "tMs": 1184467
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-hub-upper",
-        "surfaceId": "surf-1f-hub-upper-walk-005",
-        "x": 54.742,
-        "y": 50.67,
-        "z": 26.059,
-        "tMs": 1185200
+        "x": 54.99,
+        "y": 50.43,
+        "z": 30.67,
+        "tMs": 1185069
       },
       {
         "floor": 1,
@@ -2644,64 +4345,163 @@
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.046,
+        "x": 53.17,
         "y": 28.5,
-        "z": 18.367,
-        "tMs": 1195600
+        "z": 20.16,
+        "tMs": 1197748
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 49.036,
+        "x": 52.67,
         "y": 28.5,
-        "z": 13.73,
-        "tMs": 1196133
+        "z": 19.66,
+        "tMs": 1198189
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 45.283,
+        "x": 52.17,
         "y": 28.5,
-        "z": 9.856,
-        "tMs": 1202867
+        "z": 19.16,
+        "tMs": 1198630
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 51.67,
+        "y": 28.5,
+        "z": 18.66,
+        "tMs": 1199071
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 51.17,
+        "y": 28.5,
+        "z": 18.16,
+        "tMs": 1199512
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 48.337,
+        "y": 28.5,
+        "z": 15.827,
+        "tMs": 1201802
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 45.503,
+        "y": 28.5,
+        "z": 13.493,
+        "tMs": 1204091
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 42.67,
+        "y": 28.5,
+        "z": 11.16,
+        "tMs": 1206381
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 42.17,
+        "y": 28.5,
+        "z": 10.66,
+        "tMs": 1206822
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 41.67,
+        "y": 28.5,
+        "z": 10.16,
+        "tMs": 1207263
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 41.17,
+        "y": 28.5,
+        "z": 9.66,
+        "tMs": 1207704
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 41.17,
+        "y": 28.5,
+        "z": 9.16,
+        "tMs": 1208016
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-011",
+        "x": 41.17,
+        "y": 27.5,
+        "z": 8.66,
+        "tMs": 1208328
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-012",
+        "x": 41.17,
+        "y": 26.53,
+        "z": 8.16,
+        "tMs": 1208639
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-012",
+        "x": 41.17,
+        "y": 26.53,
+        "z": 7.66,
+        "tMs": 1208951
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-012",
         "x": 41.531,
-        "y": 27.005,
+        "y": 26.53,
         "z": 5.982,
-        "tMs": 1209600
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-007",
-        "x": 38.645,
-        "y": 25.6,
-        "z": -0.67,
-        "tMs": 1222800
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-012",
-        "x": 41.509,
-        "y": 25.9,
-        "z": 3.94,
-        "tMs": 1245200
+        "tMs": 1210022
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 38.121,
+        "x": 38.762,
         "y": 28.5,
-        "z": 10.862,
-        "tMs": 1267333
+        "z": 8.739,
+        "tMs": 1212459
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 35.992,
+        "y": 28.5,
+        "z": 11.495,
+        "tMs": 1214897
       },
       {
         "floor": 1,
@@ -2710,142 +4510,205 @@
         "x": 33.223,
         "y": 28.5,
         "z": 14.252,
-        "tMs": 1267867
+        "tMs": 1217334
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.738,
+        "x": 26.17,
         "y": 28.5,
-        "z": 10.348,
-        "tMs": 1270267
+        "z": 11.16,
+        "tMs": 1222138
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 25.67,
+        "y": 28.5,
+        "z": 10.66,
+        "tMs": 1222579
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 25.17,
+        "y": 28.5,
+        "z": 10.16,
+        "tMs": 1223020
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 24.67,
+        "y": 28.5,
+        "z": 9.66,
+        "tMs": 1223461
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
         "x": 24.253,
-        "y": 26.405,
+        "y": 27.28,
         "z": 6.444,
-        "tMs": 1272667
+        "tMs": 1225484
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 23.1,
+        "x": 22.732,
         "y": 24.9,
-        "z": -0.328,
-        "tMs": 1274267
+        "z": 1.373,
+        "tMs": 1228786
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 21.946,
+        "x": 21.212,
         "y": 24.9,
-        "z": -7.101,
-        "tMs": 1275867
+        "z": -3.698,
+        "tMs": 1232088
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-015",
+        "x": 19.691,
+        "y": 24.9,
+        "z": -8.769,
+        "tMs": 1235390
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-015",
+        "x": 18.17,
+        "y": 22.77,
+        "z": -13.84,
+        "tMs": 1238693
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 20.793,
-        "y": 20.627,
-        "z": -13.873,
-        "tMs": 1277467
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-014",
-        "x": 19.639,
-        "y": 19.117,
-        "z": -20.646,
-        "tMs": 1279067
+        "x": 17.772,
+        "y": 20.63,
+        "z": -19.265,
+        "tMs": 1242085
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.486,
+        "x": 17.374,
         "y": 18.5,
-        "z": -27.419,
-        "tMs": 1280667
+        "z": -24.69,
+        "tMs": 1245478
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-008",
+        "x": 16.975,
+        "y": 18.5,
+        "z": -30.114,
+        "tMs": 1248871
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 17.332,
-        "y": 17.394,
-        "z": -34.191,
-        "tMs": 1282267
+        "x": 16.577,
+        "y": 16.08,
+        "z": -35.539,
+        "tMs": 1252264
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
         "x": 16.179,
-        "y": 14.183,
+        "y": 13.67,
         "z": -40.964,
-        "tMs": 1283867
+        "tMs": 1255657
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
-        "x": 17.257,
-        "y": 11.278,
-        "z": -47.092,
-        "tMs": 1285334
+        "x": 16.802,
+        "y": 13.67,
+        "z": -45.183,
+        "tMs": 1258317
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 18.334,
+        "x": 17.425,
         "y": 11.3,
-        "z": -53.221,
-        "tMs": 1286800
+        "z": -49.402,
+        "tMs": 1260977
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 20.091,
+        "x": 18.047,
         "y": 11.3,
-        "z": -58.423,
-        "tMs": 1287600
+        "z": -53.621,
+        "tMs": 1263637
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 21.848,
+        "x": 18.67,
         "y": 11.3,
-        "z": -63.626,
-        "tMs": 1288400
+        "z": -57.84,
+        "tMs": 1266298
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 23.604,
+        "x": 21.003,
         "y": 11.3,
-        "z": -68.828,
-        "tMs": 1289200
+        "z": -62.673,
+        "tMs": 1269645
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 24.46,
+        "x": 23.337,
         "y": 11.3,
-        "z": -75.678,
-        "tMs": 1290400
+        "z": -67.507,
+        "tMs": 1272993
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 25.67,
+        "y": 11.3,
+        "z": -72.34,
+        "tMs": 1276341
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 25.493,
+        "y": 11.3,
+        "z": -77.434,
+        "tMs": 1279520
       },
       {
         "floor": 1,
@@ -2854,43 +4717,115 @@
         "x": 25.316,
         "y": 11.3,
         "z": -82.528,
-        "tMs": 1291600
+        "tMs": 1282700
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 30.259,
+        "x": 30.279,
         "y": 11.3,
-        "z": -88.98,
-        "tMs": 1292133
+        "z": -84.856,
+        "tMs": 1286119
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 36.046,
+        "x": 35.243,
         "y": 11.3,
-        "z": -92.041,
-        "tMs": 1293467
+        "z": -87.184,
+        "tMs": 1289539
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 41.833,
+        "x": 40.207,
         "y": 11.3,
-        "z": -95.102,
-        "tMs": 1294800
+        "z": -89.512,
+        "tMs": 1292959
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 44.682,
+        "x": 45.17,
         "y": 11.3,
-        "z": -99.346,
-        "tMs": 1306867
+        "z": -91.84,
+        "tMs": 1296378
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 45.67,
+        "y": 11.3,
+        "z": -92.34,
+        "tMs": 1296819
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.17,
+        "y": 11.3,
+        "z": -92.84,
+        "tMs": 1297260
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -93.34,
+        "tMs": 1297701
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -93.84,
+        "tMs": 1298013
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -94.34,
+        "tMs": 1298325
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -94.84,
+        "tMs": 1298637
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -95.34,
+        "tMs": 1298949
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -95.84,
+        "tMs": 1299261
       },
       {
         "floor": 1,
@@ -2899,7 +4834,25 @@
         "x": 47.53,
         "y": 11.3,
         "z": -103.591,
-        "tMs": 1318933
+        "tMs": 1304125
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -95.84,
+        "tMs": 1308990
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 46.67,
+        "y": 11.3,
+        "z": -95.34,
+        "tMs": 1309302
       },
       {
         "floor": 1,
@@ -2908,106 +4861,196 @@
         "x": 46.729,
         "y": 11.3,
         "z": -94.819,
-        "tMs": 1342267
+        "tMs": 1309629
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 43.237,
+        "x": 46.67,
         "y": 11.3,
-        "z": -89.819,
-        "tMs": 1343103
+        "z": -94.34,
+        "tMs": 1309930
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 39.746,
+        "x": 46.67,
         "y": 11.3,
-        "z": -84.819,
-        "tMs": 1343938
+        "z": -93.84,
+        "tMs": 1310242
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 36.254,
+        "x": 46.67,
         "y": 11.3,
-        "z": -79.819,
-        "tMs": 1344774
+        "z": -93.34,
+        "tMs": 1310553
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 32.762,
+        "x": 46.17,
         "y": 11.3,
-        "z": -74.819,
-        "tMs": 1345609
+        "z": -92.84,
+        "tMs": 1310995
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 29.271,
+        "x": 45.67,
         "y": 11.3,
-        "z": -69.819,
-        "tMs": 1346445
+        "z": -92.34,
+        "tMs": 1311436
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 26.01,
+        "x": 45.17,
         "y": 11.3,
-        "z": -63.548,
-        "tMs": 1347489
+        "z": -91.84,
+        "tMs": 1311877
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 22.748,
+        "x": 40.337,
         "y": 11.3,
-        "z": -57.276,
-        "tMs": 1348534
+        "z": -89.34,
+        "tMs": 1315271
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 19.487,
+        "x": 35.503,
         "y": 11.3,
-        "z": -51.004,
-        "tMs": 1349578
+        "z": -86.84,
+        "tMs": 1318665
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 30.67,
+        "y": 11.3,
+        "z": -84.34,
+        "tMs": 1322059
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 27.17,
+        "y": 11.3,
+        "z": -80.34,
+        "tMs": 1325375
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 25.795,
+        "y": 11.3,
+        "z": -75.34,
+        "tMs": 1328609
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 24.42,
+        "y": 11.3,
+        "z": -70.34,
+        "tMs": 1331844
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 23.045,
+        "y": 11.3,
+        "z": -65.34,
+        "tMs": 1335079
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 21.67,
+        "y": 11.3,
+        "z": -60.34,
+        "tMs": 1338313
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 20.003,
+        "y": 11.3,
+        "z": -57.007,
+        "tMs": 1340638
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 18.337,
+        "y": 11.3,
+        "z": -53.673,
+        "tMs": 1342962
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 16.67,
+        "y": 11.3,
+        "z": -50.34,
+        "tMs": 1345287
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
         "x": 16.226,
-        "y": 12.397,
+        "y": 13.67,
         "z": -44.733,
-        "tMs": 1350622
+        "tMs": 1348795
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-017",
+        "x": 16.606,
+        "y": 13.67,
+        "z": -39.725,
+        "tMs": 1351928
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 16.733,
-        "y": 15.562,
-        "z": -38.056,
-        "tMs": 1352104
+        "x": 16.986,
+        "y": 16.08,
+        "z": -34.718,
+        "tMs": 1355060
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 17.24,
+        "x": 17.367,
         "y": 18.5,
-        "z": -31.38,
-        "tMs": 1353585
+        "z": -29.71,
+        "tMs": 1358193
       },
       {
         "floor": 1,
@@ -3016,70 +5059,97 @@
         "x": 17.747,
         "y": 18.5,
         "z": -24.703,
-        "tMs": 1355067
+        "tMs": 1361325
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 19.024,
-        "y": 20.363,
-        "z": -18.327,
-        "tMs": 1357467
+        "x": 18.232,
+        "y": 20.63,
+        "z": -20.13,
+        "tMs": 1364193
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 20.302,
-        "y": 20.627,
-        "z": -11.95,
-        "tMs": 1359867
+        "x": 18.716,
+        "y": 20.63,
+        "z": -15.558,
+        "tMs": 1367062
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-015",
+        "x": 19.201,
+        "y": 22.77,
+        "z": -10.985,
+        "tMs": 1369930
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 21.579,
+        "x": 19.685,
         "y": 24.9,
-        "z": -5.574,
-        "tMs": 1362267
+        "z": -6.413,
+        "tMs": 1372798
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 22.856,
+        "x": 20.17,
         "y": 24.9,
-        "z": 0.803,
-        "tMs": 1364667
+        "z": -1.84,
+        "tMs": 1375666
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-015",
+        "x": 22.151,
+        "y": 24.9,
+        "z": 2.669,
+        "tMs": 1378739
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
         "x": 24.133,
-        "y": 27.022,
+        "y": 27.28,
         "z": 7.179,
-        "tMs": 1367067
+        "tMs": 1381811
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 27.791,
+        "x": 25.17,
         "y": 28.5,
-        "z": 10.511,
-        "tMs": 1367600
+        "z": 11.66,
+        "tMs": 1384680
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.915,
+        "x": 27.913,
         "y": 28.5,
-        "z": 13.327,
-        "tMs": 1368400
+        "z": 14.279,
+        "tMs": 1387046
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 30.656,
+        "y": 28.5,
+        "z": 16.898,
+        "tMs": 1389411
       },
       {
         "floor": 1,
@@ -3088,61 +5158,79 @@
         "x": 33.399,
         "y": 28.5,
         "z": 19.517,
-        "tMs": 1368667
+        "tMs": 1391777
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.294,
+        "x": 33.166,
         "y": 28.5,
-        "z": 26.516,
-        "tMs": 1369289
+        "z": 24.952,
+        "tMs": 1395170
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.189,
+        "x": 32.934,
         "y": 28.5,
-        "z": 33.516,
-        "tMs": 1369911
+        "z": 30.386,
+        "tMs": 1398563
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.084,
+        "x": 32.701,
         "y": 28.5,
-        "z": 40.516,
-        "tMs": 1370533
+        "z": 35.821,
+        "tMs": 1401956
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.64,
+        "x": 32.469,
         "y": 28.5,
-        "z": 47.494,
-        "tMs": 1371333
+        "z": 41.255,
+        "tMs": 1405349
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.195,
+        "x": 32.236,
         "y": 28.5,
-        "z": 54.472,
-        "tMs": 1372133
+        "z": 46.69,
+        "tMs": 1408742
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.751,
+        "x": 32.004,
         "y": 28.5,
-        "z": 61.45,
-        "tMs": 1372933
+        "z": 52.124,
+        "tMs": 1412135
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 31.771,
+        "y": 28.5,
+        "z": 57.559,
+        "tMs": 1415528
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 31.539,
+        "y": 28.5,
+        "z": 62.993,
+        "tMs": 1418921
       },
       {
         "floor": 1,
@@ -3151,25 +5239,25 @@
         "x": 31.306,
         "y": 28.5,
         "z": 68.428,
-        "tMs": 1373733
+        "tMs": 1422313
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 30.105,
+        "x": 29.087,
         "y": 28.5,
-        "z": 73.756,
-        "tMs": 1374000
+        "z": 72.004,
+        "tMs": 1424939
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.903,
+        "x": 26.867,
         "y": 28.5,
-        "z": 79.084,
-        "tMs": 1374267
+        "z": 75.579,
+        "tMs": 1427564
       },
       {
         "floor": 1,
@@ -3178,7 +5266,7 @@
         "x": 24.648,
         "y": 28.5,
         "z": 79.155,
-        "tMs": 1375067
+        "tMs": 1430189
       },
       {
         "floor": 1,
@@ -3187,16 +5275,25 @@
         "x": 23.895,
         "y": 28.5,
         "z": 74.631,
-        "tMs": 1376400
+        "tMs": 1433049
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.092,
+        "x": 28.761,
         "y": 28.5,
-        "z": 70.307,
-        "tMs": 1439600
+        "z": 72.929,
+        "tMs": 1436265
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 33.628,
+        "y": 28.5,
+        "z": 71.228,
+        "tMs": 1439481
       },
       {
         "floor": 1,
@@ -3205,25 +5302,34 @@
         "x": 38.494,
         "y": 28.5,
         "z": 69.526,
-        "tMs": 1440400
+        "tMs": 1442696
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.362,
+        "x": 36.719,
         "y": 28.5,
-        "z": 65.173,
-        "tMs": 1462000
+        "z": 65.071,
+        "tMs": 1445688
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.381,
+        "x": 34.945,
         "y": 28.5,
-        "z": 58.64,
-        "tMs": 1462534
+        "z": 60.615,
+        "tMs": 1448679
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 33.17,
+        "y": 28.5,
+        "z": 56.16,
+        "tMs": 1451671
       },
       {
         "floor": 1,
@@ -3232,52 +5338,70 @@
         "x": 33.399,
         "y": 28.5,
         "z": 52.107,
-        "tMs": 1463067
+        "tMs": 1454203
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.331,
+        "x": 33.509,
         "y": 28.5,
-        "z": 46.3,
-        "tMs": 1463734
+        "z": 47.186,
+        "tMs": 1457273
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.263,
+        "x": 33.619,
         "y": 28.5,
-        "z": 40.493,
-        "tMs": 1464400
+        "z": 42.265,
+        "tMs": 1460343
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.194,
+        "x": 33.729,
         "y": 28.5,
-        "z": 34.686,
-        "tMs": 1465067
+        "z": 37.344,
+        "tMs": 1463414
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.126,
+        "x": 33.84,
         "y": 28.5,
-        "z": 28.879,
-        "tMs": 1465733
+        "z": 32.423,
+        "tMs": 1466484
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.924,
+        "x": 33.95,
         "y": 28.5,
-        "z": 23.021,
-        "tMs": 1466133
+        "z": 27.502,
+        "tMs": 1469554
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 34.06,
+        "y": 28.5,
+        "z": 22.581,
+        "tMs": 1472624
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 34.17,
+        "y": 28.5,
+        "z": 17.66,
+        "tMs": 1475695
       },
       {
         "floor": 1,
@@ -3286,25 +5410,34 @@
         "x": 34.723,
         "y": 28.5,
         "z": 17.162,
-        "tMs": 1466533
+        "tMs": 1476159
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 40.351,
+        "x": 39.115,
         "y": 28.5,
-        "z": 14.245,
-        "tMs": 1466800
+        "z": 16.799,
+        "tMs": 1478908
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 46.322,
+        "x": 43.508,
         "y": 28.5,
-        "z": 14.977,
-        "tMs": 1472934
+        "z": 16.435,
+        "tMs": 1481657
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 47.901,
+        "y": 28.5,
+        "z": 16.072,
+        "tMs": 1484407
       },
       {
         "floor": 1,
@@ -3313,16 +5446,25 @@
         "x": 52.293,
         "y": 28.5,
         "z": 15.708,
-        "tMs": 1479067
+        "tMs": 1487156
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.541,
+        "x": 53.125,
         "y": 28.5,
-        "z": 21.379,
-        "tMs": 1486734
+        "z": 19.489,
+        "tMs": 1489571
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 53.958,
+        "y": 28.5,
+        "z": 23.269,
+        "tMs": 1491985
       },
       {
         "floor": 1,
@@ -3347,38 +5489,47 @@
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
-        "surfaceId": "surf-1f-hub-upper-walk-005",
-        "x": 54.626,
-        "y": 51.2,
-        "z": 27.522,
-        "tMs": 1503067
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-hub-upper",
-        "surfaceId": "slope-1f-hub-upper-walk-001",
-        "x": 54.626,
-        "y": 49.124,
-        "z": 33.195,
-        "tMs": 1503800
+        "surfaceId": "slope-1f-hub-upper-walk-000",
+        "x": 54.99,
+        "y": 50.43,
+        "z": 30.67,
+        "tMs": 1502866
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 54.626,
+        "x": 54.99,
         "y": 48.9,
-        "z": 38.868,
-        "tMs": 1504534
+        "z": 35.42,
+        "tMs": 1504386
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 54.626,
+        "x": 54.99,
         "y": 48.9,
-        "z": 44.541,
-        "tMs": 1505267
+        "z": 40.17,
+        "tMs": 1505905
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 54.99,
+        "y": 48.9,
+        "z": 44.92,
+        "tMs": 1507425
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 54.99,
+        "y": 48.9,
+        "z": 49.67,
+        "tMs": 1508944
       },
       {
         "floor": 1,
@@ -3387,43 +5538,151 @@
         "x": 54.626,
         "y": 48.9,
         "z": 50.214,
-        "tMs": 1506000
+        "tMs": 1509154
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 49.779,
+        "x": 53.99,
         "y": 48.9,
-        "z": 50.714,
-        "tMs": 1507867
+        "z": 50.67,
+        "tMs": 1509404
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 45.7,
+        "x": 49.99,
         "y": 48.9,
-        "z": 52.056,
-        "tMs": 1508400
+        "z": 50.92,
+        "tMs": 1510686
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 39.351,
+        "x": 45.99,
         "y": 48.9,
-        "z": 59.173,
-        "tMs": 1511067
+        "z": 51.17,
+        "tMs": 1511968
       },
       {
         "floor": 1,
         "sublayerId": "1f-hub-upper",
         "surfaceId": "surf-1f-hub-upper-walk-002",
-        "x": 34.644,
+        "x": 45.49,
         "y": 48.9,
-        "z": 58.562,
-        "tMs": 1513733
+        "z": 51.67,
+        "tMs": 1512194
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 44.99,
+        "y": 48.9,
+        "z": 52.17,
+        "tMs": 1512420
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 44.49,
+        "y": 48.9,
+        "z": 52.67,
+        "tMs": 1512647
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 43.99,
+        "y": 48.9,
+        "z": 53.17,
+        "tMs": 1512873
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 43.49,
+        "y": 48.9,
+        "z": 53.67,
+        "tMs": 1513099
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.99,
+        "y": 48.9,
+        "z": 57.67,
+        "tMs": 1514388
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 42.49,
+        "y": 48.9,
+        "z": 58.17,
+        "tMs": 1514615
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.99,
+        "y": 48.9,
+        "z": 58.67,
+        "tMs": 1514841
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 41.49,
+        "y": 48.9,
+        "z": 59.17,
+        "tMs": 1515067
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.99,
+        "y": 48.9,
+        "z": 59.67,
+        "tMs": 1515293
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 40.49,
+        "y": 48.9,
+        "z": 60.17,
+        "tMs": 1515519
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 35.74,
+        "y": 48.9,
+        "z": 60.17,
+        "tMs": 1517039
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-hub-upper",
+        "surfaceId": "surf-1f-hub-upper-walk-002",
+        "x": 30.99,
+        "y": 48.9,
+        "z": 60.17,
+        "tMs": 1518558
       },
       {
         "floor": 1,
