@@ -4879,6 +4879,11 @@ onMounted(async () => {
     await applyLoadedBundle(res.bundle, shareInit.poi);
     if (isSidePanelEmbed.value) {
       applyMarkerPreset("none");
+      tacticalFilters.laser = true;
+      tacticalFilters.power_switch = true;
+      viewOpts.showLasers = true;
+      syncOptions();
+      updateProjectedPins();
     }
     if (shareInit.floor) selectFloor(shareInit.floor, !shareInit.poi);
     if (shareInit.layer) selectSublayer(shareInit.layer, false);

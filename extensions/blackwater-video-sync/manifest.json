@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "黑水基地 · 3D 战术地图侧边栏",
-  "version": "1.4.10",
+  "version": "1.4.11",
   "description": "点击图标在浏览器右侧展开独立黑水基地 3D 战术地图；浏览白名单 B 站教学视频时自动匹配对应路线并单向同步进度。不控制播放器、不读取 Cookie/账号。",
   "icons": {
     "16": "icons/icon-16.png",
