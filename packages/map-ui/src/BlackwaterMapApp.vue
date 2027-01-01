@@ -669,6 +669,16 @@
                 >
                   {{ routeFollowing ? '■ 结束跟跑' : '◎ 跟跑' }}
                 </button>
+                <a
+                  v-else
+                  class="ui-btn ui-btn-follow"
+                  style="text-decoration: none;"
+                  :href="desktopExeLocalUrl"
+                  :download="desktopExeFileName"
+                  title="下载 Windows 桌面端开启实时小地图视觉跟跑"
+                >
+                  ⬇ 下载桌面端跟跑
+                </a>
               </div>
 
               <!-- Playback scrubber: shown during playback or when scrubbed -->
