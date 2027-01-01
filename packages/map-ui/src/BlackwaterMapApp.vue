@@ -1204,11 +1204,14 @@
       <div
         v-if="isSidePanelEmbed && activeTutorialVideo && !isPureMiniView"
         class="sidepanel-video-dock"
-        @click.stop
+        :class="{ 'is-free-browse': videoAutoFollowPausedByUser }"
+        @click.stop="resumeTutorialVideoFollow"
+        :title="videoAutoFollowPausedByUser ? '点击回到当前视频角色位置' : activeTutorialVideo.title"
       >
         <div class="spv-row">
           <span class="video-sync-dot" :class="{ live: tutorialVideoPlaying, ready: tutorialVideoSyncSource !== 'none' }"></span>
           <strong class="spv-title" :title="activeTutorialVideo.title">{{ activeTutorialVideo.title }}</strong>
+          <span v-if="videoAutoFollowPausedByUser" class="spv-refocus">回到角色</span>
           <span class="spv-time">
             {{ formatDurationSec(tutorialVideoTimeSec) }} / {{ formatDurationSec(activeTutorialVideo.durationSec) }}
           </span>
@@ -1846,6 +1849,8 @@ const extensionDetected = ref(false);
 const videoFollowCamera = ref(true);
 const activeTutorialTimelineIdx = ref<number>(-1);
 let lastTutorialYawDeg: number | null = null;
+let lastSyncedVideoTimeMs: number | null = null;
+const videoAutoFollowPausedByUser = ref(false);
 let disconnectDesktopVideoSync: (() => void) | null = null;
 
 const hasEmbeddedVideoBridge = computed(() =>
@@ -2866,14 +2871,27 @@ function toggleViewMenu(): void {
 }
 
 function selectFloorFromMenu(f: 0 | 1 | 2 | 3): void {
+  if (activeTutorialVideo.value) {
+    videoAutoFollowPausedByUser.value = true;
+  }
   engine?.setOverviewFloorFilter(null, false);
   selectFloor(f);
   floorMenuOpen.value = false;
 }
 
 function selectCameraModeFromMenu(mode: CameraMode): void {
+  if (activeTutorialVideo.value) {
+    videoAutoFollowPausedByUser.value = true;
+  }
   switchCameraMode(mode);
   viewMenuOpen.value = false;
+}
+
+function resumeTutorialVideoFollow(): void {
+  if (!activeTutorialVideo.value) return;
+  videoAutoFollowPausedByUser.value = false;
+  const targetMs = lastSyncedVideoTimeMs ?? Math.round(tutorialVideoTimeSec.value * 1000);
+  applyTutorialVideoTimeMs(targetMs, true);
 }
 
 function togglePanel(which: "route" | "legend" | "settings" | "downloads" | "live"): void {
@@ -4288,7 +4306,8 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
 
   savedRouteBanner.value = null;
 
-  const floorChanged = activeFloor.value !== 0 && activeFloor.value !== floor;
+  const shouldFollow = followCam && videoFollowCamera.value && !videoAutoFollowPausedByUser.value;
+  const floorChanged = shouldFollow && activeFloor.value !== 0 && activeFloor.value !== floor;
   if (floorChanged) {
     selectFloor(floor, false);
   }
@@ -4306,7 +4325,7 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
     calloutText,
   });
 
-  if (followCam && videoFollowCamera.value && !engine?.isUserInteracting()) {
+  if (shouldFollow && !engine?.isUserInteracting()) {
     if (floorChanged) {
       engine?.frameFollowCamera(floor, sublayerId, { x, y, z }, {
         halfSpanUnits: 44,
@@ -4330,6 +4349,8 @@ async function openTutorialVideo(entry: TutorialVideoEntry): Promise<void> {
   tutorialVideoTimeSec.value = 0;
   activeTutorialTimelineIdx.value = -1;
   lastTutorialYawDeg = null;
+  lastSyncedVideoTimeMs = null;
+  videoAutoFollowPausedByUser.value = false;
   if (tutorialVideoSyncSource.value === "embedded") {
     void props.adapter.liveBridge?.closeVideoGuideWindow?.();
     tutorialVideoSyncSource.value = "none";
@@ -4435,9 +4456,24 @@ async function ingestIncomingVideoSync(payload: {
     await openTutorialVideo(match);
   }
   if (!activeTutorialVideo.value) return;
+  const wasPlaying = tutorialVideoPlaying.value;
+  const isPlaying = payload.paused === undefined ? true : !payload.paused;
+  const prevMs = lastSyncedVideoTimeMs;
+  const timeDelta = prevMs === null ? Infinity : Math.abs(payload.currentTimeMs - prevMs);
+  const timeMoved = prevMs === null || timeDelta >= 80;
+  const justSeeked = prevMs !== null && timeDelta >= 1500;
+  const justResumed = !wasPlaying && isPlaying;
+
+  if (justSeeked || justResumed) {
+    videoAutoFollowPausedByUser.value = false;
+  }
+
   tutorialVideoSyncSource.value = payload.source;
-  tutorialVideoPlaying.value = payload.paused === undefined ? true : !payload.paused;
-  applyTutorialVideoTimeMs(payload.currentTimeMs, true);
+  tutorialVideoPlaying.value = isPlaying;
+  lastSyncedVideoTimeMs = payload.currentTimeMs;
+
+  if (!timeMoved && prevMs !== null) return;
+  applyTutorialVideoTimeMs(payload.currentTimeMs, !videoAutoFollowPausedByUser.value);
 }
 
 function handleExternalVideoSyncMessage(ev: MessageEvent): void {
@@ -8713,6 +8749,20 @@ onBeforeUnmount(() => {
   display: flex;
   flex-direction: column;
   gap: 6px;
+}
+.sidepanel-video-dock.is-free-browse {
+  cursor: pointer;
+  border-color: rgba(255, 255, 255, 0.22);
+}
+.spv-refocus {
+  flex: none;
+  padding: 1px 6px;
+  border-radius: 99px;
+  background: rgba(228, 236, 0, 0.16);
+  border: 1px solid rgba(228, 236, 0, 0.45);
+  color: #f3f76c;
+  font-size: 10.5px;
+  font-weight: 800;
 }
 .spv-row {
   display: flex;
