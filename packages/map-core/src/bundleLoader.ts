@@ -18,7 +18,7 @@ export interface BundleVerifyResult {
   error?: string;
 }
 
-export const CLIENT_VERSION = "1.4.13";
+export const CLIENT_VERSION = "1.4.14";
 
 export function compareSemver(a: string, b: string): number {
   const pa = a.split(".").map((n) => parseInt(n, 10) || 0);

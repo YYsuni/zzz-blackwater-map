@@ -4440,6 +4440,16 @@ async function ingestIncomingVideoSync(payload: {
   paused?: boolean;
 }): Promise<void> {
   if (!Number.isFinite(payload.currentTimeMs)) return;
+  // In normal web/desktop mode, never hijack the user away from Saved Routes or free map browsing
+  // when a background Bilibili tab is sending extension heartbeats.
+  if (
+    payload.source === "extension" &&
+    !isSidePanelEmbed.value &&
+    !activeTutorialVideo.value &&
+    !(routeOpen.value && routeTab.value === "videos")
+  ) {
+    return;
+  }
   if (tutorialVideos.value.length === 0) {
     await refreshTutorialVideos();
   }
