@@ -4174,7 +4174,7 @@ function applyTutorialVideoTimeMs(rawVideoMs: number, followCam: boolean): void 
       drawPtIdx: 0,
       drawFrac: 0,
       progressMs: firstPt.tMs,
-      calloutText: "准备进图",
+      calloutText: null,
     });
     return;
   }
