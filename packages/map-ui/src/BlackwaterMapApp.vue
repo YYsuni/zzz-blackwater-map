@@ -717,8 +717,6 @@
                 </button>
                 <span class="util-sep">·</span>
                 <button class="util-link" @click="fitActiveSavedRouteFloors">路线总览</button>
-                <span class="util-sep">·</span>
-                <button class="util-link" @click="exportSavedRouteJson(activeSavedRoute)">导出 JSON</button>
               </div>
 
               <div v-if="activeSavedRoute.timeline?.length" class="saved-tl-section">
@@ -785,8 +783,10 @@
                   </div>
                   <div class="saved-item-meta">
                     <span>{{ (item.stats?.floors || []).map((f) => `${f}F`).join(' / ') || '1F' }}</span>
-                    <span>·</span>
-                    <span>{{ item.stats?.transitionCount ?? 0 }} 换层</span>
+                    <template v-if="item.stats?.durationSec">
+                      <span>·</span>
+                      <span>{{ formatDurationSec(item.stats.durationSec) }}</span>
+                    </template>
                   </div>
                 </div>
               </div>
@@ -3214,51 +3214,60 @@ function ingestLivePoseEvent(rawEvent: unknown): void {
 
   if (res.state.status === "tracking" && res.state.currentPose) {
     const p = res.state.currentPose;
-    const floorChanged =
-      liveAutoFloor.value &&
-      (routeFollowing.value ? activeFloor.value !== p.floor : activeFloor.value !== 0 && activeFloor.value !== p.floor);
-    if (floorChanged) {
-      if (routeFollowing.value) engine?.setOverviewFloorFilter(null, false);
-      selectFloor(p.floor, false);
-    }
-    if (routeFollowing.value && activeSavedRoute.value) {
-      checkRouteFollowNearbyStop(p.sublayerId, p.x, p.z);
-    }
-    if (liveFollowCamera.value && followYieldedByDrag.value) {
-      if (engine?.isUserInteracting()) {
-        // Keep updating anchor while user is actively holding/dragging the camera
-        followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
-        followYieldedAtMs = performance.now();
-      } else if (!followYieldAnchor) {
-        followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
-      } else if (performance.now() - followYieldedAtMs >= 250) {
-        const movedDist = Math.hypot(p.x - followYieldAnchor.x, p.z - followYieldAnchor.z);
-        const moved =
-          p.floor !== followYieldAnchor.floor ||
-          p.sublayerId !== followYieldAnchor.sublayerId ||
-          movedDist >= 1.15;
-        if (moved) {
-          followYieldedByDrag.value = false;
-          followYieldAnchor = null;
+    // Yield floor & camera control while the player is actively playing a route/video walkthrough,
+    // so live localization never fights the playback cursor; once paused, moving in-game resumes live follow automatically.
+    const playbackOwnsCamera = savedRoutePlaying.value || (tutorialVideoPlaying.value && !videoAutoFollowPausedByUser.value);
+    if (playbackOwnsCamera) {
+      followYieldedByDrag.value = true;
+      followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
+      followYieldedAtMs = performance.now();
+    } else {
+      const floorChanged =
+        liveAutoFloor.value &&
+        (routeFollowing.value ? activeFloor.value !== p.floor : activeFloor.value !== 0 && activeFloor.value !== p.floor);
+      if (floorChanged) {
+        if (routeFollowing.value) engine?.setOverviewFloorFilter(null, false);
+        selectFloor(p.floor, false);
+      }
+      if (routeFollowing.value && activeSavedRoute.value) {
+        checkRouteFollowNearbyStop(p.sublayerId, p.x, p.z);
+      }
+      if (liveFollowCamera.value && followYieldedByDrag.value) {
+        if (engine?.isUserInteracting()) {
+          // Keep updating anchor while user is actively holding/dragging the camera
+          followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
+          followYieldedAtMs = performance.now();
+        } else if (!followYieldAnchor) {
+          followYieldAnchor = { floor: p.floor, sublayerId: p.sublayerId, x: p.x, z: p.z };
+        } else if (performance.now() - followYieldedAtMs >= 250) {
+          const movedDist = Math.hypot(p.x - followYieldAnchor.x, p.z - followYieldAnchor.z);
+          const moved =
+            p.floor !== followYieldAnchor.floor ||
+            p.sublayerId !== followYieldAnchor.sublayerId ||
+            movedDist >= 1.15;
+          if (moved) {
+            followYieldedByDrag.value = false;
+            followYieldAnchor = null;
+          }
         }
       }
-    }
-    if (liveFollowCamera.value && !followYieldedByDrag.value) {
-      const needInitialFrame = !hasAutoFramedFollow.value || prevStatus === "transition" || floorChanged;
-      if (needInitialFrame) {
-        engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
-          halfSpanUnits: isPureMiniView.value ? 26 : 36,
-          northUp: !hasAutoFramedFollow.value,
-          keepZoom: hasAutoFramedFollow.value,
-        });
-        hasAutoFramedFollow.value = true;
-      } else {
-        engine?.setFollowTarget(
-          p.floor,
-          p.sublayerId,
-          { x: p.x, y: p.y, z: p.z },
-          p.yawDeg ?? p.viewYawDeg
-        );
+      if (liveFollowCamera.value && !followYieldedByDrag.value) {
+        const needInitialFrame = !hasAutoFramedFollow.value || prevStatus === "transition" || floorChanged;
+        if (needInitialFrame) {
+          engine?.frameFollowCamera(p.floor, p.sublayerId, { x: p.x, y: p.y, z: p.z }, {
+            halfSpanUnits: isPureMiniView.value ? 26 : 36,
+            northUp: !hasAutoFramedFollow.value,
+            keepZoom: hasAutoFramedFollow.value,
+          });
+          hasAutoFramedFollow.value = true;
+        } else {
+          engine?.setFollowTarget(
+            p.floor,
+            p.sublayerId,
+            { x: p.x, y: p.y, z: p.z },
+            p.yawDeg ?? p.viewYawDeg
+          );
+        }
       }
     }
   }
@@ -3859,6 +3868,9 @@ function resetSavedRoutePlay(): void {
 }
 
 function onSavedRouteScrub(ev: Event): void {
+  followYieldedByDrag.value = true;
+  followYieldAnchor = null;
+  followYieldedAtMs = performance.now();
   const val = Number((ev.target as HTMLInputElement).value);
   applySavedRoutePlaybackSec(val, true);
 }
