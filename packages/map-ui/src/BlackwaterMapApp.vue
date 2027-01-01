@@ -662,6 +662,7 @@
                   {{ savedRoutePlaying ? '⏸ 暂停' : '▶ 播放' }}
                 </button>
                 <button
+                  v-if="isLocalLiveHost"
                   class="ui-btn ui-btn-follow"
                   :class="{ active: routeFollowing }"
                   @click="toggleSavedRouteFollow"
@@ -3951,6 +3952,7 @@ function stopSavedRouteFollow(restoreOverview = true): void {
 }
 
 async function toggleSavedRouteFollow(): Promise<void> {
+  if (!isLocalLiveHost.value) return;
   if (!activeSavedRoute.value) return;
   if (routeFollowing.value) {
     stopSavedRouteFollow(true);
