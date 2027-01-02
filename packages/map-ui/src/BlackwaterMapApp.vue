@@ -1931,6 +1931,7 @@ interface RoutePlayPhase {
   toFloor?: 1 | 2 | 3;
   toSublayerId?: string;
   yawDeg: number | null;
+  yaw1Deg?: number | null;
   progressMs: number;
   stopId?: string | null;
   calloutText?: string | null;
@@ -3561,15 +3562,20 @@ function stopSavedRoutePlay(): void {
   }
 }
 
+function lerpAngleDeg(a: number, b: number, t: number): number {
+  let diff = ((b - a + 540) % 360) - 180;
+  return (a + diff * t + 360) % 360;
+}
+
 function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
   const BASE_WALK_SPEED = 28; // map units / sec at 1x (constant steady pace)
-  const STOP_DWELL_SEC = 1.6; // pause 1.6s at each combat / stay point with callout
-  const TRANSITION_DWELL_SEC = 1.3; // pause 1.3s at each elevator / platform transition
+  const TRANSITION_DWELL_SEC = 1.1; // brief clean pause at each elevator / platform transition
   const segs = doc.segments ?? [];
   if (segs.length === 0) return [];
 
-  // Map each stop to its closest vertex (segIdx, ptIdx) once so it triggers at the exact spot
-  const stopTriggerMap = new Map<string, typeof doc.stops>();
+  // Map each stop to its closest vertex (segIdx, ptIdx) ONLY as metadata for timeline jump —
+  // NEVER teleport the character off the corridor to raw stop coordinates!
+  const stopTriggerMap = new Map<string, string>();
   for (const st of doc.stops ?? []) {
     let bestKey: string | null = null;
     let bestScore = Infinity;
@@ -3587,10 +3593,8 @@ function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
         }
       }
     }
-    if (bestKey) {
-      const arr = stopTriggerMap.get(bestKey) ?? [];
-      arr.push(st);
-      stopTriggerMap.set(bestKey, arr);
+    if (bestKey && !stopTriggerMap.has(bestKey)) {
+      stopTriggerMap.set(bestKey, st.id);
     }
   }
 
@@ -3604,79 +3608,62 @@ function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
     const seg = segs[sIdx];
     if (!seg || seg.length === 0) continue;
 
+    // Precompute smooth per-vertex yaw tangents so character turns fluidly around curves
+    const segEdgeYaws: Array<number | null> = new Array(Math.max(0, seg.length - 1)).fill(null);
+    for (let i = 0; i < seg.length - 1; i++) {
+      const dx = seg[i + 1].x - seg[i].x;
+      const dz = seg[i + 1].z - seg[i].z;
+      if (Math.hypot(dx, dz) >= 0.05) {
+        segEdgeYaws[i] = ((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
+      }
+    }
+    const vertexYaws: Array<number | null> = new Array(seg.length).fill(null);
     for (let i = 0; i < seg.length; i++) {
-      const p = seg[i];
-      // Trigger any combat/stay stop anchored at this vertex
-      const stopsHere = stopTriggerMap.get(`${sIdx}:${i}`);
-      if (stopsHere) {
-        for (const st of stopsHere) {
-          const tag =
-            st.kind === "loot"
-              ? "开箱"
-              : st.kind === "interact"
-                ? "机关"
-                : st.kind === "combat"
-                  ? "战斗"
-                  : "停留";
-          phases.push({
-            kind: "stop",
-            startSec: cursorSec,
-            endSec: cursorSec + STOP_DWELL_SEC,
-            segIdx: sIdx,
-            ptIdx: i,
-            floor: st.floor,
-            sublayerId: st.sublayerId,
-            x0: st.x,
-            y0: st.y,
-            z0: st.z,
-            x1: st.x,
-            y1: st.y,
-            z1: st.z,
-            yawDeg: phases[phases.length - 1]?.yawDeg ?? null,
-            progressMs: Math.max(p.tMs, st.startMs),
-            stopId: st.id,
-            calloutText: null,
-            banner: {
-              kind: st.kind,
-              tag,
-              title: st.label,
-              sub: st.detail || "",
-            },
-          });
-          cursorSec += STOP_DWELL_SEC;
-        }
+      const prevY = i > 0 ? segEdgeYaws[i - 1] : null;
+      const nextY = i < segEdgeYaws.length ? segEdgeYaws[i] : null;
+      if (prevY !== null && nextY !== null) {
+        const delta = Math.abs(((nextY - prevY + 540) % 360) - 180);
+        // Smoothly average incoming & outgoing tangents on normal turns; keep outgoing on sharp >140° hairpins
+        vertexYaws[i] = delta > 140 ? nextY : lerpAngleDeg(prevY, nextY, 0.5);
+      } else {
+        vertexYaws[i] = nextY ?? prevY;
       }
+    }
 
-      if (i < seg.length - 1) {
-        const next = seg[i + 1];
-        const dx = next.x - p.x;
-        const dz = next.z - p.z;
-        const dist = Math.hypot(dx, dz);
-        if (dist < 0.05) continue;
-        const dur = Math.max(0.03, dist / BASE_WALK_SPEED);
-        const yaw = ((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360;
-        phases.push({
-          kind: "move",
-          startSec: cursorSec,
-          endSec: cursorSec + dur,
-          segIdx: sIdx,
-          ptIdx: i,
-          floor: p.floor,
-          sublayerId: p.sublayerId,
-          x0: p.x,
-          y0: p.y,
-          z0: p.z,
-          x1: next.x,
-          y1: next.y,
-          z1: next.z,
-          yawDeg: yaw,
-          progressMs: next.tMs,
-          stopId: null,
-          calloutText: null,
-          banner: null,
-        });
-        cursorSec += dur;
-      }
+    for (let i = 0; i < seg.length - 1; i++) {
+      const p = seg[i];
+      const next = seg[i + 1];
+      const dx = next.x - p.x;
+      const dz = next.z - p.z;
+      const dist = Math.hypot(dx, dz);
+      if (dist < 0.05) continue;
+      const dur = Math.max(0.02, dist / BASE_WALK_SPEED);
+      const edgeYaw = segEdgeYaws[i] ?? (((Math.atan2(dx, -dz) * 180) / Math.PI + 360) % 360);
+      const y0Deg = vertexYaws[i] ?? edgeYaw;
+      const y1Deg = vertexYaws[i + 1] ?? edgeYaw;
+      const stopId = stopTriggerMap.get(`${sIdx}:${i}`) ?? null;
+      phases.push({
+        kind: "move",
+        startSec: cursorSec,
+        endSec: cursorSec + dur,
+        segIdx: sIdx,
+        ptIdx: i,
+        floor: p.floor,
+        sublayerId: p.sublayerId,
+        x0: p.x,
+        y0: p.y,
+        z0: p.z,
+        x1: next.x,
+        y1: next.y,
+        z1: next.z,
+        yawDeg: y0Deg,
+        yaw1Deg: y1Deg,
+        progressMs: next.tMs,
+        stopId,
+        calloutText: null,
+        banner: null,
+      });
+      cursorSec += dur;
     }
 
     // Check boundary to next segment for elevator / platform transition
@@ -3695,30 +3682,32 @@ function buildConstantSpeedRoutePhases(doc: SavedRouteDoc): RoutePlayPhase[] {
       if (matchedTrIdx >= 0) {
         usedTr.add(matchedTrIdx);
         const tr = transitions[matchedTrIdx];
-        const toLabel = `${tr.toFloor}F ${sublayerDisplayName(tr.toSublayerId)}`;
+        const toLabel = `${nextP.floor}F ${sublayerDisplayName(nextP.sublayerId)}`;
+        const prevYaw = phases[phases.length - 1]?.yaw1Deg ?? phases[phases.length - 1]?.yawDeg ?? null;
         phases.push({
           kind: "transition",
           startSec: cursorSec,
           endSec: cursorSec + TRANSITION_DWELL_SEC,
           segIdx: sIdx,
           ptIdx: seg.length - 1,
-          floor: tr.fromFloor,
-          sublayerId: tr.fromSublayerId,
-          toFloor: tr.toFloor,
-          toSublayerId: tr.toSublayerId,
-          x0: tr.fromPos.x,
-          y0: tr.fromPos.y,
-          z0: tr.fromPos.z,
-          x1: tr.toPos.x,
-          y1: tr.toPos.y,
-          z1: tr.toPos.z,
-          yawDeg: null,
+          floor: lastP.floor,
+          sublayerId: lastP.sublayerId,
+          toFloor: nextP.floor,
+          toSublayerId: nextP.sublayerId,
+          // Anchor strictly to actual segment endpoints (lastP -> nextP) so zero jump occurs!
+          x0: lastP.x,
+          y0: lastP.y,
+          z0: lastP.z,
+          x1: nextP.x,
+          y1: nextP.y,
+          z1: nextP.z,
+          yawDeg: prevYaw,
           progressMs: tr.tMs,
           stopId: null,
           calloutText: null,
           banner: {
             kind: "transition",
-            tag: tr.fromFloor !== tr.toFloor ? "跨层" : "换层",
+            tag: lastP.floor !== nextP.floor ? "跨层" : "换层",
             title: `${tr.name} → ${toLabel}`,
             sub: "",
           },
@@ -3786,12 +3775,16 @@ function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
   let y = ph.y0;
   let z = ph.z0;
   let drawFrac = 0;
+  let curYawDeg = ph.yawDeg;
 
   if (ph.kind === "move") {
     x = ph.x0 + (ph.x1 - ph.x0) * f;
     y = ph.y0 + (ph.y1 - ph.y0) * f;
     z = ph.z0 + (ph.z1 - ph.z0) * f;
     drawFrac = f;
+    if (ph.yawDeg !== null && ph.yaw1Deg !== null && ph.yaw1Deg !== undefined) {
+      curYawDeg = lerpAngleDeg(ph.yawDeg, ph.yaw1Deg, f);
+    }
   } else if (ph.kind === "transition" && f >= 0.55 && ph.toFloor && ph.toSublayerId) {
     // Switch floor midway through the elevator pause so user sees entry -> exit cleanly
     floor = ph.toFloor;
@@ -3821,7 +3814,7 @@ function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
     x,
     y,
     z,
-    yawDeg: ph.yawDeg,
+    yawDeg: curYawDeg,
     drawSegIdx: ph.segIdx,
     drawPtIdx: ph.ptIdx,
     drawFrac,
@@ -3837,7 +3830,7 @@ function applySavedRoutePlaybackSec(sec: number, followCam: boolean): void {
         keepZoom: true,
       });
     } else {
-      engine?.setFollowTarget(floor, sublayerId, { x, y, z }, ph.yawDeg);
+      engine?.setFollowTarget(floor, sublayerId, { x, y, z }, curYawDeg);
     }
   }
 }
@@ -4635,6 +4628,17 @@ function focusSavedRouteTimelineItem(item: RouteTimelineEntry): void {
     let targetPhase: RoutePlayPhase | undefined;
     if (item.id) {
       targetPhase = savedRoutePhases.find((p) => p.stopId === item.id);
+      if (!targetPhase) {
+        let bestScore = Infinity;
+        for (const p of savedRoutePhases) {
+          if (p.kind !== "move" || p.sublayerId !== item.sublayerId) continue;
+          const score = Math.hypot(p.x0 - item.x, p.z0 - item.z) + Math.abs(p.progressMs - item.tMs) / 2500;
+          if (score < bestScore) {
+            bestScore = score;
+            targetPhase = p;
+          }
+        }
+      }
     } else if (item.kind === "start") {
       targetPhase = savedRoutePhases[0];
     } else if (item.kind === "end") {

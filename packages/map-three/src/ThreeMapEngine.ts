@@ -2606,10 +2606,10 @@ export class ThreeMapEngine {
     renderOrder = 14
   ): THREE.Mesh | null {
     if (pts.length < 2) return null;
-    // Decimate jittery sub-0.5-unit samples while preserving start & end
+    // Decimate jittery sub-0.35-unit samples while preserving start & end
     const filtered: THREE.Vector3[] = [pts[0]];
     for (let i = 1; i < pts.length - 1; i++) {
-      if (pts[i].distanceTo(filtered[filtered.length - 1]) >= 0.55) {
+      if (pts[i].distanceTo(filtered[filtered.length - 1]) >= 0.35) {
         filtered.push(pts[i]);
       }
     }
@@ -2621,8 +2621,8 @@ export class ThreeMapEngine {
 
     const sampled =
       filtered.length >= 3
-        ? new THREE.CatmullRomCurve3(filtered, false, "catmullrom", 0.15).getPoints(
-            Math.min(1200, Math.max(12, filtered.length * 3))
+        ? new THREE.CatmullRomCurve3(filtered, false, "centripetal").getPoints(
+            Math.min(2600, Math.max(16, filtered.length * 4))
           )
         : filtered;
 
