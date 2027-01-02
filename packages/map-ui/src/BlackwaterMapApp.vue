@@ -704,28 +704,37 @@
                   <li
                     v-for="(item, idx) in activeSavedRoute.timeline"
                     :key="`${item.kind}-${idx}-${item.tMs}`"
-                    :class="{ active: highlightedStopId && item.id === highlightedStopId }"
-                    @click="focusSavedRouteTimelineItem(item)"
+                    :class="{
+                      active: selectedTimelineIdx === idx || (Boolean(highlightedStopId) && item.id === highlightedStopId),
+                      expanded: selectedTimelineIdx === idx && Boolean(item.detail),
+                    }"
+                    @click="onClickSavedTimelineItem(item, idx)"
                   >
-                    <span class="tl-badge" :class="`tl-${item.kind}`">
-                      {{
-                        item.kind === 'start'
-                          ? '起'
-                          : item.kind === 'end'
-                            ? '终'
-                            : item.kind === 'loot'
-                              ? '箱'
-                              : item.kind === 'interact'
-                                ? '机'
-                                : item.kind === 'combat'
-                                  ? '战'
-                                  : item.kind === 'stay'
-                                    ? '停'
-                                    : '梯'
-                      }}
-                    </span>
-                    <span class="tl-label">{{ item.label }}</span>
-                    <code class="tl-time">{{ formatDurationSec(item.tMs / 1000) }}</code>
+                    <div class="tl-row">
+                      <span class="tl-badge" :class="`tl-${item.kind}`">
+                        {{
+                          item.kind === 'start'
+                            ? '起'
+                            : item.kind === 'end'
+                              ? '终'
+                              : item.kind === 'loot'
+                                ? '箱'
+                                : item.kind === 'interact'
+                                  ? '机'
+                                  : item.kind === 'combat'
+                                    ? '战'
+                                    : item.kind === 'stay'
+                                      ? '停'
+                                      : '梯'
+                        }}
+                      </span>
+                      <span class="tl-label">{{ item.label }}</span>
+                      <span v-if="item.detail" class="tl-detail-caret" :class="{ open: selectedTimelineIdx === idx }">▾</span>
+                      <code class="tl-time">{{ formatDurationSec(item.tMs / 1000) }}</code>
+                    </div>
+                    <p v-if="selectedTimelineIdx === idx && item.detail" class="tl-detail" @click.stop>
+                      {{ item.detail }}
+                    </p>
                   </li>
                 </ol>
               </div>
@@ -1942,6 +1951,7 @@ const activeSavedRoute = ref<SavedRouteDoc | null>(null);
 const highlightedStopId = ref<string | null>(null);
 const showSavedStopLabels = ref(false);
 const savedTimelineOpen = ref(false);
+const selectedTimelineIdx = ref<number | null>(null);
 const savedRoutePlaying = ref(false);
 const routeFollowing = ref(false);
 let routeFollowStartedLive = false;
@@ -4103,6 +4113,7 @@ function showSavedRouteDoc(doc: SavedRouteDoc): void {
   activeSavedRoute.value = doc;
   highlightedStopId.value = null;
   savedTimelineOpen.value = false;
+  selectedTimelineIdx.value = null;
   savedRouteBanner.value = null;
   savedRoutePhases = buildConstantSpeedRoutePhases(doc);
   savedRouteTotalSec.value = savedRoutePhases.length > 0 ? savedRoutePhases[savedRoutePhases.length - 1].endSec : 0;
@@ -4161,6 +4172,7 @@ function clearSavedRouteView(): void {
   stopSavedRouteFollow(false);
   activeSavedRoute.value = null;
   highlightedStopId.value = null;
+  selectedTimelineIdx.value = null;
   savedRouteBanner.value = null;
   savedRoutePhases = [];
   engine?.setOverviewFloorFilter(null, false);
@@ -4435,6 +4447,7 @@ async function openTutorialVideo(entry: TutorialVideoEntry): Promise<void> {
   stopSavedRouteFollow(false);
   activeSavedRoute.value = null;
   highlightedStopId.value = null;
+  selectedTimelineIdx.value = null;
   savedRouteBanner.value = null;
   tutorialVideoLoadError.value = null;
   tutorialVideoPlaying.value = false;
@@ -4620,6 +4633,11 @@ function handleExternalVideoSyncMessage(ev: MessageEvent): void {
     currentTimeMs: timeMs,
     paused,
   });
+}
+
+function onClickSavedTimelineItem(item: RouteTimelineEntry, idx: number): void {
+  selectedTimelineIdx.value = selectedTimelineIdx.value === idx ? null : idx;
+  focusSavedRouteTimelineItem(item);
 }
 
 function focusSavedRouteTimelineItem(item: RouteTimelineEntry): void {
@@ -8547,16 +8565,16 @@ onBeforeUnmount(() => {
   list-style: none;
   margin: 2px 0 0;
   padding: 0;
-  max-height: 220px;
+  max-height: 290px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 3px;
 }
 .saved-timeline li {
   display: flex;
-  align-items: center;
-  gap: 8px;
+  flex-direction: column;
+  gap: 5px;
   padding: 6px 6px;
   border-radius: 7px;
   background: transparent;
@@ -8569,6 +8587,42 @@ onBeforeUnmount(() => {
 .saved-timeline li.active {
   background: rgba(201, 207, 36, 0.12);
   color: #ffffff;
+}
+.saved-timeline li.expanded {
+  background: rgba(201, 207, 36, 0.14);
+}
+.tl-row {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 0;
+}
+.tl-detail-caret {
+  font-size: 10px;
+  color: #7d8594;
+  flex-shrink: 0;
+  transition: transform 0.15s ease, color 0.15s ease;
+}
+.saved-timeline li:hover .tl-detail-caret,
+.tl-detail-caret.open {
+  color: #c9cf24;
+}
+.tl-detail-caret.open {
+  transform: rotate(180deg);
+}
+.tl-detail {
+  margin: 0 2px 2px 29px;
+  padding: 6px 8px;
+  border-left: 2px solid #c9cf24;
+  border-radius: 0 6px 6px 0;
+  background: rgba(14, 16, 20, 0.58);
+  font-size: 12px;
+  line-height: 1.55;
+  color: #d4dbe8;
+  white-space: normal;
+  word-break: break-word;
+  cursor: text;
+  user-select: text;
 }
 .tl-badge {
   width: 22px;

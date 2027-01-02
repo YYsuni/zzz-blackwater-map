@@ -352,6 +352,7 @@ export interface RouteTimelineEntry {
   id?: string;
   linkId?: string;
   label: string;
+  detail?: string;
   floor: 1 | 2 | 3;
   sublayerId: string;
   toFloor?: 1 | 2 | 3;

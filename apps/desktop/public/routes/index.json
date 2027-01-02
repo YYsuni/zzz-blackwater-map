@@ -4,110 +4,110 @@
     {
       "id": "blackwater-fixed-beginner",
       "title": "黑水基地固定路线（萌新速通）",
-      "description": "1F 拉闸 → 2F 搜刮 → 1F 全清 → 2F 撤离",
+      "description": "萌新零思考固定动线：开局双闸→回1F杀狗清卡→2F顺时针+地下4房→VIP撤离（1000W+）",
       "source": "curated",
       "createdAt": "2026-12-29T08:33:15Z",
       "stats": {
         "rawPoints": 1894,
-        "settledPoints": 1635,
+        "settledPoints": 1663,
         "durationSec": 667.8,
         "floors": [
           1,
           2
         ],
-        "stopCount": 19,
+        "stopCount": 15,
         "transitionCount": 12
       }
     },
     {
       "id": "blackwater-wanzhou-1848w",
       "title": "1+1挽昼 无时停无冰激凌 手柄1848W 路线详解",
-      "description": "1F / 2F / 3F 完整实战路线（1848W）",
+      "description": "1+1挽昼300W进场冲顶：双闸→2F圆盘→掐2分半回1F杀狗→1F/2F全收→补黑单质上3F（1848W）",
       "source": "curated",
       "createdAt": "2026-12-30T15:46:54Z",
       "stats": {
         "rawPoints": 1939,
-        "settledPoints": 2136,
+        "settledPoints": 1987,
         "durationSec": 1412.5,
         "floors": [
           1,
           2,
           3
         ],
-        "stopCount": 40,
+        "stopCount": 20,
         "transitionCount": 14
       }
     },
     {
       "id": "blackwater-formula-600w",
       "title": "黑水基地公式600万 无金包无空轨路线",
-      "description": "无金包无空轨 600万公式撤离路线（1F/2F）",
+      "description": "零门槛全紫装600W公式：无金包无空轨，靠追踪指引+VIP借道+信标杀狗+1F双卡撤离",
       "source": "curated",
       "createdAt": "2026-12-31T15:17:55Z",
       "stats": {
         "rawPoints": 1647,
-        "settledPoints": 1229,
+        "settledPoints": 1259,
         "durationSec": 1309.9,
         "floors": [
           1,
           2
         ],
-        "stopCount": 26,
+        "stopCount": 14,
         "transitionCount": 12
       }
     },
     {
       "id": "blackwater-terrain-guide-1f2f",
       "title": "黑水基地一二层全图地形教学（路痴必看）",
-      "description": "1F / 2F 全图地形基准点与通道详解",
+      "description": "1F三基准点+2F五基准点全图地形认路课：用主路/小道/死路彻底串通一二层拓扑",
       "source": "curated",
       "createdAt": "2026-12-31T15:40:58Z",
       "stats": {
         "rawPoints": 5722,
-        "settledPoints": 2653,
+        "settledPoints": 2603,
         "durationSec": 1799.9,
         "floors": [
           1,
           2
         ],
-        "stopCount": 60,
+        "stopCount": 16,
         "transitionCount": 16
       }
     },
     {
       "id": "blackwater-18min-90-safes",
       "title": "固定路线18分钟摸完黑水基地90%保险",
-      "description": "18分钟高效扫荡全图 90% 保险箱固定路线（1F/2F）",
+      "description": "0投资12邦布图鉴流：卡1F十分钟生死线、一布吃多房、放生地下4房，18分钟摸完90%保险",
       "source": "curated",
       "createdAt": "2026-12-31T15:50:40Z",
       "stats": {
         "rawPoints": 2239,
-        "settledPoints": 1655,
+        "settledPoints": 1578,
         "durationSec": 1173.9,
         "floors": [
           1,
           2
         ],
-        "stopCount": 39,
+        "stopCount": 17,
         "transitionCount": 5
       }
     },
     {
       "id": "blackwater-double-switch-dog",
       "title": "21挽昼开局双闸杀狗路线（25分钟全程实况）",
-      "description": "开局拉双闸速杀狗 1F/2F/3F 全程实况路线",
+      "description": "2+1挽昼开局双闸速杀狗：1分钟双闸→艾莲聚怪→1F卡狗→2F空轨+地下4房→3F庄园（1440W）",
       "source": "curated",
       "createdAt": "2026-12-31T15:56:07Z",
       "stats": {
         "rawPoints": 2411,
-        "settledPoints": 2534,
+        "settledPoints": 2418,
         "durationSec": 1556.0,
         "floors": [
           1,
           2,
           3
         ],
-        "stopCount": 40,
+        "stopCount": 16,
         "transitionCount": 15
       }
     }

@@ -4,18 +4,18 @@
   "mapId": "blackwater",
   "mapVersion": "v1.0.0",
   "title": "黑水基地公式600万 无金包无空轨路线",
-  "description": "无金包无空轨 600万公式撤离路线",
+  "description": "零门槛全紫装600W公式：无金包无空轨，靠追踪指引+VIP借道+信标杀狗+1F双卡撤离",
   "source": "curated",
   "createdAt": "2026-12-31T15:17:55Z",
   "stats": {
     "rawPoints": 1647,
-    "settledPoints": 1229,
+    "settledPoints": 1259,
     "durationSec": 1309.9,
     "floors": [
       1,
       2
     ],
-    "stopCount": 26,
+    "stopCount": 14,
     "transitionCount": 12
   },
   "segments": [
@@ -8431,37 +8431,37 @@
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 54.79,
+        "x": 54.8,
         "y": 28.5,
-        "z": 27.05,
+        "z": 27.1,
         "tMs": 1193333
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 54.254,
+        "x": 54.261,
         "y": 28.5,
-        "z": 24.913,
-        "tMs": 1194770
+        "z": 24.948,
+        "tMs": 1194691
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.721,
+        "x": 53.725,
         "y": 28.5,
-        "z": 22.936,
-        "tMs": 1196105
+        "z": 22.957,
+        "tMs": 1195954
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.193,
+        "x": 53.195,
         "y": 28.5,
-        "z": 21.204,
-        "tMs": 1197286
+        "z": 21.214,
+        "tMs": 1197069
       },
       {
         "floor": 1,
@@ -8470,7 +8470,7 @@
         "x": 52.67,
         "y": 28.5,
         "z": 19.66,
-        "tMs": 1198349
+        "tMs": 1198073
       },
       {
         "floor": 1,
@@ -8479,7 +8479,7 @@
         "x": 52.17,
         "y": 28.5,
         "z": 19.16,
-        "tMs": 1198810
+        "tMs": 1198506
       },
       {
         "floor": 1,
@@ -8488,7 +8488,7 @@
         "x": 51.67,
         "y": 28.5,
         "z": 18.66,
-        "tMs": 1199271
+        "tMs": 1198939
       },
       {
         "floor": 1,
@@ -8497,7 +8497,7 @@
         "x": 50.087,
         "y": 28.5,
         "z": 17.327,
-        "tMs": 1200621
+        "tMs": 1200206
       },
       {
         "floor": 1,
@@ -8506,7 +8506,7 @@
         "x": 48.503,
         "y": 28.5,
         "z": 15.993,
-        "tMs": 1201970
+        "tMs": 1201474
       },
       {
         "floor": 1,
@@ -8515,7 +8515,7 @@
         "x": 46.92,
         "y": 28.5,
         "z": 14.66,
-        "tMs": 1203320
+        "tMs": 1202741
       },
       {
         "floor": 1,
@@ -8524,7 +8524,7 @@
         "x": 45.337,
         "y": 28.5,
         "z": 13.327,
-        "tMs": 1204670
+        "tMs": 1204008
       },
       {
         "floor": 1,
@@ -8533,7 +8533,7 @@
         "x": 43.753,
         "y": 28.5,
         "z": 11.993,
-        "tMs": 1206020
+        "tMs": 1205275
       },
       {
         "floor": 1,
@@ -8542,7 +8542,7 @@
         "x": 42.17,
         "y": 28.5,
         "z": 10.66,
-        "tMs": 1207369
+        "tMs": 1206543
       },
       {
         "floor": 1,
@@ -8551,7 +8551,7 @@
         "x": 41.67,
         "y": 28.5,
         "z": 10.16,
-        "tMs": 1207831
+        "tMs": 1206976
       },
       {
         "floor": 1,
@@ -8560,718 +8560,799 @@
         "x": 41.17,
         "y": 28.5,
         "z": 9.66,
-        "tMs": 1208292
+        "tMs": 1207409
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-012",
-        "x": 41.142,
+        "x": 41.123,
         "y": 26.53,
-        "z": 8.227,
-        "tMs": 1209226
+        "z": 8.002,
+        "tMs": 1208424
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-012",
-        "x": 40.763,
+        "x": 40.975,
         "y": 26.53,
-        "z": 7.514,
-        "tMs": 1209753
+        "z": 6.733,
+        "tMs": 1209206
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-012",
+        "x": 40.646,
+        "y": 26.53,
+        "z": 6.071,
+        "tMs": 1209659
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-012",
+        "x": 40.097,
+        "y": 26.53,
+        "z": 6.032,
+        "tMs": 1209996
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-011",
-        "x": 39.879,
+        "x": 39.333,
         "y": 27.5,
-        "z": 7.821,
-        "tMs": 1210363
+        "z": 6.502,
+        "tMs": 1210545
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-010",
+        "x": 38.403,
+        "y": 27.5,
+        "z": 7.308,
+        "tMs": 1211299
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-007",
+        "x": 37.389,
+        "y": 25.6,
+        "z": 8.268,
+        "tMs": 1212153
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-007",
+        "x": 36.37,
+        "y": 25.6,
+        "z": 9.214,
+        "tMs": 1213005
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 38.618,
+        "x": 35.394,
         "y": 28.5,
-        "z": 8.864,
-        "tMs": 1211429
+        "z": 10.021,
+        "tMs": 1213780
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 37.214,
+        "x": 34.463,
         "y": 28.5,
-        "z": 10.123,
-        "tMs": 1212659
+        "z": 10.677,
+        "tMs": 1214477
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.793,
+        "x": 33.249,
         "y": 28.5,
-        "z": 11.254,
-        "tMs": 1213844
+        "z": 10.873,
+        "tMs": 1215231
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.356,
+        "x": 31.912,
         "y": 28.5,
-        "z": 12.095,
-        "tMs": 1214929
+        "z": 11.013,
+        "tMs": 1216053
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.867,
+        "x": 30.436,
         "y": 28.5,
-        "z": 12.56,
-        "tMs": 1215947
+        "z": 11.063,
+        "tMs": 1216957
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.311,
+        "x": 28.922,
         "y": 28.5,
-        "z": 12.631,
-        "tMs": 1216962
+        "z": 11.012,
+        "tMs": 1217885
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 29.757,
+        "x": 27.494,
         "y": 28.5,
-        "z": 12.382,
-        "tMs": 1217988
+        "z": 10.867,
+        "tMs": 1218763
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.354,
+        "x": 26.17,
         "y": 28.5,
-        "z": 11.961,
-        "tMs": 1218944
+        "z": 10.66,
+        "tMs": 1219584
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 27.243,
+        "x": 25.67,
         "y": 28.5,
-        "z": 11.512,
-        "tMs": 1219725
+        "z": 10.16,
+        "tMs": 1220017
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 26.455,
+        "x": 25.17,
         "y": 28.5,
-        "z": 11.11,
-        "tMs": 1220302
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.903,
-        "y": 28.5,
-        "z": 10.753,
-        "tMs": 1220731
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.462,
-        "y": 28.5,
-        "z": 10.415,
-        "tMs": 1221093
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.144,
-        "y": 28.5,
-        "z": 9.967,
-        "tMs": 1221452
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-006",
-        "x": 24.835,
-        "y": 28.5,
-        "z": 9.435,
-        "tMs": 1221852
+        "z": 9.66,
+        "tMs": 1220450
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
-        "x": 24.522,
+        "x": 24.61,
         "y": 27.28,
-        "z": 8.713,
-        "tMs": 1222365
+        "z": 8.21,
+        "tMs": 1221401
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
-        "x": 24.174,
+        "x": 24.039,
         "y": 27.28,
-        "z": 7.691,
-        "tMs": 1223069
+        "z": 6.589,
+        "tMs": 1222454
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-035",
-        "x": 23.764,
+        "x": 23.454,
         "y": 26.09,
-        "z": 6.322,
-        "tMs": 1224001
+        "z": 4.74,
+        "tMs": 1223641
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 23.291,
+        "x": 22.858,
         "y": 24.9,
-        "z": 4.658,
-        "tMs": 1225130
+        "z": 2.719,
+        "tMs": 1224931
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 22.776,
+        "x": 22.257,
         "y": 24.9,
-        "z": 2.806,
-        "tMs": 1226383
+        "z": 0.616,
+        "tMs": 1226270
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 22.24,
+        "x": 21.655,
         "y": 24.9,
-        "z": 0.861,
-        "tMs": 1227698
+        "z": -1.511,
+        "tMs": 1227624
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 21.697,
+        "x": 21.056,
         "y": 24.9,
-        "z": -1.133,
-        "tMs": 1229046
+        "z": -3.634,
+        "tMs": 1228974
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 21.154,
+        "x": 20.473,
         "y": 24.9,
-        "z": -3.174,
-        "tMs": 1230423
+        "z": -5.724,
+        "tMs": 1230302
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 20.621,
+        "x": 19.927,
         "y": 24.9,
-        "z": -5.264,
-        "tMs": 1231830
+        "z": -7.74,
+        "tMs": 1231581
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 20.107,
+        "x": 19.451,
         "y": 24.9,
-        "z": -7.399,
-        "tMs": 1233262
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-015",
-        "x": 19.624,
-        "y": 24.9,
-        "z": -9.566,
-        "tMs": 1234709
+        "z": -9.64,
+        "tMs": 1232780
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-015",
-        "x": 19.18,
+        "x": 19.075,
         "y": 22.77,
-        "z": -11.75,
-        "tMs": 1236163
+        "z": -11.407,
+        "tMs": 1233886
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-015",
-        "x": 18.777,
+        "x": 18.821,
         "y": 22.77,
-        "z": -13.945,
-        "tMs": 1237618
+        "z": -13.073,
+        "tMs": 1234918
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 18.418,
+        "x": 18.692,
         "y": 20.63,
-        "z": -16.148,
-        "tMs": 1239074
+        "z": -14.711,
+        "tMs": 1235924
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 18.102,
+        "x": 18.683,
         "y": 20.63,
-        "z": -18.355,
-        "tMs": 1240527
+        "z": -16.412,
+        "tMs": 1236966
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 17.827,
+        "x": 18.78,
         "y": 20.63,
-        "z": -20.557,
-        "tMs": 1241975
+        "z": -18.249,
+        "tMs": 1238092
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-014",
+        "x": 18.954,
+        "y": 20.63,
+        "z": -20.243,
+        "tMs": 1239317
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 17.593,
+        "x": 19.17,
         "y": 18.5,
-        "z": -22.741,
-        "tMs": 1243407
+        "z": -22.34,
+        "tMs": 1240608
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 17.392,
+        "x": 20.42,
         "y": 18.5,
-        "z": -24.889,
-        "tMs": 1244814
+        "z": -23.59,
+        "tMs": 1241690
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 17.217,
+        "x": 21.67,
         "y": 18.5,
-        "z": -26.989,
-        "tMs": 1246188
+        "z": -24.84,
+        "tMs": 1242772
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 17.061,
+        "x": 22.17,
         "y": 18.5,
-        "z": -29.035,
-        "tMs": 1247526
+        "z": -25.34,
+        "tMs": 1243205
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 16.921,
+        "x": 23.17,
         "y": 18.5,
-        "z": -31.021,
-        "tMs": 1248824
+        "z": -25.34,
+        "tMs": 1243818
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-008",
+        "x": 24.17,
+        "y": 18.5,
+        "z": -25.34,
+        "tMs": 1244430
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-018",
+        "x": 23.67,
+        "y": 20.04,
+        "z": -25.84,
+        "tMs": 1244863
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-019",
+        "x": 22.427,
+        "y": 19.26,
+        "z": -27.11,
+        "tMs": 1245951
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-008",
+        "x": 21.206,
+        "y": 18.5,
+        "z": -28.392,
+        "tMs": 1247034
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-008",
+        "x": 20.024,
+        "y": 18.5,
+        "z": -29.694,
+        "tMs": 1248111
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-008",
+        "x": 18.872,
+        "y": 18.5,
+        "z": -31.012,
+        "tMs": 1249183
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 16.8,
+        "x": 17.945,
         "y": 16.08,
-        "z": -32.941,
-        "tMs": 1250078
+        "z": -32.434,
+        "tMs": 1250222
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 16.706,
+        "x": 17.58,
         "y": 16.08,
-        "z": -34.791,
-        "tMs": 1251286
+        "z": -34.118,
+        "tMs": 1251277
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 16.646,
+        "x": 17.31,
         "y": 16.08,
-        "z": -36.583,
-        "tMs": 1252456
+        "z": -35.891,
+        "tMs": 1252375
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-016",
-        "x": 16.625,
+        "x": 17.183,
         "y": 16.08,
-        "z": -38.339,
-        "tMs": 1253601
+        "z": -37.814,
+        "tMs": 1253555
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-016",
+        "x": 17.185,
+        "y": 16.08,
+        "z": -39.894,
+        "tMs": 1254828
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
-        "x": 16.646,
+        "x": 17.275,
         "y": 13.67,
-        "z": -40.079,
-        "tMs": 1254735
+        "z": -42.086,
+        "tMs": 1256171
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
-        "x": 16.71,
+        "x": 17.415,
         "y": 13.67,
-        "z": -41.812,
-        "tMs": 1255866
+        "z": -44.313,
+        "tMs": 1257537
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-017",
-        "x": 16.815,
+        "x": 17.591,
         "y": 13.67,
-        "z": -43.543,
-        "tMs": 1256997
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-017",
-        "x": 16.962,
-        "y": 13.67,
-        "z": -45.273,
-        "tMs": 1258130
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-017",
-        "x": 17.148,
-        "y": 13.67,
-        "z": -47.0,
-        "tMs": 1259262
+        "z": -46.504,
+        "tMs": 1258883
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.37,
+        "x": 17.81,
         "y": 11.3,
-        "z": -48.717,
-        "tMs": 1260391
+        "z": -48.62,
+        "tMs": 1260186
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.626,
+        "x": 18.087,
         "y": 11.3,
-        "z": -50.411,
-        "tMs": 1261508
+        "z": -50.659,
+        "tMs": 1261445
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.918,
+        "x": 18.438,
         "y": 11.3,
-        "z": -52.073,
-        "tMs": 1262608
+        "z": -52.637,
+        "tMs": 1262675
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 18.249,
+        "x": 18.87,
         "y": 11.3,
-        "z": -53.7,
-        "tMs": 1263691
+        "z": -54.573,
+        "tMs": 1263890
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 18.625,
+        "x": 19.388,
         "y": 11.3,
-        "z": -55.297,
-        "tMs": 1264761
+        "z": -56.479,
+        "tMs": 1265099
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 19.051,
+        "x": 19.993,
         "y": 11.3,
-        "z": -56.871,
-        "tMs": 1265824
+        "z": -58.358,
+        "tMs": 1266308
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 19.53,
+        "x": 20.685,
         "y": 11.3,
-        "z": -58.428,
-        "tMs": 1266886
+        "z": -60.214,
+        "tMs": 1267520
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 20.063,
+        "x": 21.464,
         "y": 11.3,
-        "z": -59.973,
-        "tMs": 1267952
+        "z": -62.053,
+        "tMs": 1268743
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 20.654,
+        "x": 22.328,
         "y": 11.3,
-        "z": -61.52,
-        "tMs": 1269032
+        "z": -63.885,
+        "tMs": 1269984
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 21.307,
+        "x": 23.268,
         "y": 11.3,
-        "z": -63.091,
-        "tMs": 1270141
+        "z": -65.724,
+        "tMs": 1271248
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 22.016,
+        "x": 24.261,
         "y": 11.3,
-        "z": -64.707,
-        "tMs": 1271292
+        "z": -67.573,
+        "tMs": 1272533
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 22.757,
+        "x": 25.272,
         "y": 11.3,
-        "z": -66.379,
-        "tMs": 1272485
+        "z": -69.415,
+        "tMs": 1273819
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 23.481,
+        "x": 26.247,
         "y": 11.3,
-        "z": -68.097,
-        "tMs": 1273700
+        "z": -71.214,
+        "tMs": 1275072
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 24.13,
+        "x": 27.129,
         "y": 11.3,
-        "z": -69.841,
-        "tMs": 1274914
+        "z": -72.935,
+        "tMs": 1276256
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 24.658,
+        "x": 27.871,
         "y": 11.3,
-        "z": -71.591,
-        "tMs": 1276106
+        "z": -74.576,
+        "tMs": 1277358
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.043,
+        "x": 28.456,
         "y": 11.3,
-        "z": -73.321,
-        "tMs": 1277261
+        "z": -76.174,
+        "tMs": 1278400
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.301,
+        "x": 28.897,
         "y": 11.3,
-        "z": -74.994,
-        "tMs": 1278366
+        "z": -77.762,
+        "tMs": 1279409
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.483,
+        "x": 29.223,
         "y": 11.3,
-        "z": -76.586,
-        "tMs": 1279411
+        "z": -79.302,
+        "tMs": 1280373
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.682,
+        "x": 29.473,
         "y": 11.3,
-        "z": -78.1,
-        "tMs": 1280406
+        "z": -80.675,
+        "tMs": 1281227
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 26.005,
+        "x": 29.688,
         "y": 11.3,
-        "z": -79.551,
-        "tMs": 1281376
+        "z": -81.762,
+        "tMs": 1281906
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 26.552,
+        "x": 29.902,
         "y": 11.3,
-        "z": -80.936,
-        "tMs": 1282346
+        "z": -82.543,
+        "tMs": 1282401
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 27.391,
+        "x": 30.141,
         "y": 11.3,
-        "z": -82.223,
-        "tMs": 1283348
+        "z": -83.1,
+        "tMs": 1282773
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 28.547,
+        "x": 30.402,
         "y": 11.3,
-        "z": -83.387,
-        "tMs": 1284418
+        "z": -83.552,
+        "tMs": 1283092
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 29.997,
+        "x": 30.839,
         "y": 11.3,
-        "z": -84.438,
-        "tMs": 1285586
+        "z": -83.915,
+        "tMs": 1283440
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 31.68,
+        "x": 31.346,
         "y": 11.3,
-        "z": -85.411,
-        "tMs": 1286853
+        "z": -84.298,
+        "tMs": 1283829
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 33.514,
+        "x": 32.023,
         "y": 11.3,
-        "z": -86.345,
-        "tMs": 1288195
+        "z": -84.743,
+        "tMs": 1284325
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 35.425,
+        "x": 32.97,
         "y": 11.3,
-        "z": -87.264,
-        "tMs": 1289578
+        "z": -85.31,
+        "tMs": 1285001
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 37.362,
+        "x": 34.234,
         "y": 11.3,
-        "z": -88.178,
-        "tMs": 1290975
+        "z": -86.032,
+        "tMs": 1285892
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 39.284,
+        "x": 35.77,
         "y": 11.3,
-        "z": -89.085,
-        "tMs": 1292361
+        "z": -86.893,
+        "tMs": 1286970
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 41.134,
+        "x": 37.47,
         "y": 11.3,
-        "z": -89.972,
-        "tMs": 1293698
+        "z": -87.84,
+        "tMs": 1288162
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 42.832,
+        "x": 39.225,
         "y": 11.3,
-        "z": -90.814,
-        "tMs": 1294934
+        "z": -88.82,
+        "tMs": 1289392
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 44.327,
+        "x": 40.936,
         "y": 11.3,
-        "z": -91.599,
-        "tMs": 1296035
+        "z": -89.786,
+        "tMs": 1290595
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 42.515,
+        "y": 11.3,
+        "z": -90.702,
+        "tMs": 1291712
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 43.911,
+        "y": 11.3,
+        "z": -91.547,
+        "tMs": 1292712
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-009",
+        "x": 45.17,
+        "y": 11.3,
+        "z": -92.34,
+        "tMs": 1293623
       },
       {
         "floor": 1,
@@ -9279,8 +9360,8 @@
         "surfaceId": "surf-1f-main-walk-009",
         "x": 45.67,
         "y": 11.3,
-        "z": -92.34,
-        "tMs": 1297036
+        "z": -92.84,
+        "tMs": 1294056
       },
       {
         "floor": 1,
@@ -9288,98 +9369,17 @@
         "surfaceId": "surf-1f-main-walk-009",
         "x": 46.17,
         "y": 11.3,
-        "z": -92.84,
-        "tMs": 1297497
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 46.67,
-        "y": 11.3,
         "z": -93.34,
-        "tMs": 1297958
+        "tMs": 1294488
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 46.842,
+        "x": 46.17,
         "y": 11.3,
-        "z": -95.39,
-        "tMs": 1299300
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.014,
-        "y": 11.3,
-        "z": -97.44,
-        "tMs": 1300641
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.186,
-        "y": 11.3,
-        "z": -99.491,
-        "tMs": 1301983
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.358,
-        "y": 11.3,
-        "z": -101.541,
-        "tMs": 1303324
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.53,
-        "y": 11.3,
-        "z": -103.591,
-        "tMs": 1304666
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.358,
-        "y": 11.3,
-        "z": -101.641,
-        "tMs": 1305943
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.186,
-        "y": 11.3,
-        "z": -99.691,
-        "tMs": 1307219
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 47.014,
-        "y": 11.3,
-        "z": -97.74,
-        "tMs": 1308496
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 46.842,
-        "y": 11.3,
-        "z": -95.79,
-        "tMs": 1309772
+        "z": -94.34,
+        "tMs": 1295101
       },
       {
         "floor": 1,
@@ -9388,1428 +9388,1698 @@
         "x": 46.67,
         "y": 11.3,
         "z": -93.84,
-        "tMs": 1311049
+        "tMs": 1295534
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 46.17,
+        "x": 46.67,
         "y": 11.3,
         "z": -92.84,
-        "tMs": 1311778
+        "tMs": 1296146
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 45.67,
+        "x": 47.262,
         "y": 11.3,
-        "z": -92.34,
-        "tMs": 1312239
+        "z": -90.709,
+        "tMs": 1297500
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 44.267,
+        "x": 47.853,
         "y": 11.3,
-        "z": -91.513,
-        "tMs": 1313301
+        "z": -88.58,
+        "tMs": 1298853
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 42.701,
+        "x": 48.441,
         "y": 11.3,
-        "z": -90.627,
-        "tMs": 1314475
+        "z": -86.457,
+        "tMs": 1300201
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 40.921,
+        "x": 49.016,
         "y": 11.3,
-        "z": -89.664,
-        "tMs": 1315794
+        "z": -84.355,
+        "tMs": 1301536
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 38.994,
+        "x": 49.559,
         "y": 11.3,
-        "z": -88.649,
-        "tMs": 1317214
+        "z": -82.299,
+        "tMs": 1302837
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 37.044,
+        "x": 50.039,
         "y": 11.3,
-        "z": -87.628,
-        "tMs": 1318650
+        "z": -80.318,
+        "tMs": 1304085
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 35.195,
+        "x": 50.422,
         "y": 11.3,
-        "z": -86.647,
-        "tMs": 1320014
+        "z": -78.423,
+        "tMs": 1305269
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 33.552,
+        "x": 50.681,
         "y": 11.3,
-        "z": -85.737,
-        "tMs": 1321239
+        "z": -76.599,
+        "tMs": 1306397
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 32.167,
+        "x": 50.801,
         "y": 11.3,
-        "z": -84.904,
-        "tMs": 1322293
+        "z": -74.804,
+        "tMs": 1307499
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 31.038,
+        "x": 50.772,
         "y": 11.3,
-        "z": -84.131,
-        "tMs": 1323186
+        "z": -72.987,
+        "tMs": 1308611
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 30.118,
+        "x": 50.594,
         "y": 11.3,
-        "z": -83.389,
-        "tMs": 1323956
+        "z": -71.108,
+        "tMs": 1309766
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 29.351,
+        "x": 50.272,
         "y": 11.3,
-        "z": -82.65,
-        "tMs": 1324651
+        "z": -69.173,
+        "tMs": 1310967
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 28.685,
+        "x": 49.82,
         "y": 11.3,
-        "z": -81.872,
-        "tMs": 1325318
+        "z": -67.249,
+        "tMs": 1312177
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 28.079,
+        "x": 49.252,
         "y": 11.3,
-        "z": -81.005,
-        "tMs": 1326008
+        "z": -65.441,
+        "tMs": 1313337
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 27.511,
+        "x": 48.586,
         "y": 11.3,
-        "z": -79.989,
-        "tMs": 1326767
+        "z": -63.829,
+        "tMs": 1314406
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 26.968,
+        "x": 47.846,
         "y": 11.3,
-        "z": -78.768,
-        "tMs": 1327639
+        "z": -62.43,
+        "tMs": 1315374
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 26.436,
+        "x": 47.062,
         "y": 11.3,
-        "z": -77.299,
-        "tMs": 1328657
+        "z": -61.21,
+        "tMs": 1316262
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.898,
+        "x": 46.257,
         "y": 11.3,
-        "z": -75.581,
-        "tMs": 1329832
+        "z": -60.105,
+        "tMs": 1317099
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 25.344,
+        "x": 45.444,
         "y": 11.3,
-        "z": -73.662,
-        "tMs": 1331134
+        "z": -59.05,
+        "tMs": 1317915
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 24.776,
+        "x": 44.665,
         "y": 11.3,
-        "z": -71.629,
-        "tMs": 1332510
+        "z": -57.621,
+        "tMs": 1318911
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-009",
-        "x": 24.204,
+        "x": 44.293,
         "y": 11.3,
-        "z": -69.569,
-        "tMs": 1333904
+        "z": -55.823,
+        "tMs": 1320036
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 23.638,
-        "y": 11.3,
-        "z": -67.551,
-        "tMs": 1335271
+        "surfaceId": "slope-1f-main-walk-029",
+        "x": 43.955,
+        "y": 12.24,
+        "z": -53.909,
+        "tMs": 1321225
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 23.08,
-        "y": 11.3,
-        "z": -65.626,
-        "tMs": 1336578
+        "surfaceId": "slope-1f-main-walk-029",
+        "x": 43.664,
+        "y": 12.24,
+        "z": -51.826,
+        "tMs": 1322513
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 22.526,
-        "y": 11.3,
-        "z": -63.814,
-        "tMs": 1337813
+        "surfaceId": "slope-1f-main-walk-028",
+        "x": 43.41,
+        "y": 13.21,
+        "z": -49.59,
+        "tMs": 1323891
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 21.96,
-        "y": 11.3,
-        "z": -62.108,
-        "tMs": 1338986
+        "surfaceId": "slope-1f-main-walk-028",
+        "x": 43.176,
+        "y": 13.21,
+        "z": -47.26,
+        "tMs": 1325324
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 21.37,
-        "y": 11.3,
-        "z": -60.484,
-        "tMs": 1340113
+        "surfaceId": "surf-1f-main-walk-013",
+        "x": 42.949,
+        "y": 14.2,
+        "z": -44.889,
+        "tMs": 1326783
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 20.755,
-        "y": 11.3,
-        "z": -58.93,
-        "tMs": 1341202
+        "surfaceId": "surf-1f-main-walk-013",
+        "x": 42.724,
+        "y": 14.2,
+        "z": -42.51,
+        "tMs": 1328246
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 20.129,
-        "y": 11.3,
-        "z": -57.448,
-        "tMs": 1342251
+        "surfaceId": "surf-1f-main-walk-013",
+        "x": 42.5,
+        "y": 14.2,
+        "z": -40.155,
+        "tMs": 1329694
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 19.513,
-        "y": 11.3,
-        "z": -56.031,
-        "tMs": 1343259
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 42.278,
+        "y": 20.8,
+        "z": -37.887,
+        "tMs": 1331089
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 18.925,
-        "y": 11.3,
-        "z": -54.639,
-        "tMs": 1344244
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 42.058,
+        "y": 20.8,
+        "z": -35.818,
+        "tMs": 1332363
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 18.385,
-        "y": 11.3,
-        "z": -53.215,
-        "tMs": 1345237
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 41.83,
+        "y": 20.8,
+        "z": -34.07,
+        "tMs": 1333442
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.917,
-        "y": 11.3,
-        "z": -51.717,
-        "tMs": 1346260
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 41.574,
+        "y": 20.8,
+        "z": -32.706,
+        "tMs": 1334292
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.549,
-        "y": 11.3,
-        "z": -50.137,
-        "tMs": 1347318
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 41.264,
+        "y": 20.8,
+        "z": -31.686,
+        "tMs": 1334945
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-009",
-        "x": 17.304,
-        "y": 11.3,
-        "z": -48.472,
-        "tMs": 1348416
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 40.884,
+        "y": 20.8,
+        "z": -30.909,
+        "tMs": 1335474
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-017",
-        "x": 17.186,
-        "y": 13.67,
-        "z": -46.702,
-        "tMs": 1349572
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 40.445,
+        "y": 20.8,
+        "z": -30.277,
+        "tMs": 1335945
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-017",
-        "x": 17.18,
-        "y": 13.67,
-        "z": -44.799,
-        "tMs": 1350814
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 39.975,
+        "y": 20.8,
+        "z": -29.719,
+        "tMs": 1336392
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-017",
-        "x": 17.257,
-        "y": 13.67,
-        "z": -42.751,
-        "tMs": 1352150
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 39.502,
+        "y": 20.8,
+        "z": -29.351,
+        "tMs": 1336759
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-016",
-        "x": 17.385,
-        "y": 16.08,
-        "z": -40.582,
-        "tMs": 1353566
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 38.92,
+        "y": 20.8,
+        "z": -29.067,
+        "tMs": 1337155
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-016",
-        "x": 17.538,
-        "y": 16.08,
-        "z": -38.341,
-        "tMs": 1355031
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 38.145,
+        "y": 20.8,
+        "z": -28.813,
+        "tMs": 1337654
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-016",
-        "x": 17.7,
-        "y": 16.08,
-        "z": -36.067,
-        "tMs": 1356518
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 37.024,
+        "y": 20.8,
+        "z": -28.569,
+        "tMs": 1338357
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
-        "surfaceId": "slope-1f-main-walk-016",
-        "x": 17.865,
-        "y": 16.08,
-        "z": -33.784,
-        "tMs": 1358011
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 35.496,
+        "y": 20.8,
+        "z": -28.302,
+        "tMs": 1339307
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 33.619,
+        "y": 20.8,
+        "z": -28.004,
+        "tMs": 1340470
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-011",
+        "x": 31.525,
+        "y": 20.8,
+        "z": -27.683,
+        "tMs": 1341767
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-018",
+        "x": 29.336,
+        "y": 20.04,
+        "z": -27.35,
+        "tMs": 1343123
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-018",
+        "x": 27.117,
+        "y": 20.04,
+        "z": -27.014,
+        "tMs": 1344496
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-018",
+        "x": 24.894,
+        "y": 20.04,
+        "z": -26.677,
+        "tMs": 1345873
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-019",
+        "x": 22.67,
+        "y": 19.26,
+        "z": -26.34,
+        "tMs": 1347250
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.03,
+        "x": 21.17,
         "y": 18.5,
-        "z": -31.498,
-        "tMs": 1359505
+        "z": -24.84,
+        "tMs": 1348549
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.195,
+        "x": 19.55,
         "y": 18.5,
-        "z": -29.213,
-        "tMs": 1360999
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.36,
-        "y": 18.5,
-        "z": -26.928,
-        "tMs": 1362493
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.524,
-        "y": 18.5,
-        "z": -24.642,
-        "tMs": 1363987
-      },
-      {
-        "floor": 1,
-        "sublayerId": "1f-main",
-        "surfaceId": "surf-1f-main-walk-008",
-        "x": 18.689,
-        "y": 18.5,
-        "z": -22.357,
-        "tMs": 1365481
+        "z": -22.68,
+        "tMs": 1350202
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 18.854,
+        "x": 19.157,
         "y": 20.63,
-        "z": -20.072,
-        "tMs": 1366975
+        "z": -21.653,
+        "tMs": 1350875
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 19.019,
+        "x": 18.845,
         "y": 20.63,
-        "z": -17.787,
-        "tMs": 1368469
+        "z": -20.548,
+        "tMs": 1351578
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 19.184,
+        "x": 18.67,
         "y": 20.63,
-        "z": -15.503,
-        "tMs": 1369962
+        "z": -19.273,
+        "tMs": 1352366
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-014",
-        "x": 19.35,
+        "x": 18.643,
         "y": 20.63,
-        "z": -13.227,
-        "tMs": 1371450
+        "z": -17.746,
+        "tMs": 1353301
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-014",
+        "x": 18.738,
+        "y": 20.63,
+        "z": -15.946,
+        "tMs": 1354405
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "slope-1f-main-walk-014",
+        "x": 18.914,
+        "y": 20.63,
+        "z": -13.943,
+        "tMs": 1355636
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-015",
-        "x": 19.52,
+        "x": 19.131,
         "y": 22.77,
-        "z": -10.978,
-        "tMs": 1372921
+        "z": -11.867,
+        "tMs": 1356913
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 19.701,
+        "x": 19.365,
         "y": 24.9,
-        "z": -8.791,
-        "tMs": 1374352
+        "z": -9.846,
+        "tMs": 1358159
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 19.91,
+        "x": 19.613,
         "y": 24.9,
-        "z": -6.705,
-        "tMs": 1375719
+        "z": -7.944,
+        "tMs": 1359334
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 20.173,
+        "x": 19.885,
         "y": 24.9,
-        "z": -4.738,
-        "tMs": 1377013
+        "z": -6.16,
+        "tMs": 1360438
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 20.52,
+        "x": 20.191,
         "y": 24.9,
-        "z": -2.869,
-        "tMs": 1378253
+        "z": -4.458,
+        "tMs": 1361497
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 20.975,
+        "x": 20.54,
         "y": 24.9,
-        "z": -1.045,
-        "tMs": 1379479
+        "z": -2.798,
+        "tMs": 1362536
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 21.547,
+        "x": 20.936,
         "y": 24.9,
-        "z": 0.778,
-        "tMs": 1380725
+        "z": -1.158,
+        "tMs": 1363568
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 22.199,
+        "x": 21.381,
         "y": 24.9,
-        "z": 2.584,
-        "tMs": 1381976
+        "z": 0.47,
+        "tMs": 1364602
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-015",
-        "x": 22.857,
+        "x": 21.874,
         "y": 24.9,
-        "z": 4.286,
-        "tMs": 1383166
+        "z": 2.095,
+        "tMs": 1365641
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-015",
+        "x": 22.417,
+        "y": 24.9,
+        "z": 3.726,
+        "tMs": 1366694
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-035",
-        "x": 23.443,
+        "x": 23.004,
         "y": 26.09,
-        "z": 5.794,
-        "tMs": 1384221
+        "z": 5.374,
+        "tMs": 1367765
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
-        "x": 23.924,
+        "x": 23.632,
         "y": 27.28,
-        "z": 7.092,
-        "tMs": 1385124
+        "z": 7.036,
+        "tMs": 1368853
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "slope-1f-main-walk-034",
-        "x": 24.325,
+        "x": 24.297,
         "y": 27.28,
-        "z": 8.246,
-        "tMs": 1385921
+        "z": 8.697,
+        "tMs": 1369948
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 24.705,
+        "x": 25.005,
         "y": 28.5,
-        "z": 9.33,
-        "tMs": 1386670
+        "z": 10.326,
+        "tMs": 1371036
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.129,
+        "x": 25.782,
         "y": 28.5,
-        "z": 10.38,
-        "tMs": 1387408
+        "z": 11.903,
+        "tMs": 1372112
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.657,
+        "x": 26.659,
         "y": 28.5,
-        "z": 11.403,
-        "tMs": 1388159
+        "z": 13.426,
+        "tMs": 1373188
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 26.347,
+        "x": 27.642,
         "y": 28.5,
-        "z": 12.424,
-        "tMs": 1388962
+        "z": 14.893,
+        "tMs": 1374269
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 27.23,
+        "x": 28.666,
         "y": 28.5,
-        "z": 13.494,
-        "tMs": 1389867
+        "z": 16.265,
+        "tMs": 1375317
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.276,
+        "x": 29.599,
         "y": 28.5,
-        "z": 14.652,
-        "tMs": 1390885
+        "z": 17.458,
+        "tMs": 1376244
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 29.391,
+        "x": 30.313,
         "y": 28.5,
-        "z": 15.902,
-        "tMs": 1391977
+        "z": 18.402,
+        "tMs": 1376969
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 30.451,
+        "x": 30.762,
         "y": 28.5,
-        "z": 17.223,
-        "tMs": 1393081
+        "z": 19.107,
+        "tMs": 1377481
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.359,
+        "x": 30.993,
         "y": 28.5,
-        "z": 18.606,
-        "tMs": 1394160
+        "z": 19.661,
+        "tMs": 1377848
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.064,
+        "x": 31.085,
         "y": 28.5,
-        "z": 20.063,
-        "tMs": 1395216
+        "z": 20.16,
+        "tMs": 1378159
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.559,
+        "x": 31.096,
         "y": 28.5,
-        "z": 21.626,
-        "tMs": 1396285
+        "z": 20.667,
+        "tMs": 1378469
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.856,
+        "x": 31.049,
         "y": 28.5,
-        "z": 23.339,
-        "tMs": 1397419
+        "z": 21.229,
+        "tMs": 1378814
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.99,
+        "x": 30.946,
         "y": 28.5,
-        "z": 25.236,
-        "tMs": 1398658
+        "z": 21.901,
+        "tMs": 1379231
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.007,
+        "x": 30.79,
         "y": 28.5,
-        "z": 27.318,
-        "tMs": 1400016
+        "z": 22.737,
+        "tMs": 1379751
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.954,
+        "x": 30.604,
         "y": 28.5,
-        "z": 29.547,
-        "tMs": 1401470
+        "z": 23.74,
+        "tMs": 1380376
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.867,
+        "x": 30.425,
         "y": 28.5,
-        "z": 31.864,
-        "tMs": 1402982
+        "z": 24.871,
+        "tMs": 1381077
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.769,
+        "x": 30.293,
         "y": 28.5,
-        "z": 34.218,
-        "tMs": 1404518
+        "z": 26.104,
+        "tMs": 1381836
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.669,
+        "x": 30.229,
         "y": 28.5,
-        "z": 36.583,
-        "tMs": 1406062
+        "z": 27.473,
+        "tMs": 1382676
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.567,
+        "x": 30.236,
         "y": 28.5,
-        "z": 38.951,
-        "tMs": 1407607
+        "z": 29.054,
+        "tMs": 1383643
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.466,
+        "x": 30.3,
         "y": 28.5,
-        "z": 41.318,
-        "tMs": 1409153
+        "z": 30.886,
+        "tMs": 1384766
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.365,
+        "x": 30.401,
         "y": 28.5,
-        "z": 43.686,
-        "tMs": 1410698
+        "z": 32.937,
+        "tMs": 1386023
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.263,
+        "x": 30.52,
         "y": 28.5,
-        "z": 46.053,
-        "tMs": 1412243
+        "z": 35.126,
+        "tMs": 1387365
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.162,
+        "x": 30.647,
         "y": 28.5,
-        "z": 48.421,
-        "tMs": 1413788
+        "z": 37.375,
+        "tMs": 1388744
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 32.061,
+        "x": 30.776,
         "y": 28.5,
-        "z": 50.788,
-        "tMs": 1415333
+        "z": 39.642,
+        "tMs": 1390135
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.959,
+        "x": 30.905,
         "y": 28.5,
-        "z": 53.153,
-        "tMs": 1416877
+        "z": 41.913,
+        "tMs": 1391527
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.857,
+        "x": 31.034,
         "y": 28.5,
-        "z": 55.507,
-        "tMs": 1418413
+        "z": 44.184,
+        "tMs": 1392920
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.751,
+        "x": 31.163,
         "y": 28.5,
-        "z": 57.82,
-        "tMs": 1419923
+        "z": 46.455,
+        "tMs": 1394312
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.634,
+        "x": 31.292,
         "y": 28.5,
-        "z": 60.043,
-        "tMs": 1421375
+        "z": 48.726,
+        "tMs": 1395705
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.489,
+        "x": 31.421,
         "y": 28.5,
-        "z": 62.119,
-        "tMs": 1422732
+        "z": 50.995,
+        "tMs": 1397096
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.293,
+        "x": 31.547,
         "y": 28.5,
-        "z": 64.017,
-        "tMs": 1423976
+        "z": 53.253,
+        "tMs": 1398481
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.022,
+        "x": 31.664,
         "y": 28.5,
-        "z": 65.752,
-        "tMs": 1425121
+        "z": 55.476,
+        "tMs": 1399843
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 30.654,
+        "x": 31.753,
         "y": 28.5,
-        "z": 67.373,
-        "tMs": 1426205
+        "z": 57.615,
+        "tMs": 1401154
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 30.173,
+        "x": 31.785,
         "y": 28.5,
-        "z": 68.932,
-        "tMs": 1427269
+        "z": 59.62,
+        "tMs": 1402382
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 29.567,
+        "x": 31.724,
         "y": 28.5,
-        "z": 70.473,
-        "tMs": 1428349
+        "z": 61.46,
+        "tMs": 1403509
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.83,
+        "x": 31.541,
         "y": 28.5,
-        "z": 72.03,
-        "tMs": 1429472
+        "z": 63.138,
+        "tMs": 1404542
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 27.982,
+        "x": 31.228,
         "y": 28.5,
-        "z": 73.594,
-        "tMs": 1430632
+        "z": 64.673,
+        "tMs": 1405502
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 27.089,
+        "x": 30.793,
         "y": 28.5,
-        "z": 75.075,
-        "tMs": 1431760
+        "z": 66.073,
+        "tMs": 1406399
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 26.253,
+        "x": 30.246,
         "y": 28.5,
-        "z": 76.306,
-        "tMs": 1432730
+        "z": 67.33,
+        "tMs": 1407239
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.56,
+        "x": 29.578,
         "y": 28.5,
-        "z": 77.116,
-        "tMs": 1433425
+        "z": 68.441,
+        "tMs": 1408032
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.05,
+        "x": 28.76,
         "y": 28.5,
-        "z": 77.415,
-        "tMs": 1433810
+        "z": 69.394,
+        "tMs": 1408801
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 24.575,
+        "x": 27.76,
         "y": 28.5,
-        "z": 76.696,
-        "tMs": 1434373
+        "z": 70.159,
+        "tMs": 1409572
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 24.645,
+        "x": 26.55,
         "y": 28.5,
-        "z": 75.971,
-        "tMs": 1434848
+        "z": 70.687,
+        "tMs": 1410380
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.001,
+        "x": 25.106,
         "y": 28.5,
-        "z": 75.208,
-        "tMs": 1435397
+        "z": 70.95,
+        "tMs": 1411279
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 25.722,
+        "x": 23.414,
         "y": 28.5,
-        "z": 74.486,
-        "tMs": 1436062
+        "z": 70.96,
+        "tMs": 1412315
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 26.851,
+        "x": 21.49,
         "y": 28.5,
-        "z": 73.807,
-        "tMs": 1436921
+        "z": 70.775,
+        "tMs": 1413498
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 28.337,
+        "x": 19.394,
         "y": 28.5,
-        "z": 73.136,
-        "tMs": 1437984
+        "z": 70.469,
+        "tMs": 1414795
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 30.022,
+        "x": 17.196,
         "y": 28.5,
-        "z": 72.451,
-        "tMs": 1439171
+        "z": 70.102,
+        "tMs": 1416159
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 31.695,
+        "x": 14.957,
         "y": 28.5,
-        "z": 71.743,
-        "tMs": 1440355
+        "z": 69.714,
+        "tMs": 1417551
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.18,
+        "x": 12.705,
         "y": 28.5,
-        "z": 71.005,
-        "tMs": 1441437
+        "z": 69.32,
+        "tMs": 1418950
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.386,
+        "x": 10.45,
         "y": 28.5,
-        "z": 70.213,
-        "tMs": 1442378
+        "z": 68.925,
+        "tMs": 1420351
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.293,
+        "x": 8.196,
         "y": 28.5,
-        "z": 69.335,
-        "tMs": 1443200
+        "z": 68.53,
+        "tMs": 1421753
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.912,
+        "x": 5.942,
         "y": 28.5,
-        "z": 68.352,
-        "tMs": 1443958
+        "z": 68.135,
+        "tMs": 1423154
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 36.259,
+        "x": 3.687,
         "y": 28.5,
-        "z": 67.257,
-        "tMs": 1444707
+        "z": 67.74,
+        "tMs": 1424555
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 36.353,
+        "x": 1.433,
         "y": 28.5,
-        "z": 66.061,
-        "tMs": 1445489
+        "z": 67.345,
+        "tMs": 1425956
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 36.228,
+        "x": -0.821,
         "y": 28.5,
-        "z": 64.79,
-        "tMs": 1446322
+        "z": 66.95,
+        "tMs": 1427357
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.935,
+        "x": -3.076,
         "y": 28.5,
-        "z": 63.462,
-        "tMs": 1447209
+        "z": 66.555,
+        "tMs": 1428759
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.536,
+        "x": -5.33,
         "y": 28.5,
-        "z": 62.083,
-        "tMs": 1448145
+        "z": 66.16,
+        "tMs": 1430160
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.092,
+        "x": -3.242,
         "y": 28.5,
-        "z": 60.646,
-        "tMs": 1449126
+        "z": 66.575,
+        "tMs": 1431463
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.657,
+        "x": -1.162,
         "y": 28.5,
-        "z": 59.148,
-        "tMs": 1450143
+        "z": 66.986,
+        "tMs": 1432761
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.268,
+        "x": 0.901,
         "y": 28.5,
-        "z": 57.6,
-        "tMs": 1451184
+        "z": 67.388,
+        "tMs": 1434048
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.947,
+        "x": 2.923,
         "y": 28.5,
-        "z": 56.018,
-        "tMs": 1452237
+        "z": 67.764,
+        "tMs": 1435307
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.703,
+        "x": 4.877,
         "y": 28.5,
-        "z": 54.404,
-        "tMs": 1453301
+        "z": 68.088,
+        "tMs": 1436520
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.538,
+        "x": 6.747,
         "y": 28.5,
-        "z": 52.742,
-        "tMs": 1454390
+        "z": 68.329,
+        "tMs": 1437674
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.446,
+        "x": 8.537,
         "y": 28.5,
-        "z": 50.992,
-        "tMs": 1455533
+        "z": 68.461,
+        "tMs": 1438773
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.414,
+        "x": 10.265,
         "y": 28.5,
-        "z": 49.111,
-        "tMs": 1456759
+        "z": 68.465,
+        "tMs": 1439831
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.428,
+        "x": 11.949,
         "y": 28.5,
-        "z": 47.082,
-        "tMs": 1458082
+        "z": 68.333,
+        "tMs": 1440865
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.468,
+        "x": 13.6,
         "y": 28.5,
-        "z": 44.928,
-        "tMs": 1459487
+        "z": 68.064,
+        "tMs": 1441889
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.521,
+        "x": 15.222,
         "y": 28.5,
-        "z": 42.697,
-        "tMs": 1460942
+        "z": 67.657,
+        "tMs": 1442913
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.579,
+        "x": 16.821,
         "y": 28.5,
-        "z": 40.432,
-        "tMs": 1462420
+        "z": 67.109,
+        "tMs": 1443948
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.638,
+        "x": 18.41,
         "y": 28.5,
-        "z": 38.157,
-        "tMs": 1463904
+        "z": 66.418,
+        "tMs": 1445009
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.697,
+        "x": 20.011,
         "y": 28.5,
-        "z": 35.879,
-        "tMs": 1465390
+        "z": 65.581,
+        "tMs": 1446115
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.756,
+        "x": 21.653,
         "y": 28.5,
-        "z": 33.602,
-        "tMs": 1466875
+        "z": 64.604,
+        "tMs": 1447284
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.815,
+        "x": 23.346,
         "y": 28.5,
-        "z": 31.325,
-        "tMs": 1468361
+        "z": 63.513,
+        "tMs": 1448517
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.874,
+        "x": 25.067,
         "y": 28.5,
-        "z": 29.048,
-        "tMs": 1469846
+        "z": 62.356,
+        "tMs": 1449787
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 33.935,
+        "x": 26.742,
         "y": 28.5,
-        "z": 26.776,
-        "tMs": 1471328
+        "z": 61.207,
+        "tMs": 1451031
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.009,
+        "x": 28.252,
         "y": 28.5,
-        "z": 24.534,
-        "tMs": 1472791
+        "z": 60.159,
+        "tMs": 1452156
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.133,
+        "x": 29.476,
         "y": 28.5,
-        "z": 22.393,
-        "tMs": 1474189
+        "z": 59.293,
+        "tMs": 1453074
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.396,
+        "x": 30.358,
         "y": 28.5,
-        "z": 20.484,
-        "tMs": 1475446
+        "z": 58.637,
+        "tMs": 1453747
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 34.828,
+        "x": 30.94,
         "y": 28.5,
-        "z": 18.833,
-        "tMs": 1476558
+        "z": 58.147,
+        "tMs": 1454213
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 35.873,
+        "x": 31.324,
         "y": 28.5,
-        "z": 17.9,
-        "tMs": 1477472
+        "z": 57.728,
+        "tMs": 1454561
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 37.242,
+        "x": 31.603,
         "y": 28.5,
-        "z": 17.259,
-        "tMs": 1478458
+        "z": 57.274,
+        "tMs": 1454887
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 38.957,
+        "x": 31.819,
         "y": 28.5,
-        "z": 16.897,
-        "tMs": 1479601
+        "z": 56.681,
+        "tMs": 1455274
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 40.872,
+        "x": 31.977,
         "y": 28.5,
-        "z": 16.674,
-        "tMs": 1480858
+        "z": 55.834,
+        "tMs": 1455801
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 42.849,
+        "x": 32.073,
         "y": 28.5,
-        "z": 16.513,
-        "tMs": 1482152
+        "z": 54.63,
+        "tMs": 1456541
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 44.789,
+        "x": 32.116,
         "y": 28.5,
-        "z": 16.408,
-        "tMs": 1483418
+        "z": 53.026,
+        "tMs": 1457523
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 46.615,
+        "x": 32.124,
         "y": 28.5,
-        "z": 16.399,
-        "tMs": 1484609
+        "z": 51.084,
+        "tMs": 1458712
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 48.265,
+        "x": 32.115,
         "y": 28.5,
-        "z": 16.553,
-        "tMs": 1485689
+        "z": 48.929,
+        "tMs": 1460031
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 49.699,
+        "x": 32.101,
         "y": 28.5,
-        "z": 16.934,
-        "tMs": 1486657
+        "z": 46.679,
+        "tMs": 1461409
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 50.916,
+        "x": 32.086,
         "y": 28.5,
-        "z": 17.572,
-        "tMs": 1487553
+        "z": 44.407,
+        "tMs": 1462800
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 51.988,
+        "x": 32.074,
         "y": 28.5,
-        "z": 18.395,
-        "tMs": 1488434
+        "z": 42.153,
+        "tMs": 1464180
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 52.754,
+        "x": 32.07,
         "y": 28.5,
-        "z": 19.671,
-        "tMs": 1489405
+        "z": 39.953,
+        "tMs": 1465527
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.323,
+        "x": 32.083,
         "y": 28.5,
-        "z": 21.347,
-        "tMs": 1490559
+        "z": 37.839,
+        "tMs": 1466821
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 53.848,
+        "x": 32.126,
         "y": 28.5,
-        "z": 23.138,
-        "tMs": 1491776
+        "z": 35.828,
+        "tMs": 1468053
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 54.33,
+        "x": 32.21,
         "y": 28.5,
-        "z": 25.059,
-        "tMs": 1493068
+        "z": 33.904,
+        "tMs": 1469231
       },
       {
         "floor": 1,
         "sublayerId": "1f-main",
         "surfaceId": "surf-1f-main-walk-006",
-        "x": 54.79,
+        "x": 32.345,
         "y": 28.5,
-        "z": 27.05,
+        "z": 32.033,
+        "tMs": 1470380
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 32.535,
+        "y": 28.5,
+        "z": 30.173,
+        "tMs": 1471524
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 32.782,
+        "y": 28.5,
+        "z": 28.292,
+        "tMs": 1472686
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 33.083,
+        "y": 28.5,
+        "z": 26.38,
+        "tMs": 1473871
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 33.431,
+        "y": 28.5,
+        "z": 24.483,
+        "tMs": 1475052
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 33.818,
+        "y": 28.5,
+        "z": 22.697,
+        "tMs": 1476171
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 34.236,
+        "y": 28.5,
+        "z": 21.101,
+        "tMs": 1477181
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 34.67,
+        "y": 28.5,
+        "z": 19.66,
+        "tMs": 1478102
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 35.17,
+        "y": 28.5,
+        "z": 19.16,
+        "tMs": 1478535
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 35.67,
+        "y": 28.5,
+        "z": 18.66,
+        "tMs": 1478968
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 37.125,
+        "y": 28.5,
+        "z": 18.451,
+        "tMs": 1479868
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 38.751,
+        "y": 28.5,
+        "z": 18.293,
+        "tMs": 1480868
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 40.607,
+        "y": 28.5,
+        "z": 18.206,
+        "tMs": 1482005
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 42.63,
+        "y": 28.5,
+        "z": 18.173,
+        "tMs": 1483244
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 44.71,
+        "y": 28.5,
+        "z": 18.173,
+        "tMs": 1484518
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 46.733,
+        "y": 28.5,
+        "z": 18.206,
+        "tMs": 1485756
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 48.589,
+        "y": 28.5,
+        "z": 18.293,
+        "tMs": 1486894
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 50.215,
+        "y": 28.5,
+        "z": 18.451,
+        "tMs": 1487894
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 51.67,
+        "y": 28.5,
+        "z": 18.66,
+        "tMs": 1488794
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 52.17,
+        "y": 28.5,
+        "z": 19.16,
+        "tMs": 1489227
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 52.67,
+        "y": 28.5,
+        "z": 19.66,
+        "tMs": 1489660
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 53.195,
+        "y": 28.5,
+        "z": 21.214,
+        "tMs": 1490664
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 53.725,
+        "y": 28.5,
+        "z": 22.957,
+        "tMs": 1491779
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 54.261,
+        "y": 28.5,
+        "z": 24.948,
+        "tMs": 1493042
+      },
+      {
+        "floor": 1,
+        "sublayerId": "1f-main",
+        "surfaceId": "surf-1f-main-walk-006",
+        "x": 54.8,
+        "y": 28.5,
+        "z": 27.1,
         "tMs": 1494400
       }
     ],
@@ -11117,456 +11387,251 @@
     {
       "id": "stop-01",
       "kind": "interact",
-      "label": "拉闸",
-      "detail": "",
+      "label": "拉 1F 总控电闸（遇怪吃复原药）",
+      "detail": "遇怪提前喝复原药剂硬抗免伤，拉下 1F 电闸后直接上 2F。",
       "floor": 1,
       "sublayerId": "1f-hub-upper",
       "surfaceId": "surf-1f-hub-upper-walk-004",
       "x": 10.91,
       "y": 45.5,
       "z": 38.043,
-      "startMs": 231067,
-      "endMs": 250267,
-      "durationSec": 19.2,
-      "pathLength": 21.2,
-      "radius": 14.3
+      "startMs": 244902,
+      "endMs": 247902,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-02",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
+      "label": "刷天桥房卡变第 1 邦布（前 5 分钟无惧狗）",
+      "detail": "刷卡后先切追踪左上供电中心红卡房；解锁容器与两机箱后变第 1 只邦布开吃（前 5 分钟狗不会打邦布）。",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-043",
-      "x": 18.74,
+      "x": 22.725,
       "y": 35.1,
-      "z": -118.754,
-      "startMs": 289200,
-      "endMs": 311600,
-      "durationSec": 22.4,
-      "pathLength": 35.1,
-      "radius": 12.4
+      "z": -116.315,
+      "startMs": 310911,
+      "endMs": 313911,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-03",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-043",
-      "x": 25.35,
-      "y": 35.1,
-      "z": -107.828,
-      "startMs": 311867,
-      "endMs": 334800,
-      "durationSec": 22.9,
-      "pathLength": 25.3,
-      "radius": 10.1
-    },
-    {
-      "id": "stop-04",
-      "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-043",
-      "x": 21.905,
-      "y": 35.1,
-      "z": -119.748,
-      "startMs": 335067,
-      "endMs": 344133,
-      "durationSec": 9.1,
-      "pathLength": 30.3,
-      "radius": 10.1
-    },
-    {
-      "id": "stop-05",
-      "kind": "interact",
-      "label": "拉闸",
-      "detail": "",
+      "label": "原路下电梯拉 2F 总控电闸",
+      "detail": "若狗刷出黑墙直接用一体刃破开，拉下 2F 电闸。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "x": -14.234,
       "y": 13.6,
       "z": -174.695,
-      "startMs": 374267,
-      "endMs": 375767,
-      "durationSec": 2,
-      "pathLength": 0,
-      "radius": 1.7
+      "startMs": 394216,
+      "endMs": 397216,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
-      "id": "stop-06",
-      "kind": "stay",
-      "label": "停留",
-      "detail": "",
+      "id": "stop-04",
+      "kind": "combat",
+      "label": "双开闸门关门诱狗 → 色雷斯人赶狗",
+      "detail": "穿过双开闸门立刻关门等狗传送撞墙，破墙后变色雷斯人把狗赶进 CD，保证接下来开总裁红卡房绝对安全。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "surfaceId": "surf-2f-lower-walk-046",
       "x": -35.181,
       "y": 13.6,
       "z": -195.962,
-      "startMs": 384400,
-      "endMs": 424400,
-      "durationSec": 40,
-      "pathLength": 97.5,
-      "radius": 14.3
+      "startMs": 417216,
+      "endMs": 420216,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
-      "id": "stop-07",
+      "id": "stop-05",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
+      "label": "供电中心红卡房变第 2 邦布（换备战道具）",
+      "detail": "走到最深处解锁两存盘机柜开第 2 只邦布并搜工程电脑（重点捡猎犬獠牙）；吃完立刻把焚咒余火和征服者换上快捷栏。",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
-      "x": -38.262,
+      "x": -38.208,
       "y": 40.6,
-      "z": -198.941,
-      "startMs": 436133,
-      "endMs": 526533,
-      "durationSec": 90.4,
-      "pathLength": 90.3,
-      "radius": 11.7
+      "z": -196.587,
+      "startMs": 477371,
+      "endMs": 480371,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
-      "id": "stop-08",
-      "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 131.93,
-      "y": 40.6,
-      "z": -90.67,
-      "startMs": 593467,
-      "endMs": 607867,
-      "durationSec": 14.4,
-      "pathLength": 43.1,
-      "radius": 14.3
-    },
-    {
-      "id": "stop-09",
-      "kind": "interact",
-      "label": "房卡",
-      "detail": "",
+      "id": "stop-06",
+      "kind": "combat",
+      "label": "事件信标卡暗夜狗秒杀（走非绿门返回！）",
+      "detail": "金隐匿秒巡逻精英→破墙清小怪等 3 星暗夜狗→与信标对话(无敌+时停)等狗紫抬手进领域→焚咒余火失衡+征服者 3 重击+大招斩杀！出来切记走没绿门的出口，别误撤离。",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
       "x": 139.05,
       "y": 40.6,
       "z": -92.623,
-      "startMs": 608133,
-      "endMs": 640667,
-      "durationSec": 32.5,
-      "pathLength": 14.2,
-      "radius": 6.6
+      "startMs": 675067,
+      "endMs": 678067,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
-      "id": "stop-10",
+      "id": "stop-07",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
+      "label": "研究区宝藏室房卡变第 3 邦布",
+      "detail": "先搜原地房间，破门金隐匿秒概率刷新的活怪，最深处存盘机柜开第 3 只邦布并搜两机箱+两工程电脑。",
       "floor": 2,
       "sublayerId": "2f-upper",
       "surfaceId": "surf-2f-upper-walk-039",
-      "x": 135.524,
+      "x": 131.995,
       "y": 40.6,
-      "z": -92.413,
-      "startMs": 724133,
-      "endMs": 766000,
-      "durationSec": 41.9,
-      "pathLength": 28.3,
-      "radius": 11.5
+      "z": -102.859,
+      "startMs": 743191,
+      "endMs": 746191,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
+    },
+    {
+      "id": "stop-08",
+      "kind": "interact",
+      "label": "东南房卡（EMP 融毁应对 + ESC 脱离卡死）",
+      "detail": "未融毁则等角落刷黑壁障开隐匿下楼刷卡；若像本局被 EMP 融毁，捡完地上散件直接按 ESC 脱离卡死秒回安全点。",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-040",
+      "x": 113.037,
+      "y": 38.5,
+      "z": -9.059,
+      "startMs": 842341,
+      "endMs": 845341,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
+    },
+    {
+      "id": "stop-09",
+      "kind": "loot",
+      "label": "研究区西岔路顺路加餐 → 回 1F",
+      "detail": "切能源层追踪哨戒警卫，岔路右拐顺手摸武备箱+小房+垃圾桶，吃复原药下电梯回 1F。",
+      "floor": 2,
+      "sublayerId": "2f-upper",
+      "surfaceId": "surf-2f-upper-walk-042",
+      "x": 59.333,
+      "y": 38.9,
+      "z": -61.942,
+      "startMs": 940183,
+      "endMs": 943183,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
+    },
+    {
+      "id": "stop-10",
+      "kind": "combat",
+      "label": "枢纽出梯摸獠牙 → 金隐匿斩哨戒警卫",
+      "detail": "出电梯右手搜地上机箱捡獠牙，上楼梯提前开金隐匿秒杀哨戒警卫吃大保险。",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-004",
+      "x": -0.938,
+      "y": 45.5,
+      "z": 31.972,
+      "startMs": 1044854,
+      "endMs": 1047854,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-11",
       "kind": "loot",
-      "label": "开箱 · 研究区 · 3 区",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 133.778,
-      "y": 40.6,
-      "z": -104.453,
-      "startMs": 766267,
-      "endMs": 852667,
-      "durationSec": 86.4,
-      "pathLength": 99.1,
-      "radius": 9.5
+      "label": "大风扇管道两处高刷房（常刷 3～4 保）",
+      "detail": "朝大风扇走左转钻管道并追踪 1F 房卡，清完管道右侧拐角高刷房与前方破墙隔间后乘升降台 C 下主能源层。",
+      "floor": 1,
+      "sublayerId": "1f-hub-upper",
+      "surfaceId": "surf-1f-hub-upper-walk-002",
+      "x": 43.02,
+      "y": 48.9,
+      "z": 55.409,
+      "startMs": 1122609,
+      "endMs": 1125609,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-12",
-      "kind": "stay",
-      "label": "停留",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 96.43,
-      "y": 40.6,
-      "z": -26.67,
-      "startMs": 862000,
-      "endMs": 873467,
-      "durationSec": 11.5,
-      "pathLength": 22.7,
-      "radius": 10.8
+      "kind": "loot",
+      "label": "破墙 5 保险高刷点 + 武备箱（跑刀必来）",
+      "detail": "下升降台右转破墙进入 5 保险刷新点并顺路摸武备箱（本局出红卡+两机箱，满 600W 即可转撤离）。",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "slope-1f-main-walk-012",
+      "x": 40.646,
+      "y": 26.53,
+      "z": 6.071,
+      "startMs": 1209659,
+      "endMs": 1212659,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-13",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-040",
-      "x": 112.656,
-      "y": 38.5,
-      "z": -6.922,
-      "startMs": 875867,
-      "endMs": 887333,
-      "durationSec": 11.5,
-      "pathLength": 22,
-      "radius": 10.6
+      "label": "隐匿刷北房卡 → ESC 脱离卡死回中庭",
+      "detail": "开金隐匿绕过门口精英/伐木机直刷设备配件室，吃完两机箱+工程电脑直接 ESC 脱离卡死回十字路口。",
+      "floor": 1,
+      "sublayerId": "1f-main",
+      "surfaceId": "surf-1f-main-walk-009",
+      "x": 46.17,
+      "y": 11.3,
+      "z": -94.34,
+      "startMs": 1295101,
+      "endMs": 1298101,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     },
     {
       "id": "stop-14",
       "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 109.919,
-      "y": 40.6,
-      "z": -36.605,
-      "startMs": 888400,
-      "endMs": 906533,
-      "durationSec": 18.1,
-      "pathLength": 53.8,
-      "radius": 9.8
-    },
-    {
-      "id": "stop-15",
-      "kind": "loot",
-      "label": "开箱 · 研究区 · 2 区",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-042",
-      "x": 52.9,
-      "y": 38.9,
-      "z": -64.709,
-      "startMs": 950000,
-      "endMs": 963867,
-      "durationSec": 13.9,
-      "pathLength": 34.5,
-      "radius": 10.1
-    },
-    {
-      "id": "stop-16",
-      "kind": "stay",
-      "label": "停留",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 72.135,
-      "y": 40.6,
-      "z": -56.571,
-      "startMs": 964133,
-      "endMs": 974533,
-      "durationSec": 10.4,
-      "pathLength": 26.9,
-      "radius": 11.7
-    },
-    {
-      "id": "stop-17",
-      "kind": "stay",
-      "label": "停留",
-      "detail": "",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "surfaceId": "surf-2f-upper-walk-039",
-      "x": 61.595,
-      "y": 40.6,
-      "z": -11.334,
-      "startMs": 976667,
-      "endMs": 987067,
-      "durationSec": 10.4,
-      "pathLength": 28.9,
-      "radius": 13.8
-    },
-    {
-      "id": "stop-18",
-      "kind": "loot",
-      "label": "开箱 · 总控枢纽",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-mid",
-      "surfaceId": "surf-1f-hub-mid-walk-001",
-      "x": 3.724,
-      "y": 39.9,
-      "z": 22.304,
-      "startMs": 1012667,
-      "endMs": 1040933,
-      "durationSec": 28.3,
-      "pathLength": 38.4,
-      "radius": 14.1
-    },
-    {
-      "id": "stop-19",
-      "kind": "loot",
-      "label": "开箱 · 总控枢纽",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-004",
-      "x": -1.565,
-      "y": 45.5,
-      "z": 32.812,
-      "startMs": 1041200,
-      "endMs": 1082000,
-      "durationSec": 40.8,
-      "pathLength": 59.9,
-      "radius": 11.2
-    },
-    {
-      "id": "stop-20",
-      "kind": "stay",
-      "label": "停留",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "x": -4.377,
-      "y": 48.9,
-      "z": 50.659,
-      "startMs": 1087067,
-      "endMs": 1100133,
-      "durationSec": 13.1,
-      "pathLength": 24.8,
-      "radius": 11.5
-    },
-    {
-      "id": "stop-21",
-      "kind": "loot",
-      "label": "开箱 · 枢纽 2 号室",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "x": 37.343,
-      "y": 48.9,
-      "z": 59.173,
-      "startMs": 1106800,
-      "endMs": 1142800,
-      "durationSec": 36,
-      "pathLength": 57.3,
-      "radius": 11.3
-    },
-    {
-      "id": "stop-22",
-      "kind": "loot",
-      "label": "开箱 · 枢纽 1 号室",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "x": 57.83,
-      "y": 48.9,
-      "z": 50.668,
-      "startMs": 1143067,
-      "endMs": 1154800,
-      "durationSec": 11.7,
-      "pathLength": 25.1,
-      "radius": 14.2
-    },
-    {
-      "id": "stop-23",
-      "kind": "loot",
-      "label": "开箱 · 检修站与仓储区连接室",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "surfaceId": "slope-1f-main-walk-012",
-      "x": 40.763,
-      "y": 26.53,
-      "z": 7.514,
-      "startMs": 1196400,
-      "endMs": 1267333,
-      "durationSec": 70.9,
-      "pathLength": 66.6,
-      "radius": 14.3
-    },
-    {
-      "id": "stop-24",
-      "kind": "interact",
-      "label": "房卡",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "surfaceId": "surf-1f-main-walk-009",
-      "x": 47.53,
-      "y": 11.3,
-      "z": -103.591,
-      "startMs": 1295600,
-      "endMs": 1342267,
-      "durationSec": 46.7,
-      "pathLength": 41.5,
-      "radius": 10.5
-    },
-    {
-      "id": "stop-25",
-      "kind": "loot",
-      "label": "开箱 · 检修站与仓储区连接室",
-      "detail": "",
+      "label": "冲开南房卡（仓库保管室）→ ESC 脱离卡死",
+      "detail": "吃复原药/开隐匿直刷仓库保管室房卡，至此稳超 600W；吃完再次 ESC 脱离卡死准备撤离。",
       "floor": 1,
       "sublayerId": "1f-main",
       "surfaceId": "surf-1f-main-walk-006",
-      "x": 50.916,
+      "x": -5.33,
       "y": 28.5,
-      "z": 17.572,
-      "startMs": 1466800,
-      "endMs": 1494000,
-      "durationSec": 27.2,
-      "pathLength": 35.7,
-      "radius": 14
-    },
-    {
-      "id": "stop-26",
-      "kind": "loot",
-      "label": "开箱 · 枢纽 2 号室",
-      "detail": "",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "surfaceId": "surf-1f-hub-upper-walk-002",
-      "x": 33.86,
-      "y": 48.9,
-      "z": 59.982,
-      "startMs": 1508667,
-      "endMs": 1518800,
-      "durationSec": 10.1,
-      "pathLength": 25.9,
-      "radius": 13.5
+      "z": 66.16,
+      "startMs": 1430160,
+      "endMs": 1433160,
+      "durationSec": 3.0,
+      "pathLength": 0.0,
+      "radius": 2.0
     }
   ],
   "transitions": [
     {
       "linkId": "link-01",
-      "name": "移动升降台 A",
-      "kind": "moving_platform",
+      "label": "移动升降台 A → 1F 总控电闸",
       "fromFloor": 1,
       "fromSublayerId": "1f-main",
       "fromPos": {
         "x": -25.8,
-        "y": 30.11,
+        "y": 30.1,
         "z": 19.59
       },
       "toFloor": 1,
@@ -11580,68 +11645,64 @@
     },
     {
       "linkId": "link-00",
-      "name": "跨层电梯",
-      "kind": "cross_floor_elevator",
+      "label": "跨层电梯（1F → 2F）",
       "fromFloor": 1,
       "fromSublayerId": "1f-hub-mid",
       "fromPos": {
         "x": -9.78,
-        "y": 39.85,
+        "y": 39.9,
         "z": 5.02
       },
       "toFloor": 2,
       "toSublayerId": "2f-lower",
       "toPos": {
         "x": -9.23,
-        "y": 13.42,
+        "y": 13.6,
         "z": 17.87
       },
       "tMs": 260933
     },
     {
       "linkId": "link-02",
-      "name": "层内电梯 A",
-      "kind": "in_floor_elevator",
+      "label": "层内电梯 A → 2F 天桥上层",
       "fromFloor": 2,
       "fromSublayerId": "2f-lower",
       "fromPos": {
         "x": 10.98,
-        "y": 13.53,
+        "y": 13.6,
         "z": -78.77
       },
       "toFloor": 2,
       "toSublayerId": "2f-upper",
       "toPos": {
         "x": 24.07,
-        "y": 35.14,
+        "y": 35.1,
         "z": -88.21
       },
       "tMs": 283733
     },
     {
       "linkId": "link-02",
-      "name": "层内电梯 A",
-      "kind": "in_floor_elevator",
+      "label": "层内电梯 A → 2F 下层拉闸",
       "fromFloor": 2,
       "fromSublayerId": "2f-upper",
       "fromPos": {
         "x": 24.07,
-        "y": 35.14,
+        "y": 35.1,
         "z": -88.21
       },
       "toFloor": 2,
       "toSublayerId": "2f-lower",
       "toPos": {
         "x": 10.98,
-        "y": 13.53,
+        "y": 13.6,
         "z": -78.77
       },
       "tMs": 351067
     },
     {
       "linkId": "link-08",
-      "name": "层内电梯 E",
-      "kind": "in_floor_elevator",
+      "label": "层内电梯 E → 2F 供电中心红卡房",
       "fromFloor": 2,
       "fromSublayerId": "2f-lower",
       "fromPos": {
@@ -11653,20 +11714,19 @@
       "toSublayerId": "2f-upper",
       "toPos": {
         "x": -37.5,
-        "y": 40.62,
+        "y": 40.6,
         "z": -165.98
       },
       "tMs": 429600
     },
     {
       "linkId": "link-08",
-      "name": "层内电梯 E",
-      "kind": "in_floor_elevator",
+      "label": "层内电梯 E → 2F 供电中心下层",
       "fromFloor": 2,
       "fromSublayerId": "2f-upper",
       "fromPos": {
         "x": -37.5,
-        "y": 40.62,
+        "y": 40.6,
         "z": -165.98
       },
       "toFloor": 2,
@@ -11680,8 +11740,7 @@
     },
     {
       "linkId": "link-12",
-      "name": "顶层专用电梯",
-      "kind": "in_floor_elevator",
+      "label": "借道 2F 顶层专用梯厅（不上 3F）",
       "fromFloor": 2,
       "fromSublayerId": "2f-lower",
       "fromPos": {
@@ -11699,9 +11758,8 @@
       "tMs": 548133
     },
     {
-      "linkId": "portal-2f-vip-to-2f-upper",
-      "name": "区域通道切换",
-      "kind": "portal",
+      "linkId": "link-11",
+      "label": "从 VIP 梯厅传送至 2F 研究区",
       "fromFloor": 2,
       "fromSublayerId": "2f-vip",
       "fromPos": {
@@ -11720,48 +11778,45 @@
     },
     {
       "linkId": "link-04",
-      "name": "层内电梯 C",
-      "kind": "in_floor_elevator",
+      "label": "层内电梯 C → 2F 安保中心下层",
       "fromFloor": 2,
       "fromSublayerId": "2f-upper",
       "fromPos": {
         "x": 50.1,
-        "y": 40.59,
+        "y": 40.6,
         "z": -9.22
       },
       "toFloor": 2,
       "toSublayerId": "2f-lower",
       "toPos": {
         "x": 50.47,
-        "y": 13.64,
+        "y": 13.7,
         "z": -4.13
       },
       "tMs": 990800
     },
     {
       "linkId": "link-00",
-      "name": "跨层电梯",
-      "kind": "cross_floor_elevator",
+      "label": "跨层电梯（2F → 1F 枢纽）",
       "fromFloor": 2,
       "fromSublayerId": "2f-lower",
       "fromPos": {
         "x": -9.23,
-        "y": 13.42,
+        "y": 13.6,
         "z": 17.87
       },
       "toFloor": 1,
       "toSublayerId": "1f-hub-mid",
       "toPos": {
         "x": -9.78,
-        "y": 39.85,
+        "y": 39.9,
         "z": 5.02
       },
       "tMs": 1005200
     },
     {
       "linkId": "link-06",
-      "name": "移动升降台 C",
-      "kind": "moving_platform",
+      "label": "移动升降台 C → 1F 主能源层",
       "fromFloor": 1,
       "fromSublayerId": "1f-hub-upper",
       "fromPos": {
@@ -11772,22 +11827,21 @@
       "toFloor": 1,
       "toSublayerId": "1f-main",
       "toPos": {
-        "x": 54.79,
-        "y": 28.23,
-        "z": 27.05
+        "x": 54.8,
+        "y": 28.5,
+        "z": 27.1
       },
       "tMs": 1189466
     },
     {
       "linkId": "link-06",
-      "name": "移动升降台 C",
-      "kind": "moving_platform",
+      "label": "移动升降台 C → 1F 黑市撤离锚点",
       "fromFloor": 1,
       "fromSublayerId": "1f-main",
       "fromPos": {
-        "x": 54.79,
-        "y": 28.23,
-        "z": 27.05
+        "x": 54.8,
+        "y": 28.5,
+        "z": 27.1
       },
       "toFloor": 1,
       "toSublayerId": "1f-hub-upper",
@@ -11802,7 +11856,8 @@
   "timeline": [
     {
       "kind": "start",
-      "label": "起点 · 1F 主能源层",
+      "label": "起点 · 0 投资全紫装追踪指引流",
+      "detail": "无金包无空轨公式 600W：带 6 金隐匿 + 3 邦布 + 12 复原药(30s免伤) + 1 色雷斯人 + 1 焚咒余火 + 1 征服者。无论复活在哪，全程靠大地图追踪防迷路。",
       "floor": 1,
       "sublayerId": "1f-main",
       "x": 20.824,
@@ -11811,171 +11866,89 @@
       "tMs": 208933
     },
     {
-      "kind": "transition",
-      "linkId": "link-01",
-      "label": "移动升降台 A (1F 枢纽上层)",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "toFloor": 1,
-      "toSublayerId": "1f-hub-upper",
-      "x": -25.8,
-      "y": 30.11,
-      "z": 19.59,
-      "tMs": 224666
-    },
-    {
       "kind": "interact",
       "id": "stop-01",
-      "label": "拉闸",
+      "label": "拉 1F 总控电闸（遇怪吃复原药）",
+      "detail": "遇怪提前喝复原药剂硬抗免伤，拉下 1F 电闸后直接上 2F。",
       "floor": 1,
       "sublayerId": "1f-hub-upper",
       "x": 10.91,
       "y": 45.5,
       "z": 38.043,
-      "tMs": 231067,
-      "durationSec": 19.2
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-00",
-      "label": "跨层电梯 (1F→2F)",
-      "floor": 1,
-      "sublayerId": "1f-hub-mid",
-      "toFloor": 2,
-      "toSublayerId": "2f-lower",
-      "x": -9.78,
-      "y": 39.85,
-      "z": 5.02,
-      "tMs": 260933
+      "tMs": 244902,
+      "durationSec": 3.0
     },
     {
       "kind": "transition",
       "linkId": "link-02",
-      "label": "层内电梯 A (2F 实验上层)",
+      "label": "追踪 7 号样本收押区上天桥",
+      "detail": "上 2F 切实验层追踪天桥房卡，大圆盘岔路走右侧电梯 A 上去。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "toFloor": 2,
       "toSublayerId": "2f-upper",
       "x": 10.98,
-      "y": 13.53,
+      "y": 13.6,
       "z": -78.77,
       "tMs": 283733
     },
     {
       "kind": "interact",
       "id": "stop-02",
-      "label": "房卡",
+      "label": "刷天桥房卡变第 1 邦布（前 5 分钟无惧狗）",
+      "detail": "刷卡后先切追踪左上供电中心红卡房；解锁容器与两机箱后变第 1 只邦布开吃（前 5 分钟狗不会打邦布）。",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "x": 18.74,
+      "x": 22.725,
       "y": 35.1,
-      "z": -118.754,
-      "tMs": 289200,
-      "durationSec": 22.4
+      "z": -116.315,
+      "tMs": 310911,
+      "durationSec": 3.0
     },
     {
       "kind": "interact",
       "id": "stop-03",
-      "label": "房卡",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 25.35,
-      "y": 35.1,
-      "z": -107.828,
-      "tMs": 311867,
-      "durationSec": 22.9
-    },
-    {
-      "kind": "interact",
-      "id": "stop-04",
-      "label": "房卡",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 21.905,
-      "y": 35.1,
-      "z": -119.748,
-      "tMs": 335067,
-      "durationSec": 9.1
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-02",
-      "label": "层内电梯 A (2F 实验下层)",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "toFloor": 2,
-      "toSublayerId": "2f-lower",
-      "x": 24.07,
-      "y": 35.14,
-      "z": -88.21,
-      "tMs": 351067
-    },
-    {
-      "kind": "interact",
-      "id": "stop-05",
-      "label": "拉闸",
+      "label": "原路下电梯拉 2F 总控电闸",
+      "detail": "若狗刷出黑墙直接用一体刃破开，拉下 2F 电闸。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "x": -14.234,
       "y": 13.6,
       "z": -174.695,
-      "tMs": 374267,
-      "durationSec": 2
+      "tMs": 394216,
+      "durationSec": 3.0
     },
     {
-      "kind": "stay",
-      "id": "stop-06",
-      "label": "停留",
+      "kind": "combat",
+      "id": "stop-04",
+      "label": "双开闸门关门诱狗 → 色雷斯人赶狗",
+      "detail": "穿过双开闸门立刻关门等狗传送撞墙，破墙后变色雷斯人把狗赶进 CD，保证接下来开总裁红卡房绝对安全。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "x": -35.181,
       "y": 13.6,
       "z": -195.962,
-      "tMs": 384400,
-      "durationSec": 40
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-08",
-      "label": "层内电梯 E (2F 实验上层)",
-      "floor": 2,
-      "sublayerId": "2f-lower",
-      "toFloor": 2,
-      "toSublayerId": "2f-upper",
-      "x": -35.99,
-      "y": 13.6,
-      "z": -167.04,
-      "tMs": 429600
+      "tMs": 417216,
+      "durationSec": 3.0
     },
     {
       "kind": "interact",
-      "id": "stop-07",
-      "label": "房卡",
+      "id": "stop-05",
+      "label": "供电中心红卡房变第 2 邦布（换备战道具）",
+      "detail": "走到最深处解锁两存盘机柜开第 2 只邦布并搜工程电脑（重点捡猎犬獠牙）；吃完立刻把焚咒余火和征服者换上快捷栏。",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "x": -38.262,
+      "x": -38.208,
       "y": 40.6,
-      "z": -198.941,
-      "tMs": 436133,
-      "durationSec": 90.4
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-08",
-      "label": "层内电梯 E (2F 实验下层)",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "toFloor": 2,
-      "toSublayerId": "2f-lower",
-      "x": -37.5,
-      "y": 40.62,
-      "z": -165.98,
-      "tMs": 532133
+      "z": -196.587,
+      "tMs": 477371,
+      "durationSec": 3.0
     },
     {
       "kind": "transition",
       "linkId": "link-12",
-      "label": "顶层专用电梯 (2F 顶层走廊)",
+      "label": "借道 VIP 专用梯厅传送至研究区（不上 3F）",
+      "detail": "核心捷径！追踪高防护气密室门进 VIP 梯厅，不要上 3F，改追踪研究区右下事件信标后回头从侧门直达研究区。",
       "floor": 2,
       "sublayerId": "2f-lower",
       "toFloor": 2,
@@ -11986,301 +11959,126 @@
       "tMs": 548133
     },
     {
-      "kind": "transition",
-      "linkId": "portal-2f-vip-to-2f-upper",
-      "label": "区域通道切换 (2F 实验上层)",
-      "floor": 2,
-      "sublayerId": "2f-vip",
-      "toFloor": 2,
-      "toSublayerId": "2f-upper",
-      "x": -6.469,
-      "y": 64.1,
-      "z": 32.776,
-      "tMs": 580133
-    },
-    {
-      "kind": "interact",
-      "id": "stop-08",
-      "label": "房卡",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 131.93,
-      "y": 40.6,
-      "z": -90.67,
-      "tMs": 593467,
-      "durationSec": 14.4
-    },
-    {
-      "kind": "interact",
-      "id": "stop-09",
-      "label": "房卡",
+      "kind": "combat",
+      "id": "stop-06",
+      "label": "事件信标卡暗夜狗秒杀（走非绿门返回！）",
+      "detail": "金隐匿秒巡逻精英→破墙清小怪等 3 星暗夜狗→与信标对话(无敌+时停)等狗紫抬手进领域→焚咒余火失衡+征服者 3 重击+大招斩杀！出来切记走没绿门的出口，别误撤离。",
       "floor": 2,
       "sublayerId": "2f-upper",
       "x": 139.05,
       "y": 40.6,
       "z": -92.623,
-      "tMs": 608133,
-      "durationSec": 32.5
+      "tMs": 675067,
+      "durationSec": 3.0
     },
     {
       "kind": "interact",
-      "id": "stop-10",
-      "label": "房卡",
+      "id": "stop-07",
+      "label": "研究区宝藏室房卡变第 3 邦布",
+      "detail": "先搜原地房间，破门金隐匿秒概率刷新的活怪，最深处存盘机柜开第 3 只邦布并搜两机箱+两工程电脑。",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "x": 136.637,
+      "x": 131.995,
       "y": 40.6,
-      "z": -92.498,
-      "tMs": 724133,
-      "durationSec": 41.9
-    },
-    {
-      "kind": "loot",
-      "id": "stop-11",
-      "label": "开箱 · 研究区 · 3 区",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 133.778,
-      "y": 40.6,
-      "z": -104.453,
-      "tMs": 766267,
-      "durationSec": 86.4
-    },
-    {
-      "kind": "stay",
-      "id": "stop-12",
-      "label": "停留",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 96.469,
-      "y": 40.6,
-      "z": -25.953,
-      "tMs": 862000,
-      "durationSec": 11.5
+      "z": -102.859,
+      "tMs": 743191,
+      "durationSec": 3.0
     },
     {
       "kind": "interact",
-      "id": "stop-13",
-      "label": "房卡",
+      "id": "stop-08",
+      "label": "东南房卡（EMP 融毁应对 + ESC 脱离卡死）",
+      "detail": "未融毁则等角落刷黑壁障开隐匿下楼刷卡；若像本局被 EMP 融毁，捡完地上散件直接按 ESC 脱离卡死秒回安全点。",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "x": 112.656,
+      "x": 113.037,
       "y": 38.5,
-      "z": -6.922,
-      "tMs": 875867,
-      "durationSec": 11.5
-    },
-    {
-      "kind": "interact",
-      "id": "stop-14",
-      "label": "房卡",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 114.602,
-      "y": 40.6,
-      "z": -36.754,
-      "tMs": 888400,
-      "durationSec": 18.1
+      "z": -9.059,
+      "tMs": 842341,
+      "durationSec": 3.0
     },
     {
       "kind": "loot",
-      "id": "stop-15",
-      "label": "开箱 · 研究区 · 2 区",
+      "id": "stop-09",
+      "label": "研究区西岔路顺路加餐 → 回 1F",
+      "detail": "切能源层追踪哨戒警卫，岔路右拐顺手摸武备箱+小房+垃圾桶，吃复原药下电梯回 1F。",
       "floor": 2,
       "sublayerId": "2f-upper",
-      "x": 52.9,
+      "x": 59.333,
       "y": 38.9,
-      "z": -64.709,
-      "tMs": 950000,
-      "durationSec": 13.9
+      "z": -61.942,
+      "tMs": 940183,
+      "durationSec": 3.0
     },
     {
-      "kind": "stay",
-      "id": "stop-16",
-      "label": "停留",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 72.135,
-      "y": 40.6,
-      "z": -56.571,
-      "tMs": 964133,
-      "durationSec": 10.4
-    },
-    {
-      "kind": "stay",
-      "id": "stop-17",
-      "label": "停留",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "x": 63.608,
-      "y": 40.6,
-      "z": -11.77,
-      "tMs": 976667,
-      "durationSec": 10.4
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-04",
-      "label": "层内电梯 C (2F 实验下层)",
-      "floor": 2,
-      "sublayerId": "2f-upper",
-      "toFloor": 2,
-      "toSublayerId": "2f-lower",
-      "x": 50.1,
-      "y": 40.59,
-      "z": -9.22,
-      "tMs": 990800
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-00",
-      "label": "跨层电梯 (2F→1F)",
-      "floor": 2,
-      "sublayerId": "2f-lower",
-      "toFloor": 1,
-      "toSublayerId": "1f-hub-mid",
-      "x": -9.23,
-      "y": 13.42,
-      "z": 17.87,
-      "tMs": 1005200
-    },
-    {
-      "kind": "loot",
-      "id": "stop-18",
-      "label": "开箱 · 总控枢纽",
-      "floor": 1,
-      "sublayerId": "1f-hub-mid",
-      "x": 3.724,
-      "y": 39.9,
-      "z": 22.304,
-      "tMs": 1012667,
-      "durationSec": 28.3
-    },
-    {
-      "kind": "loot",
-      "id": "stop-19",
-      "label": "开箱 · 总控枢纽",
+      "kind": "combat",
+      "id": "stop-10",
+      "label": "枢纽出梯摸獠牙 → 金隐匿斩哨戒警卫",
+      "detail": "出电梯右手搜地上机箱捡獠牙，上楼梯提前开金隐匿秒杀哨戒警卫吃大保险。",
       "floor": 1,
       "sublayerId": "1f-hub-upper",
       "x": -0.938,
       "y": 45.5,
       "z": 31.972,
-      "tMs": 1041200,
-      "durationSec": 40.8
-    },
-    {
-      "kind": "stay",
-      "id": "stop-20",
-      "label": "停留",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "x": -4.377,
-      "y": 48.9,
-      "z": 50.659,
-      "tMs": 1087067,
-      "durationSec": 13.1
+      "tMs": 1044854,
+      "durationSec": 3.0
     },
     {
       "kind": "loot",
-      "id": "stop-21",
-      "label": "开箱 · 枢纽 2 号室",
+      "id": "stop-11",
+      "label": "大风扇管道两处高刷房（常刷 3～4 保）",
+      "detail": "朝大风扇走左转钻管道并追踪 1F 房卡，清完管道右侧拐角高刷房与前方破墙隔间后乘升降台 C 下主能源层。",
       "floor": 1,
       "sublayerId": "1f-hub-upper",
-      "x": 37.343,
+      "x": 43.02,
       "y": 48.9,
-      "z": 59.173,
-      "tMs": 1106800,
-      "durationSec": 36
+      "z": 55.409,
+      "tMs": 1122609,
+      "durationSec": 3.0
     },
     {
       "kind": "loot",
-      "id": "stop-22",
-      "label": "开箱 · 枢纽 1 号室",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "x": 57.83,
-      "y": 48.9,
-      "z": 50.668,
-      "tMs": 1143067,
-      "durationSec": 11.7
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-06",
-      "label": "移动升降台 C (1F 主能源层)",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "toFloor": 1,
-      "toSublayerId": "1f-main",
-      "x": 54.79,
-      "y": 51.2,
-      "z": 30.08,
-      "tMs": 1189466
-    },
-    {
-      "kind": "loot",
-      "id": "stop-23",
-      "label": "开箱 · 检修站与仓储区连接室",
+      "id": "stop-12",
+      "label": "破墙 5 保险高刷点 + 武备箱（跑刀必来）",
+      "detail": "下升降台右转破墙进入 5 保险刷新点并顺路摸武备箱（本局出红卡+两机箱，满 600W 即可转撤离）。",
       "floor": 1,
       "sublayerId": "1f-main",
-      "x": 40.763,
+      "x": 40.646,
       "y": 26.53,
-      "z": 7.514,
-      "tMs": 1196400,
-      "durationSec": 70.9
+      "z": 6.071,
+      "tMs": 1209659,
+      "durationSec": 3.0
     },
     {
       "kind": "interact",
-      "id": "stop-24",
-      "label": "房卡",
+      "id": "stop-13",
+      "label": "隐匿刷北房卡 → ESC 脱离卡死回中庭",
+      "detail": "开金隐匿绕过门口精英/伐木机直刷设备配件室，吃完两机箱+工程电脑直接 ESC 脱离卡死回十字路口。",
       "floor": 1,
       "sublayerId": "1f-main",
-      "x": 47.53,
+      "x": 46.17,
       "y": 11.3,
-      "z": -103.591,
-      "tMs": 1295600,
-      "durationSec": 46.7
+      "z": -94.34,
+      "tMs": 1295101,
+      "durationSec": 3.0
     },
     {
-      "kind": "loot",
-      "id": "stop-25",
-      "label": "开箱 · 检修站与仓储区连接室",
+      "kind": "interact",
+      "id": "stop-14",
+      "label": "冲开南房卡（仓库保管室）→ ESC 脱离卡死",
+      "detail": "吃复原药/开隐匿直刷仓库保管室房卡，至此稳超 600W；吃完再次 ESC 脱离卡死准备撤离。",
       "floor": 1,
       "sublayerId": "1f-main",
-      "x": 50.916,
+      "x": -5.33,
       "y": 28.5,
-      "z": 17.572,
-      "tMs": 1466800,
-      "durationSec": 27.2
-    },
-    {
-      "kind": "transition",
-      "linkId": "link-06",
-      "label": "移动升降台 C (1F 枢纽上层)",
-      "floor": 1,
-      "sublayerId": "1f-main",
-      "toFloor": 1,
-      "toSublayerId": "1f-hub-upper",
-      "x": 54.79,
-      "y": 28.23,
-      "z": 27.05,
-      "tMs": 1498533
-    },
-    {
-      "kind": "loot",
-      "id": "stop-26",
-      "label": "开箱 · 枢纽 2 号室",
-      "floor": 1,
-      "sublayerId": "1f-hub-upper",
-      "x": 33.86,
-      "y": 48.9,
-      "z": 59.982,
-      "tMs": 1508667,
-      "durationSec": 10.1
+      "z": 66.16,
+      "tMs": 1430160,
+      "durationSec": 3.0
     },
     {
       "kind": "end",
-      "label": "终点 · 1F 枢纽上层",
+      "label": "终点 · 帮布黑市买激活装置撤离（600W+）",
+      "detail": "黑市刷在 1F 能源层则买 9W 激活装置直接追踪上电梯撤离；若刷在 2F 实验层则买完脱离卡死、开隐匿撕两门钻管道直达实验层黑市撤离点。",
       "floor": 1,
       "sublayerId": "1f-hub-upper",
       "x": 30.626,
